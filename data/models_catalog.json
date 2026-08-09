@@ -1,0 +1,165 @@
+{
+  "_note": "Illustrative catalog for a portfolio project. Pricing/latency figures are approximate, order-of-magnitude representative of public list prices circa 2024-2025 and are NOT pulled live from any provider API. base_quality is a synthetic per-task-domain skill prior used to generate realistic, heterogeneous training signal for the meta-learner -- it is not a claim about real-world benchmark standings.",
+  "models": [
+    {
+      "id": "gpt-4o",
+      "provider": "OpenAI",
+      "tier": "flagship",
+      "context_window": 128000,
+      "cost_per_1k_input": 0.0050,
+      "cost_per_1k_output": 0.0150,
+      "base_latency_ms": 1400,
+      "latency_per_1k_tokens_ms": 180,
+      "base_quality": {
+        "code_generation": 0.90, "summarization": 0.88, "creative_writing": 0.87,
+        "math_reasoning": 0.85, "qa_factual": 0.89, "translation": 0.86,
+        "classification": 0.87, "sentiment_analysis": 0.86, "data_extraction": 0.88,
+        "conversational": 0.89
+      }
+    },
+    {
+      "id": "gpt-4o-mini",
+      "provider": "OpenAI",
+      "tier": "efficient",
+      "context_window": 128000,
+      "cost_per_1k_input": 0.00015,
+      "cost_per_1k_output": 0.00060,
+      "base_latency_ms": 550,
+      "latency_per_1k_tokens_ms": 70,
+      "base_quality": {
+        "code_generation": 0.76, "summarization": 0.80, "creative_writing": 0.75,
+        "math_reasoning": 0.68, "qa_factual": 0.78, "translation": 0.79,
+        "classification": 0.81, "sentiment_analysis": 0.82, "data_extraction": 0.80,
+        "conversational": 0.79
+      }
+    },
+    {
+      "id": "claude-3.5-sonnet",
+      "provider": "Anthropic",
+      "tier": "flagship",
+      "context_window": 200000,
+      "cost_per_1k_input": 0.0030,
+      "cost_per_1k_output": 0.0150,
+      "base_latency_ms": 1200,
+      "latency_per_1k_tokens_ms": 160,
+      "base_quality": {
+        "code_generation": 0.94, "summarization": 0.90, "creative_writing": 0.89,
+        "math_reasoning": 0.88, "qa_factual": 0.90, "translation": 0.85,
+        "classification": 0.88, "sentiment_analysis": 0.87, "data_extraction": 0.89,
+        "conversational": 0.91
+      }
+    },
+    {
+      "id": "claude-3-haiku",
+      "provider": "Anthropic",
+      "tier": "efficient",
+      "context_window": 200000,
+      "cost_per_1k_input": 0.00025,
+      "cost_per_1k_output": 0.00125,
+      "base_latency_ms": 400,
+      "latency_per_1k_tokens_ms": 55,
+      "base_quality": {
+        "code_generation": 0.72, "summarization": 0.78, "creative_writing": 0.74,
+        "math_reasoning": 0.65, "qa_factual": 0.75, "translation": 0.76,
+        "classification": 0.79, "sentiment_analysis": 0.80, "data_extraction": 0.77,
+        "conversational": 0.76
+      }
+    },
+    {
+      "id": "claude-3-opus",
+      "provider": "Anthropic",
+      "tier": "flagship",
+      "context_window": 200000,
+      "cost_per_1k_input": 0.0150,
+      "cost_per_1k_output": 0.0750,
+      "base_latency_ms": 2600,
+      "latency_per_1k_tokens_ms": 240,
+      "base_quality": {
+        "code_generation": 0.93, "summarization": 0.91, "creative_writing": 0.92,
+        "math_reasoning": 0.90, "qa_factual": 0.92, "translation": 0.89,
+        "classification": 0.89, "sentiment_analysis": 0.88, "data_extraction": 0.90,
+        "conversational": 0.92
+      }
+    },
+    {
+      "id": "gemini-1.5-pro",
+      "provider": "Google",
+      "tier": "flagship",
+      "context_window": 1000000,
+      "cost_per_1k_input": 0.0035,
+      "cost_per_1k_output": 0.0105,
+      "base_latency_ms": 1500,
+      "latency_per_1k_tokens_ms": 170,
+      "base_quality": {
+        "code_generation": 0.87, "summarization": 0.87, "creative_writing": 0.83,
+        "math_reasoning": 0.86, "qa_factual": 0.88, "translation": 0.87,
+        "classification": 0.85, "sentiment_analysis": 0.84, "data_extraction": 0.91,
+        "conversational": 0.85
+      }
+    },
+    {
+      "id": "gemini-1.5-flash",
+      "provider": "Google",
+      "tier": "efficient",
+      "context_window": 1000000,
+      "cost_per_1k_input": 0.000075,
+      "cost_per_1k_output": 0.00030,
+      "base_latency_ms": 380,
+      "latency_per_1k_tokens_ms": 45,
+      "base_quality": {
+        "code_generation": 0.74, "summarization": 0.79, "creative_writing": 0.72,
+        "math_reasoning": 0.67, "qa_factual": 0.76, "translation": 0.78,
+        "classification": 0.80, "sentiment_analysis": 0.81, "data_extraction": 0.83,
+        "conversational": 0.77
+      }
+    },
+    {
+      "id": "llama-3.1-70b",
+      "provider": "Meta (hosted)",
+      "tier": "open-weight",
+      "context_window": 128000,
+      "cost_per_1k_input": 0.00035,
+      "cost_per_1k_output": 0.00040,
+      "base_latency_ms": 700,
+      "latency_per_1k_tokens_ms": 90,
+      "base_quality": {
+        "code_generation": 0.81, "summarization": 0.80, "creative_writing": 0.78,
+        "math_reasoning": 0.77, "qa_factual": 0.79, "translation": 0.75,
+        "classification": 0.80, "sentiment_analysis": 0.79, "data_extraction": 0.78,
+        "conversational": 0.80
+      }
+    },
+    {
+      "id": "mistral-large",
+      "provider": "Mistral AI",
+      "tier": "flagship",
+      "context_window": 128000,
+      "cost_per_1k_input": 0.0020,
+      "cost_per_1k_output": 0.0060,
+      "base_latency_ms": 900,
+      "latency_per_1k_tokens_ms": 110,
+      "base_quality": {
+        "code_generation": 0.85, "summarization": 0.83, "creative_writing": 0.80,
+        "math_reasoning": 0.82, "qa_factual": 0.83, "translation": 0.84,
+        "classification": 0.83, "sentiment_analysis": 0.82, "data_extraction": 0.84,
+        "conversational": 0.83
+      }
+    },
+    {
+      "id": "command-r-plus",
+      "provider": "Cohere",
+      "tier": "efficient",
+      "context_window": 128000,
+      "cost_per_1k_input": 0.0025,
+      "cost_per_1k_output": 0.0100,
+      "base_latency_ms": 850,
+      "latency_per_1k_tokens_ms": 100,
+      "base_quality": {
+        "code_generation": 0.78, "summarization": 0.82, "creative_writing": 0.76,
+        "math_reasoning": 0.73, "qa_factual": 0.84, "translation": 0.80,
+        "classification": 0.82, "sentiment_analysis": 0.81, "data_extraction": 0.86,
+        "conversational": 0.79
+      }
+    }
+  ]
+}

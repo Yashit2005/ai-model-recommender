@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>COMPASS — AI Model Recommender using Meta-Learning</title>
+<meta name="description" content="A multi-agent, meta-learned, Bayesian-bandit LLM router that recommends the optimal model for cost, latency, and response confidence." />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:," />
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <div>
+          <h1>COMPASS</h1>
+        </div>
+      </div>
+      <a class="gh-link" href="https://github.com/Yashit2005/ai-model-recommender" target="_blank" rel="noopener">
+        View on GitHub →
+      </a>
+    </div>
+    <p class="tagline">
+      An AI model recommender built on <b>meta-learning</b> and a <b>multi-agent LangGraph pipeline</b>:
+      a trained meta-learner warm-starts per-task Bayesian priors, and a <b>Thompson Sampling</b> bandit
+      router balances exploration/exploitation to recommend the LLM that best fits your
+      <b>cost</b>, <b>latency</b>, and <b>response-confidence</b> trade-offs — entirely client-side.
+    </p>
+    <div class="pill-row">
+      <span class="pill">Python</span>
+      <span class="pill">LangGraph</span>
+      <span class="pill">Multi-Agent Systems</span>
+      <span class="pill">Meta-Learning</span>
+      <span class="pill">Bayesian Inference</span>
+      <span class="pill">Thompson Sampling</span>
+      <span class="pill">Multi-Objective Optimization</span>
+      <span class="pill">FastAPI</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- LEFT: controls -->
+    <section class="card">
+      <h2>Describe your task</h2>
+      <textarea id="taskInput" placeholder="e.g. Write a Python function that merges two sorted linked lists and explain the time complexity.">Write a Python function that merges two sorted linked lists and explain the time complexity.</textarea>
+      <div class="example-row" id="exampleRow"></div>
+
+      <h2 style="margin-top:8px;">Optimize for</h2>
+      <div class="slider-block">
+        <div class="slider-label"><span><b>Cost</b> sensitivity</span><span class="slider-value" id="costVal">34%</span></div>
+        <input type="range" id="costWeight" min="0" max="100" value="34" />
+      </div>
+      <div class="slider-block">
+        <div class="slider-label"><span><b>Latency</b> sensitivity</span><span class="slider-value" id="latVal">33%</span></div>
+        <input type="range" id="latWeight" min="0" max="100" value="33" />
+      </div>
+      <div class="slider-block">
+        <div class="slider-label"><span><b>Response confidence</b> priority</span><span class="slider-value" id="confVal">33%</span></div>
+        <input type="range" id="confWeight" min="0" max="100" value="33" />
+      </div>
+      <div class="weight-sum-note">Weights auto-normalize to 100% when scored.</div>
+
+      <button id="recommendBtn">Get recommendation →</button>
+
+      <div class="detected-row" id="detectedRow" style="display:none;"></div>
+    </section>
+
+    <!-- RIGHT: results -->
+    <section id="results">
+      <div class="card">
+        <h2>Recommendation</h2>
+        <div id="resultBody">
+          <div class="placeholder">Describe a task and click “Get recommendation” to run the COMPASS pipeline.</div>
+        </div>
+      </div>
+
+      <div class="card" id="vizCard" style="display:none;">
+        <h2>Cost / Latency / Confidence trade-off</h2>
+        <div class="viz-row">
+          <div>
+            <svg id="scatterSvg" viewBox="0 0 460 300" width="100%"></svg>
+            <div class="legend">
+              <span><i style="background:var(--good)"></i> Pareto-optimal</span>
+              <span><i style="background:var(--text-2)"></i> Dominated</span>
+              <span style="color:var(--text-2)">bubble size = confidence</span>
+            </div>
+          </div>
+          <div>
+            <svg id="betaSvg" viewBox="0 0 380 300" width="100%"></svg>
+            <div class="legend" id="betaLegend"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="tableCard" style="display:none;">
+        <h2>All candidates, ranked</h2>
+        <table id="rankTable">
+          <thead>
+            <tr><th>#</th><th>Model</th><th>Utility</th><th>Confidence</th><th>Cost / call</th><th>Latency</th></tr>
+          </thead>
+          <tbody id="rankTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <section class="card" style="margin-top:24px;">
+    <h2>How COMPASS routes a request</h2>
+    <div class="arch-flow">
+      <span class="arch-node">Intake Agent<br><small>task-type classifier + complexity heuristic</small></span>
+      <span class="arch-arrow">→</span>
+      <span class="arch-node">Meta-Learner Agent<br><small>predicts quality/confidence priors</small></span>
+      <span class="arch-arrow">→</span>
+      <span class="arch-node">Bandit Agent<br><small>Thompson Sampling posteriors</small></span>
+      <span class="arch-arrow">→</span>
+      <span class="arch-node">Cost/Latency Agent<br><small>reconciles catalog vs. sampled</small></span>
+      <span class="arch-arrow">→</span>
+      <span class="arch-node">Optimizer Agent<br><small>weighted scalarization + Pareto</small></span>
+      <span class="arch-arrow">→</span>
+      <span class="arch-node branch">Explainer / Clarify<br><small>conditional low-confidence branch</small></span>
+    </div>
+    <div class="explain-grid">
+      <div class="explain-card">
+        <h3>Meta-learning</h3>
+        <p>A gradient-boosted regressor trained on historical (task, model) → (quality, confidence) logs
+        predicts expected performance for a <em>new</em> task from meta-features (task type, complexity,
+        length) — the classic "algorithm selection" framing of meta-learning: learn <em>which learner
+        to pick</em>, not the task itself.</p>
+      </div>
+      <div class="explain-card">
+        <h3>Bayesian bandit routing</h3>
+        <p>Each (task-type, model) pair keeps a Beta posterior over quality/confidence and a log-normal
+        posterior over cost/latency, warm-started from the meta-learner. Thompson Sampling draws one
+        plausible value per model per request and acts greedily on it — exploring uncertain models
+        without a manual epsilon schedule.</p>
+      </div>
+      <div class="explain-card">
+        <h3>Multi-objective optimization</h3>
+        <p>Sampled estimates are min-max normalized and combined via user-adjustable weights into a
+        single utility score, alongside an explicit Pareto-frontier check — so the trade-off is shown,
+        not hidden behind one number.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>COMPASS — AI Model Recommender using Meta-Learning. All inference on this page runs client-side
+      from a distilled model bundle; no API calls, no tracking.</span>
+    <a href="https://github.com/Yashit2005/ai-model-recommender" target="_blank" rel="noopener">github.com/Yashit2005/ai-model-recommender</a>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

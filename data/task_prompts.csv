@@ -1,0 +1,2201 @@
+prompt,task_type
+Label the following healthcare policy news headline by topic category.,classification
+Tag this cryptocurrency document with the correct compliance category.,classification
+Pull the key-value fields out of this electric vehicles invoice text.,data_extraction
+Determine the sentiment of this review about public transit.,sentiment_analysis
+Analyze the emotional tone of this social media post about agriculture.,sentiment_analysis
+Translate this paragraph about social media into French.,translation
+Analyze the emotional tone of this social media post about public transit.,sentiment_analysis
+Compose a poem about machine learning.,creative_writing
+Draft a product launch narrative for electric vehicles.,creative_writing
+Solve this multi-step word problem involving cloud infrastructure and show your work.,math_reasoning
+Compute the derivative and explain each step for a function related to cloud infrastructure.,math_reasoning
+Extract all named entities and dates from this renewable energy document.,data_extraction
+What are the main causes of urban planning?,qa_factual
+Have a multi-turn conversation helping a user plan renewable energy.,conversational
+Extract all named entities and dates from this financial markets document.,data_extraction
+When and why did quarterly earnings become significant?,qa_factual
+Analyze the emotional tone of this social media post about e-commerce trends.,sentiment_analysis
+Implement a Go class to parses a CSV file.,code_generation
+"Score this renewable energy customer feedback as positive, neutral, or negative.",sentiment_analysis
+Label the following healthcare policy news headline by topic category.,classification
+Respond as a friendly assistant to a question about agriculture.,conversational
+Determine the sentiment of this review about public transit.,sentiment_analysis
+"Score this urban planning customer feedback as positive, neutral, or negative.",sentiment_analysis
+Analyze the emotional tone of this social media post about electric vehicles.,sentiment_analysis
+Write an executive summary of the attached space exploration whitepaper.,summarization
+Respond as a friendly assistant to a question about climate change.,conversational
+Write dialogue between two characters discussing urban planning.,creative_writing
+Determine the sentiment of this review about genomics.,sentiment_analysis
+Draft a product launch narrative for space exploration.,creative_writing
+Write unit tests in Java for a module that caches API responses.,code_generation
+What are the main causes of healthcare policy?,qa_factual
+Write a short story about genomics set in a near-future city.,creative_writing
+Continue this customer support chat about electric vehicles helpfully.,conversational
+Compare and contrast two approaches to machine learning.,qa_factual
+Have a multi-turn conversation helping a user plan cybersecurity.,conversational
+Work through this probability puzzle about renewable energy.,math_reasoning
+Respond as a friendly assistant to a question about climate change.,conversational
+Condense this cloud infrastructure meeting transcript into key action items.,summarization
+Write an executive summary of the attached education technology whitepaper.,summarization
+Write an executive summary of the attached machine learning whitepaper.,summarization
+Extract all named entities and dates from this space exploration document.,data_extraction
+Translate this paragraph about agriculture into French.,translation
+Work through this probability puzzle about remote work.,math_reasoning
+Refactor this JavaScript code so that reverses a linked list runs in less memory.,code_generation
+Work through this probability puzzle about remote work.,math_reasoning
+Write unit tests in TypeScript for a module that reverses a linked list.,code_generation
+Give a one-paragraph summary of this report on cloud infrastructure.,summarization
+Extract all named entities and dates from this social media document.,data_extraction
+Classify this customer ticket about cybersecurity into a support category.,classification
+Refactor this TypeScript code so that reverses a linked list runs in less memory.,code_generation
+Compute the derivative and explain each step for a function related to machine learning.,math_reasoning
+Have a multi-turn conversation helping a user plan electric vehicles.,conversational
+Translate this paragraph about cybersecurity into French.,translation
+Compose a poem about machine learning.,creative_writing
+Have a multi-turn conversation helping a user plan climate change.,conversational
+Write an executive summary of the attached financial markets whitepaper.,summarization
+Pull the key-value fields out of this agriculture invoice text.,data_extraction
+Analyze the emotional tone of this social media post about social media.,sentiment_analysis
+Compare and contrast two approaches to cloud infrastructure.,qa_factual
+Solve this multi-step word problem involving agriculture and show your work.,math_reasoning
+Convert this cloud infrastructure legal clause from German to English.,translation
+Extract structured JSON fields from this cryptocurrency contract excerpt.,data_extraction
+Prove that the given statement about remote work holds for all n.,math_reasoning
+Determine the sentiment of this review about healthcare policy.,sentiment_analysis
+Extract structured JSON fields from this remote work contract excerpt.,data_extraction
+Summarize the following article about education technology in three sentences.,summarization
+Determine the sentiment of this review about quarterly earnings.,sentiment_analysis
+Fix the bug in this C++ snippet that causes merges two sorted arrays to fail.,code_generation
+Classify this customer ticket about climate change into a support category.,classification
+Condense this machine learning meeting transcript into key action items.,summarization
+Label the following space exploration news headline by topic category.,classification
+Pull the key-value fields out of this e-commerce trends invoice text.,data_extraction
+Have a multi-turn conversation helping a user plan cloud infrastructure.,conversational
+What are the main causes of renewable energy?,qa_factual
+Work through this probability puzzle about machine learning.,math_reasoning
+Analyze the emotional tone of this social media post about public transit.,sentiment_analysis
+Compare and contrast two approaches to cybersecurity.,qa_factual
+Respond as a friendly assistant to a question about remote work.,conversational
+Tag this space exploration document with the correct compliance category.,classification
+"Score this agriculture customer feedback as positive, neutral, or negative.",sentiment_analysis
+Respond as a friendly assistant to a question about electric vehicles.,conversational
+Write an executive summary of the attached remote work whitepaper.,summarization
+Implement a JavaScript class to validates an email address.,code_generation
+Draft a product launch narrative for healthcare policy.,creative_writing
+Analyze the emotional tone of this social media post about education technology.,sentiment_analysis
+Translate this paragraph about cloud infrastructure into French.,translation
+Continue this customer support chat about public transit helpfully.,conversational
+Write dialogue between two characters discussing education technology.,creative_writing
+Work through this probability puzzle about cryptocurrency.,math_reasoning
+Compare and contrast two approaches to space exploration.,qa_factual
+Refactor this C++ code so that reverses a linked list runs in less memory.,code_generation
+Draft a product launch narrative for machine learning.,creative_writing
+Extract structured JSON fields from this remote work contract excerpt.,data_extraction
+Extract structured JSON fields from this social media contract excerpt.,data_extraction
+Write dialogue between two characters discussing quarterly earnings.,creative_writing
+Draft a product launch narrative for social media.,creative_writing
+Write an executive summary of the attached agriculture whitepaper.,summarization
+Respond as a friendly assistant to a question about machine learning.,conversational
+Work through this probability puzzle about supply chain logistics.,math_reasoning
+Prove that the given statement about cybersecurity holds for all n.,math_reasoning
+Extract all named entities and dates from this quarterly earnings document.,data_extraction
+Refactor this Python code so that detects duplicate entries runs in less memory.,code_generation
+"Score this machine learning customer feedback as positive, neutral, or negative.",sentiment_analysis
+Tag this agriculture document with the correct compliance category.,classification
+Classify this customer ticket about space exploration into a support category.,classification
+Summarize the following article about e-commerce trends in three sentences.,summarization
+Classify this customer ticket about financial markets into a support category.,classification
+Explain how social media works in simple terms.,qa_factual
+Condense this machine learning meeting transcript into key action items.,summarization
+Compose a poem about e-commerce trends.,creative_writing
+Explain how cryptocurrency works in simple terms.,qa_factual
+Have a multi-turn conversation helping a user plan agriculture.,conversational
+Extract all named entities and dates from this cybersecurity document.,data_extraction
+Compare and contrast two approaches to machine learning.,qa_factual
+Compose a poem about social media.,creative_writing
+Give a one-paragraph summary of this report on space exploration.,summarization
+Write a JavaScript function that caches API responses.,code_generation
+Extract all named entities and dates from this financial markets document.,data_extraction
+Explain how cybersecurity works in simple terms.,qa_factual
+Write a Rust function that rate-limits requests.,code_generation
+Draft a product launch narrative for social media.,creative_writing
+Convert this e-commerce trends legal clause from German to English.,translation
+Compute the derivative and explain each step for a function related to climate change.,math_reasoning
+Extract all named entities and dates from this agriculture document.,data_extraction
+Summarize the following article about cybersecurity in three sentences.,summarization
+Work through this probability puzzle about supply chain logistics.,math_reasoning
+Pull the key-value fields out of this agriculture invoice text.,data_extraction
+Refactor this TypeScript code so that detects duplicate entries runs in less memory.,code_generation
+Compare and contrast two approaches to agriculture.,qa_factual
+Compose a poem about public transit.,creative_writing
+Compare and contrast two approaches to cryptocurrency.,qa_factual
+Write an executive summary of the attached remote work whitepaper.,summarization
+What are the main causes of financial markets?,qa_factual
+Write an executive summary of the attached public transit whitepaper.,summarization
+Extract structured JSON fields from this supply chain logistics contract excerpt.,data_extraction
+Analyze the emotional tone of this social media post about electric vehicles.,sentiment_analysis
+Write an executive summary of the attached agriculture whitepaper.,summarization
+When and why did genomics become significant?,qa_factual
+What are the main causes of electric vehicles?,qa_factual
+"Score this public transit customer feedback as positive, neutral, or negative.",sentiment_analysis
+Give a one-paragraph summary of this report on remote work.,summarization
+Tag this genomics document with the correct compliance category.,classification
+Write a short story about cryptocurrency set in a near-future city.,creative_writing
+Write dialogue between two characters discussing e-commerce trends.,creative_writing
+Pull the key-value fields out of this climate change invoice text.,data_extraction
+Fix the bug in this C++ snippet that causes serializes an object to JSON to fail.,code_generation
+Tag this renewable energy document with the correct compliance category.,classification
+Extract all named entities and dates from this e-commerce trends document.,data_extraction
+Condense this quarterly earnings meeting transcript into key action items.,summarization
+Draft a product launch narrative for social media.,creative_writing
+Draft a product launch narrative for cybersecurity.,creative_writing
+Compute the derivative and explain each step for a function related to supply chain logistics.,math_reasoning
+"Translate the following space exploration product description into Spanish, preserving tone.",translation
+Prove that the given statement about remote work holds for all n.,math_reasoning
+Summarize the following article about healthcare policy in three sentences.,summarization
+Write a short story about supply chain logistics set in a near-future city.,creative_writing
+Draft a product launch narrative for space exploration.,creative_writing
+Condense this space exploration meeting transcript into key action items.,summarization
+Implement a JavaScript class to computes a moving average.,code_generation
+Respond as a friendly assistant to a question about healthcare policy.,conversational
+Write an executive summary of the attached social media whitepaper.,summarization
+Tag this machine learning document with the correct compliance category.,classification
+Analyze the emotional tone of this social media post about cloud infrastructure.,sentiment_analysis
+Pull the key-value fields out of this remote work invoice text.,data_extraction
+Write unit tests in Java for a module that parses a CSV file.,code_generation
+Extract all named entities and dates from this machine learning document.,data_extraction
+"Translate the following social media product description into Spanish, preserving tone.",translation
+Compute the derivative and explain each step for a function related to cybersecurity.,math_reasoning
+Tag this e-commerce trends document with the correct compliance category.,classification
+Convert this cybersecurity legal clause from German to English.,translation
+"Translate the following urban planning product description into Spanish, preserving tone.",translation
+Work through this probability puzzle about genomics.,math_reasoning
+What are the main causes of cryptocurrency?,qa_factual
+Fix the bug in this JavaScript snippet that causes reverses a linked list to fail.,code_generation
+Extract all named entities and dates from this healthcare policy document.,data_extraction
+Refactor this JavaScript code so that caches API responses runs in less memory.,code_generation
+Compute the derivative and explain each step for a function related to e-commerce trends.,math_reasoning
+Convert this space exploration legal clause from German to English.,translation
+Tag this urban planning document with the correct compliance category.,classification
+Have a multi-turn conversation helping a user plan renewable energy.,conversational
+Respond as a friendly assistant to a question about public transit.,conversational
+Have a multi-turn conversation helping a user plan agriculture.,conversational
+Summarize the following article about climate change in three sentences.,summarization
+Have a multi-turn conversation helping a user plan education technology.,conversational
+Write dialogue between two characters discussing cloud infrastructure.,creative_writing
+Give a one-paragraph summary of this report on cybersecurity.,summarization
+Explain how quarterly earnings works in simple terms.,qa_factual
+Condense this climate change meeting transcript into key action items.,summarization
+Pull the key-value fields out of this machine learning invoice text.,data_extraction
+Pull the key-value fields out of this genomics invoice text.,data_extraction
+Pull the key-value fields out of this education technology invoice text.,data_extraction
+Compose a poem about space exploration.,creative_writing
+Convert this cryptocurrency legal clause from German to English.,translation
+Explain how education technology works in simple terms.,qa_factual
+"Translate the following machine learning product description into Spanish, preserving tone.",translation
+Give a one-paragraph summary of this report on remote work.,summarization
+Refactor this Go code so that merges two sorted arrays runs in less memory.,code_generation
+Analyze the emotional tone of this social media post about space exploration.,sentiment_analysis
+Work through this probability puzzle about machine learning.,math_reasoning
+Give a one-paragraph summary of this report on climate change.,summarization
+Convert this financial markets legal clause from German to English.,translation
+"Translate the following education technology product description into Spanish, preserving tone.",translation
+When and why did machine learning become significant?,qa_factual
+Extract structured JSON fields from this e-commerce trends contract excerpt.,data_extraction
+Implement a Go class to rate-limits requests.,code_generation
+Compare and contrast two approaches to e-commerce trends.,qa_factual
+Draft a product launch narrative for genomics.,creative_writing
+When and why did agriculture become significant?,qa_factual
+Continue this customer support chat about social media helpfully.,conversational
+Draft a product launch narrative for agriculture.,creative_writing
+Fix the bug in this Rust snippet that causes caches API responses to fail.,code_generation
+Condense this electric vehicles meeting transcript into key action items.,summarization
+Write unit tests in Go for a module that parses a CSV file.,code_generation
+Write an executive summary of the attached cybersecurity whitepaper.,summarization
+Determine the sentiment of this review about renewable energy.,sentiment_analysis
+Write a C++ function that sorts a nested list.,code_generation
+Summarize the following article about e-commerce trends in three sentences.,summarization
+Analyze the emotional tone of this social media post about genomics.,sentiment_analysis
+Respond as a friendly assistant to a question about renewable energy.,conversational
+Work through this probability puzzle about social media.,math_reasoning
+Condense this financial markets meeting transcript into key action items.,summarization
+"Translate the following machine learning product description into Spanish, preserving tone.",translation
+Convert this climate change legal clause from German to English.,translation
+Extract structured JSON fields from this cybersecurity contract excerpt.,data_extraction
+"Score this public transit customer feedback as positive, neutral, or negative.",sentiment_analysis
+Analyze the emotional tone of this social media post about remote work.,sentiment_analysis
+Summarize the following article about space exploration in three sentences.,summarization
+Compare and contrast two approaches to climate change.,qa_factual
+Condense this climate change meeting transcript into key action items.,summarization
+Tag this financial markets document with the correct compliance category.,classification
+Label the following agriculture news headline by topic category.,classification
+Label the following climate change news headline by topic category.,classification
+Tag this quarterly earnings document with the correct compliance category.,classification
+Convert this space exploration legal clause from German to English.,translation
+Translate this paragraph about urban planning into French.,translation
+Extract structured JSON fields from this financial markets contract excerpt.,data_extraction
+Extract structured JSON fields from this genomics contract excerpt.,data_extraction
+Compare and contrast two approaches to education technology.,qa_factual
+Fix the bug in this JavaScript snippet that causes reverses a linked list to fail.,code_generation
+Label the following cryptocurrency news headline by topic category.,classification
+Continue this customer support chat about climate change helpfully.,conversational
+"Score this renewable energy customer feedback as positive, neutral, or negative.",sentiment_analysis
+Compose a poem about social media.,creative_writing
+Fix the bug in this TypeScript snippet that causes sorts a nested list to fail.,code_generation
+Convert this space exploration legal clause from German to English.,translation
+Classify this customer ticket about climate change into a support category.,classification
+Write a short story about financial markets set in a near-future city.,creative_writing
+Compose a poem about electric vehicles.,creative_writing
+Continue this customer support chat about remote work helpfully.,conversational
+Convert this space exploration legal clause from German to English.,translation
+Extract all named entities and dates from this financial markets document.,data_extraction
+Extract all named entities and dates from this cryptocurrency document.,data_extraction
+Write an executive summary of the attached financial markets whitepaper.,summarization
+Refactor this Java code so that merges two sorted arrays runs in less memory.,code_generation
+"Score this machine learning customer feedback as positive, neutral, or negative.",sentiment_analysis
+What are the main causes of agriculture?,qa_factual
+Continue this customer support chat about healthcare policy helpfully.,conversational
+Give a one-paragraph summary of this report on cloud infrastructure.,summarization
+Continue this customer support chat about agriculture helpfully.,conversational
+Respond as a friendly assistant to a question about financial markets.,conversational
+Convert this cloud infrastructure legal clause from German to English.,translation
+Explain how public transit works in simple terms.,qa_factual
+Analyze the emotional tone of this social media post about cybersecurity.,sentiment_analysis
+Analyze the emotional tone of this social media post about cryptocurrency.,sentiment_analysis
+Write an executive summary of the attached agriculture whitepaper.,summarization
+Fix the bug in this JavaScript snippet that causes merges two sorted arrays to fail.,code_generation
+Summarize the following article about public transit in three sentences.,summarization
+Write a short story about social media set in a near-future city.,creative_writing
+Write dialogue between two characters discussing supply chain logistics.,creative_writing
+Respond as a friendly assistant to a question about agriculture.,conversational
+Compare and contrast two approaches to public transit.,qa_factual
+Translate this paragraph about cryptocurrency into French.,translation
+Write a short story about education technology set in a near-future city.,creative_writing
+Respond as a friendly assistant to a question about quarterly earnings.,conversational
+Implement a Go class to computes a moving average.,code_generation
+Extract structured JSON fields from this quarterly earnings contract excerpt.,data_extraction
+Write unit tests in Java for a module that caches API responses.,code_generation
+Give a one-paragraph summary of this report on financial markets.,summarization
+When and why did climate change become significant?,qa_factual
+Implement a Go class to merges two sorted arrays.,code_generation
+Extract all named entities and dates from this urban planning document.,data_extraction
+Continue this customer support chat about social media helpfully.,conversational
+Translate this paragraph about healthcare policy into French.,translation
+Classify this customer ticket about machine learning into a support category.,classification
+Determine the sentiment of this review about electric vehicles.,sentiment_analysis
+When and why did public transit become significant?,qa_factual
+Condense this e-commerce trends meeting transcript into key action items.,summarization
+Work through this probability puzzle about climate change.,math_reasoning
+Analyze the emotional tone of this social media post about renewable energy.,sentiment_analysis
+Refactor this Python code so that parses a CSV file runs in less memory.,code_generation
+Label the following healthcare policy news headline by topic category.,classification
+Explain how healthcare policy works in simple terms.,qa_factual
+"Score this renewable energy customer feedback as positive, neutral, or negative.",sentiment_analysis
+Fix the bug in this JavaScript snippet that causes caches API responses to fail.,code_generation
+Have a multi-turn conversation helping a user plan cryptocurrency.,conversational
+Give a one-paragraph summary of this report on urban planning.,summarization
+Determine the sentiment of this review about remote work.,sentiment_analysis
+Tag this cloud infrastructure document with the correct compliance category.,classification
+Pull the key-value fields out of this healthcare policy invoice text.,data_extraction
+Determine the sentiment of this review about cryptocurrency.,sentiment_analysis
+Translate this paragraph about e-commerce trends into French.,translation
+Compose a poem about e-commerce trends.,creative_writing
+Extract structured JSON fields from this quarterly earnings contract excerpt.,data_extraction
+Fix the bug in this Rust snippet that causes serializes an object to JSON to fail.,code_generation
+Compare and contrast two approaches to financial markets.,qa_factual
+Write an executive summary of the attached cryptocurrency whitepaper.,summarization
+Analyze the emotional tone of this social media post about climate change.,sentiment_analysis
+Solve this multi-step word problem involving machine learning and show your work.,math_reasoning
+"Score this machine learning customer feedback as positive, neutral, or negative.",sentiment_analysis
+When and why did climate change become significant?,qa_factual
+Write an executive summary of the attached quarterly earnings whitepaper.,summarization
+"Translate the following public transit product description into Spanish, preserving tone.",translation
+Condense this e-commerce trends meeting transcript into key action items.,summarization
+Compare and contrast two approaches to cybersecurity.,qa_factual
+Classify this customer ticket about social media into a support category.,classification
+Give a one-paragraph summary of this report on cybersecurity.,summarization
+Write dialogue between two characters discussing cybersecurity.,creative_writing
+Tag this space exploration document with the correct compliance category.,classification
+Tag this cryptocurrency document with the correct compliance category.,classification
+Write an executive summary of the attached electric vehicles whitepaper.,summarization
+Classify this customer ticket about cryptocurrency into a support category.,classification
+Convert this genomics legal clause from German to English.,translation
+Write unit tests in Go for a module that serializes an object to JSON.,code_generation
+Compute the derivative and explain each step for a function related to electric vehicles.,math_reasoning
+Write an executive summary of the attached renewable energy whitepaper.,summarization
+When and why did remote work become significant?,qa_factual
+Solve this multi-step word problem involving education technology and show your work.,math_reasoning
+Draft a product launch narrative for healthcare policy.,creative_writing
+Extract all named entities and dates from this quarterly earnings document.,data_extraction
+Write an executive summary of the attached genomics whitepaper.,summarization
+Write dialogue between two characters discussing cloud infrastructure.,creative_writing
+Extract structured JSON fields from this quarterly earnings contract excerpt.,data_extraction
+Extract structured JSON fields from this social media contract excerpt.,data_extraction
+Translate this paragraph about social media into French.,translation
+Label the following supply chain logistics news headline by topic category.,classification
+Compute the derivative and explain each step for a function related to renewable energy.,math_reasoning
+What are the main causes of healthcare policy?,qa_factual
+Continue this customer support chat about electric vehicles helpfully.,conversational
+Determine the sentiment of this review about urban planning.,sentiment_analysis
+When and why did urban planning become significant?,qa_factual
+Label the following genomics news headline by topic category.,classification
+Solve this multi-step word problem involving machine learning and show your work.,math_reasoning
+Tag this healthcare policy document with the correct compliance category.,classification
+Continue this customer support chat about social media helpfully.,conversational
+Respond as a friendly assistant to a question about space exploration.,conversational
+Condense this quarterly earnings meeting transcript into key action items.,summarization
+Continue this customer support chat about cybersecurity helpfully.,conversational
+Condense this supply chain logistics meeting transcript into key action items.,summarization
+Compare and contrast two approaches to public transit.,qa_factual
+Fix the bug in this JavaScript snippet that causes sorts a nested list to fail.,code_generation
+Continue this customer support chat about social media helpfully.,conversational
+Write unit tests in C++ for a module that parses a CSV file.,code_generation
+Give a one-paragraph summary of this report on social media.,summarization
+Convert this urban planning legal clause from German to English.,translation
+Write an executive summary of the attached supply chain logistics whitepaper.,summarization
+What are the main causes of electric vehicles?,qa_factual
+Label the following remote work news headline by topic category.,classification
+Prove that the given statement about social media holds for all n.,math_reasoning
+Fix the bug in this Go snippet that causes parses a CSV file to fail.,code_generation
+Refactor this C++ code so that rate-limits requests runs in less memory.,code_generation
+Write dialogue between two characters discussing education technology.,creative_writing
+Give a one-paragraph summary of this report on space exploration.,summarization
+Convert this cybersecurity legal clause from German to English.,translation
+Pull the key-value fields out of this machine learning invoice text.,data_extraction
+Extract all named entities and dates from this urban planning document.,data_extraction
+Write a short story about cloud infrastructure set in a near-future city.,creative_writing
+Pull the key-value fields out of this social media invoice text.,data_extraction
+Solve this multi-step word problem involving supply chain logistics and show your work.,math_reasoning
+"Score this urban planning customer feedback as positive, neutral, or negative.",sentiment_analysis
+Respond as a friendly assistant to a question about space exploration.,conversational
+Work through this probability puzzle about supply chain logistics.,math_reasoning
+Write dialogue between two characters discussing space exploration.,creative_writing
+Respond as a friendly assistant to a question about urban planning.,conversational
+Explain how remote work works in simple terms.,qa_factual
+Give a one-paragraph summary of this report on e-commerce trends.,summarization
+Pull the key-value fields out of this cryptocurrency invoice text.,data_extraction
+Tag this financial markets document with the correct compliance category.,classification
+When and why did genomics become significant?,qa_factual
+Implement a C++ class to serializes an object to JSON.,code_generation
+"Translate the following renewable energy product description into Spanish, preserving tone.",translation
+Extract structured JSON fields from this cryptocurrency contract excerpt.,data_extraction
+Analyze the emotional tone of this social media post about e-commerce trends.,sentiment_analysis
+Work through this probability puzzle about financial markets.,math_reasoning
+Have a multi-turn conversation helping a user plan electric vehicles.,conversational
+Compose a poem about quarterly earnings.,creative_writing
+Compute the derivative and explain each step for a function related to cybersecurity.,math_reasoning
+Extract structured JSON fields from this education technology contract excerpt.,data_extraction
+Solve this multi-step word problem involving healthcare policy and show your work.,math_reasoning
+Have a multi-turn conversation helping a user plan social media.,conversational
+Write a short story about e-commerce trends set in a near-future city.,creative_writing
+Extract structured JSON fields from this agriculture contract excerpt.,data_extraction
+Label the following space exploration news headline by topic category.,classification
+Label the following remote work news headline by topic category.,classification
+Convert this financial markets legal clause from German to English.,translation
+Extract all named entities and dates from this space exploration document.,data_extraction
+"Translate the following healthcare policy product description into Spanish, preserving tone.",translation
+Classify this customer ticket about electric vehicles into a support category.,classification
+Write a JavaScript function that sorts a nested list.,code_generation
+Convert this remote work legal clause from German to English.,translation
+Translate this paragraph about cloud infrastructure into French.,translation
+Have a multi-turn conversation helping a user plan climate change.,conversational
+Explain how financial markets works in simple terms.,qa_factual
+What are the main causes of cryptocurrency?,qa_factual
+"Translate the following urban planning product description into Spanish, preserving tone.",translation
+Continue this customer support chat about social media helpfully.,conversational
+Analyze the emotional tone of this social media post about remote work.,sentiment_analysis
+Extract structured JSON fields from this space exploration contract excerpt.,data_extraction
+Translate this paragraph about social media into French.,translation
+Analyze the emotional tone of this social media post about supply chain logistics.,sentiment_analysis
+Label the following financial markets news headline by topic category.,classification
+Compose a poem about e-commerce trends.,creative_writing
+Continue this customer support chat about climate change helpfully.,conversational
+Refactor this Rust code so that rate-limits requests runs in less memory.,code_generation
+Write dialogue between two characters discussing urban planning.,creative_writing
+Compare and contrast two approaches to e-commerce trends.,qa_factual
+Classify this customer ticket about social media into a support category.,classification
+Write a short story about electric vehicles set in a near-future city.,creative_writing
+Extract all named entities and dates from this urban planning document.,data_extraction
+Analyze the emotional tone of this social media post about climate change.,sentiment_analysis
+"Translate the following social media product description into Spanish, preserving tone.",translation
+Compose a poem about social media.,creative_writing
+Write a TypeScript function that caches API responses.,code_generation
+Extract all named entities and dates from this quarterly earnings document.,data_extraction
+Compose a poem about space exploration.,creative_writing
+Draft a product launch narrative for supply chain logistics.,creative_writing
+Write unit tests in Python for a module that rate-limits requests.,code_generation
+Refactor this JavaScript code so that rate-limits requests runs in less memory.,code_generation
+Fix the bug in this JavaScript snippet that causes parses a CSV file to fail.,code_generation
+Extract all named entities and dates from this agriculture document.,data_extraction
+"Score this quarterly earnings customer feedback as positive, neutral, or negative.",sentiment_analysis
+What are the main causes of remote work?,qa_factual
+Give a one-paragraph summary of this report on e-commerce trends.,summarization
+"Translate the following remote work product description into Spanish, preserving tone.",translation
+Write a short story about education technology set in a near-future city.,creative_writing
+Work through this probability puzzle about electric vehicles.,math_reasoning
+Refactor this TypeScript code so that computes a moving average runs in less memory.,code_generation
+Write a Java function that validates an email address.,code_generation
+Pull the key-value fields out of this cybersecurity invoice text.,data_extraction
+Pull the key-value fields out of this machine learning invoice text.,data_extraction
+Draft a product launch narrative for supply chain logistics.,creative_writing
+Analyze the emotional tone of this social media post about space exploration.,sentiment_analysis
+Prove that the given statement about genomics holds for all n.,math_reasoning
+What are the main causes of education technology?,qa_factual
+Compare and contrast two approaches to machine learning.,qa_factual
+Translate this paragraph about renewable energy into French.,translation
+Implement a Java class to sorts a nested list.,code_generation
+Tag this social media document with the correct compliance category.,classification
+Explain how genomics works in simple terms.,qa_factual
+"Translate the following social media product description into Spanish, preserving tone.",translation
+Extract all named entities and dates from this quarterly earnings document.,data_extraction
+Draft a product launch narrative for education technology.,creative_writing
+Compose a poem about genomics.,creative_writing
+Summarize the following article about agriculture in three sentences.,summarization
+Tag this renewable energy document with the correct compliance category.,classification
+Have a multi-turn conversation helping a user plan quarterly earnings.,conversational
+Compose a poem about quarterly earnings.,creative_writing
+Respond as a friendly assistant to a question about quarterly earnings.,conversational
+Respond as a friendly assistant to a question about machine learning.,conversational
+Have a multi-turn conversation helping a user plan electric vehicles.,conversational
+Determine the sentiment of this review about genomics.,sentiment_analysis
+Solve this multi-step word problem involving public transit and show your work.,math_reasoning
+Translate this paragraph about healthcare policy into French.,translation
+Implement a JavaScript class to merges two sorted arrays.,code_generation
+Analyze the emotional tone of this social media post about financial markets.,sentiment_analysis
+Write dialogue between two characters discussing quarterly earnings.,creative_writing
+Convert this agriculture legal clause from German to English.,translation
+Summarize the following article about e-commerce trends in three sentences.,summarization
+Translate this paragraph about machine learning into French.,translation
+Write dialogue between two characters discussing remote work.,creative_writing
+Determine the sentiment of this review about e-commerce trends.,sentiment_analysis
+Draft a product launch narrative for cybersecurity.,creative_writing
+Explain how cloud infrastructure works in simple terms.,qa_factual
+Fix the bug in this JavaScript snippet that causes validates an email address to fail.,code_generation
+Compose a poem about urban planning.,creative_writing
+Explain how public transit works in simple terms.,qa_factual
+Have a multi-turn conversation helping a user plan supply chain logistics.,conversational
+Tag this public transit document with the correct compliance category.,classification
+Solve this multi-step word problem involving cloud infrastructure and show your work.,math_reasoning
+Analyze the emotional tone of this social media post about e-commerce trends.,sentiment_analysis
+"Score this machine learning customer feedback as positive, neutral, or negative.",sentiment_analysis
+Explain how quarterly earnings works in simple terms.,qa_factual
+Summarize the following article about urban planning in three sentences.,summarization
+Write an executive summary of the attached healthcare policy whitepaper.,summarization
+Prove that the given statement about education technology holds for all n.,math_reasoning
+Work through this probability puzzle about agriculture.,math_reasoning
+"Translate the following remote work product description into Spanish, preserving tone.",translation
+Write dialogue between two characters discussing climate change.,creative_writing
+Classify this customer ticket about quarterly earnings into a support category.,classification
+Convert this financial markets legal clause from German to English.,translation
+Write dialogue between two characters discussing cloud infrastructure.,creative_writing
+Summarize the following article about education technology in three sentences.,summarization
+Tag this financial markets document with the correct compliance category.,classification
+Fix the bug in this JavaScript snippet that causes merges two sorted arrays to fail.,code_generation
+Compare and contrast two approaches to agriculture.,qa_factual
+Tag this healthcare policy document with the correct compliance category.,classification
+Write a short story about cryptocurrency set in a near-future city.,creative_writing
+Classify this customer ticket about quarterly earnings into a support category.,classification
+Solve this multi-step word problem involving cybersecurity and show your work.,math_reasoning
+Write a C++ function that parses a CSV file.,code_generation
+Give a one-paragraph summary of this report on agriculture.,summarization
+Analyze the emotional tone of this social media post about remote work.,sentiment_analysis
+Implement a TypeScript class to computes a moving average.,code_generation
+Translate this paragraph about remote work into French.,translation
+Extract structured JSON fields from this social media contract excerpt.,data_extraction
+Draft a product launch narrative for electric vehicles.,creative_writing
+Extract all named entities and dates from this quarterly earnings document.,data_extraction
+Compare and contrast two approaches to quarterly earnings.,qa_factual
+Write an executive summary of the attached cybersecurity whitepaper.,summarization
+Analyze the emotional tone of this social media post about urban planning.,sentiment_analysis
+Compare and contrast two approaches to cloud infrastructure.,qa_factual
+Refactor this Java code so that reverses a linked list runs in less memory.,code_generation
+Fix the bug in this Rust snippet that causes serializes an object to JSON to fail.,code_generation
+Tag this urban planning document with the correct compliance category.,classification
+Pull the key-value fields out of this financial markets invoice text.,data_extraction
+Give a one-paragraph summary of this report on remote work.,summarization
+Implement a JavaScript class to sorts a nested list.,code_generation
+Draft a product launch narrative for social media.,creative_writing
+Have a multi-turn conversation helping a user plan genomics.,conversational
+Have a multi-turn conversation helping a user plan cybersecurity.,conversational
+Determine the sentiment of this review about public transit.,sentiment_analysis
+Classify this customer ticket about agriculture into a support category.,classification
+Analyze the emotional tone of this social media post about renewable energy.,sentiment_analysis
+Convert this quarterly earnings legal clause from German to English.,translation
+Respond as a friendly assistant to a question about social media.,conversational
+Draft a product launch narrative for e-commerce trends.,creative_writing
+Translate this paragraph about cryptocurrency into French.,translation
+Tag this genomics document with the correct compliance category.,classification
+"Translate the following social media product description into Spanish, preserving tone.",translation
+Compare and contrast two approaches to cryptocurrency.,qa_factual
+Respond as a friendly assistant to a question about urban planning.,conversational
+Condense this education technology meeting transcript into key action items.,summarization
+Continue this customer support chat about climate change helpfully.,conversational
+"Translate the following electric vehicles product description into Spanish, preserving tone.",translation
+Have a multi-turn conversation helping a user plan cloud infrastructure.,conversational
+Explain how supply chain logistics works in simple terms.,qa_factual
+"Score this renewable energy customer feedback as positive, neutral, or negative.",sentiment_analysis
+Analyze the emotional tone of this social media post about remote work.,sentiment_analysis
+Solve this multi-step word problem involving healthcare policy and show your work.,math_reasoning
+Draft a product launch narrative for supply chain logistics.,creative_writing
+Classify this customer ticket about agriculture into a support category.,classification
+Pull the key-value fields out of this quarterly earnings invoice text.,data_extraction
+Solve this multi-step word problem involving financial markets and show your work.,math_reasoning
+Translate this paragraph about financial markets into French.,translation
+Compute the derivative and explain each step for a function related to genomics.,math_reasoning
+Write unit tests in Python for a module that parses a CSV file.,code_generation
+Respond as a friendly assistant to a question about remote work.,conversational
+Determine the sentiment of this review about electric vehicles.,sentiment_analysis
+Condense this space exploration meeting transcript into key action items.,summarization
+Respond as a friendly assistant to a question about public transit.,conversational
+Respond as a friendly assistant to a question about climate change.,conversational
+Compose a poem about cryptocurrency.,creative_writing
+Compare and contrast two approaches to social media.,qa_factual
+Determine the sentiment of this review about climate change.,sentiment_analysis
+Condense this healthcare policy meeting transcript into key action items.,summarization
+Analyze the emotional tone of this social media post about e-commerce trends.,sentiment_analysis
+Give a one-paragraph summary of this report on genomics.,summarization
+Determine the sentiment of this review about remote work.,sentiment_analysis
+Write a short story about cybersecurity set in a near-future city.,creative_writing
+Implement a C++ class to merges two sorted arrays.,code_generation
+Draft a product launch narrative for e-commerce trends.,creative_writing
+Classify this customer ticket about urban planning into a support category.,classification
+Compare and contrast two approaches to cryptocurrency.,qa_factual
+Extract structured JSON fields from this renewable energy contract excerpt.,data_extraction
+Extract all named entities and dates from this urban planning document.,data_extraction
+Continue this customer support chat about urban planning helpfully.,conversational
+Compare and contrast two approaches to machine learning.,qa_factual
+Write an executive summary of the attached electric vehicles whitepaper.,summarization
+Compose a poem about remote work.,creative_writing
+Continue this customer support chat about healthcare policy helpfully.,conversational
+Write an executive summary of the attached genomics whitepaper.,summarization
+Write unit tests in TypeScript for a module that rate-limits requests.,code_generation
+Solve this multi-step word problem involving financial markets and show your work.,math_reasoning
+Analyze the emotional tone of this social media post about social media.,sentiment_analysis
+Compare and contrast two approaches to cybersecurity.,qa_factual
+Determine the sentiment of this review about quarterly earnings.,sentiment_analysis
+Write an executive summary of the attached social media whitepaper.,summarization
+Have a multi-turn conversation helping a user plan electric vehicles.,conversational
+Explain how public transit works in simple terms.,qa_factual
+Pull the key-value fields out of this cloud infrastructure invoice text.,data_extraction
+Write a short story about cloud infrastructure set in a near-future city.,creative_writing
+Solve this multi-step word problem involving quarterly earnings and show your work.,math_reasoning
+Translate this paragraph about cybersecurity into French.,translation
+Work through this probability puzzle about urban planning.,math_reasoning
+Work through this probability puzzle about genomics.,math_reasoning
+Extract structured JSON fields from this social media contract excerpt.,data_extraction
+Summarize the following article about e-commerce trends in three sentences.,summarization
+Convert this electric vehicles legal clause from German to English.,translation
+Label the following e-commerce trends news headline by topic category.,classification
+Give a one-paragraph summary of this report on public transit.,summarization
+Analyze the emotional tone of this social media post about e-commerce trends.,sentiment_analysis
+Compose a poem about agriculture.,creative_writing
+Write unit tests in JavaScript for a module that sorts a nested list.,code_generation
+Continue this customer support chat about supply chain logistics helpfully.,conversational
+Respond as a friendly assistant to a question about electric vehicles.,conversational
+Extract all named entities and dates from this urban planning document.,data_extraction
+Refactor this Python code so that rate-limits requests runs in less memory.,code_generation
+What are the main causes of cybersecurity?,qa_factual
+Summarize the following article about remote work in three sentences.,summarization
+What are the main causes of machine learning?,qa_factual
+"Score this genomics customer feedback as positive, neutral, or negative.",sentiment_analysis
+Implement a C++ class to parses a CSV file.,code_generation
+Write a short story about supply chain logistics set in a near-future city.,creative_writing
+Classify this customer ticket about machine learning into a support category.,classification
+Compute the derivative and explain each step for a function related to climate change.,math_reasoning
+Summarize the following article about healthcare policy in three sentences.,summarization
+Write unit tests in C++ for a module that computes a moving average.,code_generation
+Have a multi-turn conversation helping a user plan financial markets.,conversational
+Give a one-paragraph summary of this report on social media.,summarization
+Write an executive summary of the attached space exploration whitepaper.,summarization
+Extract structured JSON fields from this electric vehicles contract excerpt.,data_extraction
+Write dialogue between two characters discussing machine learning.,creative_writing
+"Score this education technology customer feedback as positive, neutral, or negative.",sentiment_analysis
+"Score this cryptocurrency customer feedback as positive, neutral, or negative.",sentiment_analysis
+Explain how remote work works in simple terms.,qa_factual
+Extract all named entities and dates from this machine learning document.,data_extraction
+Convert this cloud infrastructure legal clause from German to English.,translation
+Convert this urban planning legal clause from German to English.,translation
+"Translate the following public transit product description into Spanish, preserving tone.",translation
+Have a multi-turn conversation helping a user plan supply chain logistics.,conversational
+Continue this customer support chat about urban planning helpfully.,conversational
+Extract structured JSON fields from this healthcare policy contract excerpt.,data_extraction
+Write dialogue between two characters discussing cloud infrastructure.,creative_writing
+Extract all named entities and dates from this machine learning document.,data_extraction
+Pull the key-value fields out of this climate change invoice text.,data_extraction
+Extract structured JSON fields from this healthcare policy contract excerpt.,data_extraction
+"Score this quarterly earnings customer feedback as positive, neutral, or negative.",sentiment_analysis
+Analyze the emotional tone of this social media post about public transit.,sentiment_analysis
+"Translate the following cloud infrastructure product description into Spanish, preserving tone.",translation
+Convert this healthcare policy legal clause from German to English.,translation
+"Score this healthcare policy customer feedback as positive, neutral, or negative.",sentiment_analysis
+When and why did machine learning become significant?,qa_factual
+Classify this customer ticket about space exploration into a support category.,classification
+Translate this paragraph about space exploration into French.,translation
+Solve this multi-step word problem involving supply chain logistics and show your work.,math_reasoning
+Summarize the following article about cryptocurrency in three sentences.,summarization
+Translate this paragraph about financial markets into French.,translation
+Extract all named entities and dates from this urban planning document.,data_extraction
+Solve this multi-step word problem involving climate change and show your work.,math_reasoning
+What are the main causes of cybersecurity?,qa_factual
+Draft a product launch narrative for public transit.,creative_writing
+"Score this machine learning customer feedback as positive, neutral, or negative.",sentiment_analysis
+Respond as a friendly assistant to a question about public transit.,conversational
+Work through this probability puzzle about climate change.,math_reasoning
+Have a multi-turn conversation helping a user plan cloud infrastructure.,conversational
+Determine the sentiment of this review about quarterly earnings.,sentiment_analysis
+Work through this probability puzzle about climate change.,math_reasoning
+Prove that the given statement about space exploration holds for all n.,math_reasoning
+Compare and contrast two approaches to healthcare policy.,qa_factual
+Summarize the following article about quarterly earnings in three sentences.,summarization
+When and why did urban planning become significant?,qa_factual
+Respond as a friendly assistant to a question about machine learning.,conversational
+Extract structured JSON fields from this quarterly earnings contract excerpt.,data_extraction
+Work through this probability puzzle about cryptocurrency.,math_reasoning
+Pull the key-value fields out of this public transit invoice text.,data_extraction
+Write an executive summary of the attached quarterly earnings whitepaper.,summarization
+Summarize the following article about healthcare policy in three sentences.,summarization
+Compose a poem about education technology.,creative_writing
+Determine the sentiment of this review about agriculture.,sentiment_analysis
+Condense this urban planning meeting transcript into key action items.,summarization
+Tag this cryptocurrency document with the correct compliance category.,classification
+Convert this remote work legal clause from German to English.,translation
+Convert this renewable energy legal clause from German to English.,translation
+Refactor this Java code so that computes a moving average runs in less memory.,code_generation
+Compare and contrast two approaches to space exploration.,qa_factual
+Write a C++ function that computes a moving average.,code_generation
+Compose a poem about remote work.,creative_writing
+Tag this machine learning document with the correct compliance category.,classification
+Write an executive summary of the attached supply chain logistics whitepaper.,summarization
+Work through this probability puzzle about cybersecurity.,math_reasoning
+Give a one-paragraph summary of this report on space exploration.,summarization
+Write an executive summary of the attached social media whitepaper.,summarization
+Pull the key-value fields out of this education technology invoice text.,data_extraction
+Write an executive summary of the attached public transit whitepaper.,summarization
+Give a one-paragraph summary of this report on cybersecurity.,summarization
+Summarize the following article about social media in three sentences.,summarization
+Classify this customer ticket about cloud infrastructure into a support category.,classification
+Translate this paragraph about financial markets into French.,translation
+Compute the derivative and explain each step for a function related to remote work.,math_reasoning
+Determine the sentiment of this review about supply chain logistics.,sentiment_analysis
+Draft a product launch narrative for cybersecurity.,creative_writing
+Write an executive summary of the attached public transit whitepaper.,summarization
+Write an executive summary of the attached social media whitepaper.,summarization
+Extract all named entities and dates from this renewable energy document.,data_extraction
+Write an executive summary of the attached quarterly earnings whitepaper.,summarization
+Condense this education technology meeting transcript into key action items.,summarization
+Translate this paragraph about education technology into French.,translation
+Determine the sentiment of this review about electric vehicles.,sentiment_analysis
+Summarize the following article about genomics in three sentences.,summarization
+Work through this probability puzzle about social media.,math_reasoning
+Prove that the given statement about genomics holds for all n.,math_reasoning
+Summarize the following article about education technology in three sentences.,summarization
+Respond as a friendly assistant to a question about healthcare policy.,conversational
+Work through this probability puzzle about cybersecurity.,math_reasoning
+Extract all named entities and dates from this space exploration document.,data_extraction
+Analyze the emotional tone of this social media post about space exploration.,sentiment_analysis
+When and why did remote work become significant?,qa_factual
+"Score this healthcare policy customer feedback as positive, neutral, or negative.",sentiment_analysis
+Classify this customer ticket about e-commerce trends into a support category.,classification
+Draft a product launch narrative for social media.,creative_writing
+Have a multi-turn conversation helping a user plan cloud infrastructure.,conversational
+Explain how supply chain logistics works in simple terms.,qa_factual
+Write unit tests in Rust for a module that sorts a nested list.,code_generation
+Fix the bug in this Go snippet that causes computes a moving average to fail.,code_generation
+When and why did education technology become significant?,qa_factual
+Tag this e-commerce trends document with the correct compliance category.,classification
+Refactor this TypeScript code so that merges two sorted arrays runs in less memory.,code_generation
+Compose a poem about cloud infrastructure.,creative_writing
+Continue this customer support chat about cryptocurrency helpfully.,conversational
+Write unit tests in Rust for a module that reverses a linked list.,code_generation
+Compute the derivative and explain each step for a function related to remote work.,math_reasoning
+Write an executive summary of the attached social media whitepaper.,summarization
+Compose a poem about public transit.,creative_writing
+Extract all named entities and dates from this social media document.,data_extraction
+Extract all named entities and dates from this cryptocurrency document.,data_extraction
+Extract structured JSON fields from this social media contract excerpt.,data_extraction
+Summarize the following article about healthcare policy in three sentences.,summarization
+Summarize the following article about agriculture in three sentences.,summarization
+Write dialogue between two characters discussing urban planning.,creative_writing
+Respond as a friendly assistant to a question about cybersecurity.,conversational
+Work through this probability puzzle about genomics.,math_reasoning
+Pull the key-value fields out of this quarterly earnings invoice text.,data_extraction
+Write a TypeScript function that sorts a nested list.,code_generation
+Compose a poem about space exploration.,creative_writing
+Work through this probability puzzle about social media.,math_reasoning
+Condense this machine learning meeting transcript into key action items.,summarization
+What are the main causes of social media?,qa_factual
+Label the following social media news headline by topic category.,classification
+Translate this paragraph about space exploration into French.,translation
+Solve this multi-step word problem involving renewable energy and show your work.,math_reasoning
+Work through this probability puzzle about genomics.,math_reasoning
+Implement a TypeScript class to validates an email address.,code_generation
+What are the main causes of cryptocurrency?,qa_factual
+Translate this paragraph about genomics into French.,translation
+Extract structured JSON fields from this social media contract excerpt.,data_extraction
+Continue this customer support chat about cryptocurrency helpfully.,conversational
+Write dialogue between two characters discussing machine learning.,creative_writing
+Compose a poem about quarterly earnings.,creative_writing
+Prove that the given statement about cloud infrastructure holds for all n.,math_reasoning
+Translate this paragraph about public transit into French.,translation
+Draft a product launch narrative for financial markets.,creative_writing
+Explain how supply chain logistics works in simple terms.,qa_factual
+Write a JavaScript function that computes a moving average.,code_generation
+When and why did social media become significant?,qa_factual
+Tag this cryptocurrency document with the correct compliance category.,classification
+Translate this paragraph about space exploration into French.,translation
+Prove that the given statement about education technology holds for all n.,math_reasoning
+Classify this customer ticket about financial markets into a support category.,classification
+Explain how electric vehicles works in simple terms.,qa_factual
+Classify this customer ticket about genomics into a support category.,classification
+Translate this paragraph about urban planning into French.,translation
+Compose a poem about urban planning.,creative_writing
+When and why did renewable energy become significant?,qa_factual
+"Score this financial markets customer feedback as positive, neutral, or negative.",sentiment_analysis
+"Score this financial markets customer feedback as positive, neutral, or negative.",sentiment_analysis
+Analyze the emotional tone of this social media post about financial markets.,sentiment_analysis
+Respond as a friendly assistant to a question about quarterly earnings.,conversational
+"Translate the following e-commerce trends product description into Spanish, preserving tone.",translation
+Refactor this Python code so that parses a CSV file runs in less memory.,code_generation
+Translate this paragraph about machine learning into French.,translation
+Summarize the following article about cryptocurrency in three sentences.,summarization
+Analyze the emotional tone of this social media post about urban planning.,sentiment_analysis
+Write a Rust function that detects duplicate entries.,code_generation
+Tag this urban planning document with the correct compliance category.,classification
+"Score this supply chain logistics customer feedback as positive, neutral, or negative.",sentiment_analysis
+Respond as a friendly assistant to a question about cybersecurity.,conversational
+Write unit tests in Rust for a module that detects duplicate entries.,code_generation
+Determine the sentiment of this review about climate change.,sentiment_analysis
+Write dialogue between two characters discussing space exploration.,creative_writing
+Have a multi-turn conversation helping a user plan space exploration.,conversational
+Tag this cryptocurrency document with the correct compliance category.,classification
+Pull the key-value fields out of this climate change invoice text.,data_extraction
+Solve this multi-step word problem involving machine learning and show your work.,math_reasoning
+"Translate the following cybersecurity product description into Spanish, preserving tone.",translation
+Classify this customer ticket about e-commerce trends into a support category.,classification
+Respond as a friendly assistant to a question about healthcare policy.,conversational
+Have a multi-turn conversation helping a user plan e-commerce trends.,conversational
+Analyze the emotional tone of this social media post about agriculture.,sentiment_analysis
+What are the main causes of healthcare policy?,qa_factual
+Prove that the given statement about supply chain logistics holds for all n.,math_reasoning
+Fix the bug in this Java snippet that causes rate-limits requests to fail.,code_generation
+Write a short story about cloud infrastructure set in a near-future city.,creative_writing
+Label the following agriculture news headline by topic category.,classification
+Label the following financial markets news headline by topic category.,classification
+Prove that the given statement about agriculture holds for all n.,math_reasoning
+Write dialogue between two characters discussing agriculture.,creative_writing
+Translate this paragraph about renewable energy into French.,translation
+Write dialogue between two characters discussing agriculture.,creative_writing
+Explain how social media works in simple terms.,qa_factual
+Continue this customer support chat about e-commerce trends helpfully.,conversational
+Label the following healthcare policy news headline by topic category.,classification
+Continue this customer support chat about cybersecurity helpfully.,conversational
+Respond as a friendly assistant to a question about healthcare policy.,conversational
+Determine the sentiment of this review about space exploration.,sentiment_analysis
+Respond as a friendly assistant to a question about machine learning.,conversational
+Analyze the emotional tone of this social media post about e-commerce trends.,sentiment_analysis
+Convert this remote work legal clause from German to English.,translation
+Condense this climate change meeting transcript into key action items.,summarization
+Label the following space exploration news headline by topic category.,classification
+Summarize the following article about supply chain logistics in three sentences.,summarization
+Pull the key-value fields out of this renewable energy invoice text.,data_extraction
+"Score this remote work customer feedback as positive, neutral, or negative.",sentiment_analysis
+Classify this customer ticket about financial markets into a support category.,classification
+Classify this customer ticket about cybersecurity into a support category.,classification
+Continue this customer support chat about genomics helpfully.,conversational
+Condense this cloud infrastructure meeting transcript into key action items.,summarization
+Write an executive summary of the attached public transit whitepaper.,summarization
+Work through this probability puzzle about supply chain logistics.,math_reasoning
+Compute the derivative and explain each step for a function related to machine learning.,math_reasoning
+Respond as a friendly assistant to a question about supply chain logistics.,conversational
+Compare and contrast two approaches to education technology.,qa_factual
+Tag this genomics document with the correct compliance category.,classification
+Extract all named entities and dates from this public transit document.,data_extraction
+Explain how supply chain logistics works in simple terms.,qa_factual
+Label the following cybersecurity news headline by topic category.,classification
+What are the main causes of healthcare policy?,qa_factual
+Write unit tests in Java for a module that detects duplicate entries.,code_generation
+Compute the derivative and explain each step for a function related to space exploration.,math_reasoning
+Convert this cybersecurity legal clause from German to English.,translation
+Have a multi-turn conversation helping a user plan remote work.,conversational
+Write an executive summary of the attached cloud infrastructure whitepaper.,summarization
+Prove that the given statement about e-commerce trends holds for all n.,math_reasoning
+Solve this multi-step word problem involving cloud infrastructure and show your work.,math_reasoning
+Compute the derivative and explain each step for a function related to supply chain logistics.,math_reasoning
+What are the main causes of renewable energy?,qa_factual
+Respond as a friendly assistant to a question about electric vehicles.,conversational
+Translate this paragraph about remote work into French.,translation
+Draft a product launch narrative for e-commerce trends.,creative_writing
+Compose a poem about e-commerce trends.,creative_writing
+Convert this space exploration legal clause from German to English.,translation
+Prove that the given statement about genomics holds for all n.,math_reasoning
+"Score this public transit customer feedback as positive, neutral, or negative.",sentiment_analysis
+Label the following social media news headline by topic category.,classification
+Label the following urban planning news headline by topic category.,classification
+Determine the sentiment of this review about public transit.,sentiment_analysis
+Have a multi-turn conversation helping a user plan genomics.,conversational
+Prove that the given statement about quarterly earnings holds for all n.,math_reasoning
+Classify this customer ticket about cloud infrastructure into a support category.,classification
+Respond as a friendly assistant to a question about e-commerce trends.,conversational
+Write a Python function that computes a moving average.,code_generation
+Compute the derivative and explain each step for a function related to remote work.,math_reasoning
+Translate this paragraph about agriculture into French.,translation
+Condense this machine learning meeting transcript into key action items.,summarization
+Translate this paragraph about genomics into French.,translation
+Extract all named entities and dates from this cloud infrastructure document.,data_extraction
+What are the main causes of genomics?,qa_factual
+Write dialogue between two characters discussing electric vehicles.,creative_writing
+Compose a poem about space exploration.,creative_writing
+Extract all named entities and dates from this cybersecurity document.,data_extraction
+Write an executive summary of the attached healthcare policy whitepaper.,summarization
+Pull the key-value fields out of this electric vehicles invoice text.,data_extraction
+Tag this urban planning document with the correct compliance category.,classification
+Pull the key-value fields out of this cybersecurity invoice text.,data_extraction
+"Translate the following space exploration product description into Spanish, preserving tone.",translation
+Classify this customer ticket about supply chain logistics into a support category.,classification
+Extract all named entities and dates from this e-commerce trends document.,data_extraction
+Fix the bug in this TypeScript snippet that causes detects duplicate entries to fail.,code_generation
+Tag this cybersecurity document with the correct compliance category.,classification
+Continue this customer support chat about e-commerce trends helpfully.,conversational
+Analyze the emotional tone of this social media post about supply chain logistics.,sentiment_analysis
+Convert this quarterly earnings legal clause from German to English.,translation
+Convert this climate change legal clause from German to English.,translation
+Extract all named entities and dates from this remote work document.,data_extraction
+Explain how climate change works in simple terms.,qa_factual
+Draft a product launch narrative for education technology.,creative_writing
+Tag this e-commerce trends document with the correct compliance category.,classification
+Extract structured JSON fields from this social media contract excerpt.,data_extraction
+Determine the sentiment of this review about climate change.,sentiment_analysis
+Tag this social media document with the correct compliance category.,classification
+"Score this quarterly earnings customer feedback as positive, neutral, or negative.",sentiment_analysis
+Draft a product launch narrative for cryptocurrency.,creative_writing
+"Score this genomics customer feedback as positive, neutral, or negative.",sentiment_analysis
+Give a one-paragraph summary of this report on supply chain logistics.,summarization
+Compute the derivative and explain each step for a function related to healthcare policy.,math_reasoning
+Have a multi-turn conversation helping a user plan education technology.,conversational
+Summarize the following article about agriculture in three sentences.,summarization
+Extract all named entities and dates from this genomics document.,data_extraction
+Give a one-paragraph summary of this report on urban planning.,summarization
+Draft a product launch narrative for agriculture.,creative_writing
+Write a short story about cryptocurrency set in a near-future city.,creative_writing
+Translate this paragraph about education technology into French.,translation
+Implement a Go class to parses a CSV file.,code_generation
+"Score this machine learning customer feedback as positive, neutral, or negative.",sentiment_analysis
+When and why did cryptocurrency become significant?,qa_factual
+Compute the derivative and explain each step for a function related to public transit.,math_reasoning
+What are the main causes of healthcare policy?,qa_factual
+Extract all named entities and dates from this cloud infrastructure document.,data_extraction
+"Score this social media customer feedback as positive, neutral, or negative.",sentiment_analysis
+Write unit tests in C++ for a module that merges two sorted arrays.,code_generation
+Write dialogue between two characters discussing machine learning.,creative_writing
+Extract structured JSON fields from this public transit contract excerpt.,data_extraction
+Translate this paragraph about climate change into French.,translation
+Write dialogue between two characters discussing quarterly earnings.,creative_writing
+Extract all named entities and dates from this cryptocurrency document.,data_extraction
+Give a one-paragraph summary of this report on cybersecurity.,summarization
+Extract all named entities and dates from this electric vehicles document.,data_extraction
+Compose a poem about cybersecurity.,creative_writing
+When and why did cloud infrastructure become significant?,qa_factual
+"Score this education technology customer feedback as positive, neutral, or negative.",sentiment_analysis
+Classify this customer ticket about cybersecurity into a support category.,classification
+Continue this customer support chat about quarterly earnings helpfully.,conversational
+Compute the derivative and explain each step for a function related to healthcare policy.,math_reasoning
+Tag this genomics document with the correct compliance category.,classification
+Respond as a friendly assistant to a question about cybersecurity.,conversational
+Classify this customer ticket about healthcare policy into a support category.,classification
+Determine the sentiment of this review about space exploration.,sentiment_analysis
+Compare and contrast two approaches to education technology.,qa_factual
+Fix the bug in this JavaScript snippet that causes serializes an object to JSON to fail.,code_generation
+Label the following cloud infrastructure news headline by topic category.,classification
+Prove that the given statement about remote work holds for all n.,math_reasoning
+"Score this electric vehicles customer feedback as positive, neutral, or negative.",sentiment_analysis
+Work through this probability puzzle about electric vehicles.,math_reasoning
+Draft a product launch narrative for quarterly earnings.,creative_writing
+Tag this remote work document with the correct compliance category.,classification
+When and why did e-commerce trends become significant?,qa_factual
+Classify this customer ticket about public transit into a support category.,classification
+Compose a poem about electric vehicles.,creative_writing
+Write a Java function that serializes an object to JSON.,code_generation
+Extract all named entities and dates from this electric vehicles document.,data_extraction
+"Translate the following cybersecurity product description into Spanish, preserving tone.",translation
+Translate this paragraph about urban planning into French.,translation
+What are the main causes of renewable energy?,qa_factual
+Condense this genomics meeting transcript into key action items.,summarization
+Convert this e-commerce trends legal clause from German to English.,translation
+Continue this customer support chat about machine learning helpfully.,conversational
+Implement a Rust class to validates an email address.,code_generation
+Have a multi-turn conversation helping a user plan machine learning.,conversational
+Work through this probability puzzle about healthcare policy.,math_reasoning
+Work through this probability puzzle about financial markets.,math_reasoning
+Summarize the following article about cybersecurity in three sentences.,summarization
+Implement a Java class to serializes an object to JSON.,code_generation
+Convert this supply chain logistics legal clause from German to English.,translation
+Analyze the emotional tone of this social media post about machine learning.,sentiment_analysis
+Explain how quarterly earnings works in simple terms.,qa_factual
+Draft a product launch narrative for cloud infrastructure.,creative_writing
+Refactor this Rust code so that sorts a nested list runs in less memory.,code_generation
+Fix the bug in this Rust snippet that causes computes a moving average to fail.,code_generation
+Tag this remote work document with the correct compliance category.,classification
+Compose a poem about cloud infrastructure.,creative_writing
+Extract all named entities and dates from this cloud infrastructure document.,data_extraction
+Compose a poem about financial markets.,creative_writing
+Determine the sentiment of this review about cryptocurrency.,sentiment_analysis
+Determine the sentiment of this review about climate change.,sentiment_analysis
+Give a one-paragraph summary of this report on cryptocurrency.,summarization
+Analyze the emotional tone of this social media post about e-commerce trends.,sentiment_analysis
+Write a C++ function that sorts a nested list.,code_generation
+Determine the sentiment of this review about supply chain logistics.,sentiment_analysis
+Compute the derivative and explain each step for a function related to public transit.,math_reasoning
+Translate this paragraph about electric vehicles into French.,translation
+Compare and contrast two approaches to genomics.,qa_factual
+When and why did quarterly earnings become significant?,qa_factual
+Respond as a friendly assistant to a question about e-commerce trends.,conversational
+Convert this public transit legal clause from German to English.,translation
+Pull the key-value fields out of this cryptocurrency invoice text.,data_extraction
+Determine the sentiment of this review about education technology.,sentiment_analysis
+Translate this paragraph about public transit into French.,translation
+Convert this healthcare policy legal clause from German to English.,translation
+Extract structured JSON fields from this agriculture contract excerpt.,data_extraction
+Give a one-paragraph summary of this report on supply chain logistics.,summarization
+Classify this customer ticket about quarterly earnings into a support category.,classification
+Write a short story about renewable energy set in a near-future city.,creative_writing
+Solve this multi-step word problem involving climate change and show your work.,math_reasoning
+Classify this customer ticket about cybersecurity into a support category.,classification
+What are the main causes of education technology?,qa_factual
+Compute the derivative and explain each step for a function related to machine learning.,math_reasoning
+Tag this quarterly earnings document with the correct compliance category.,classification
+Condense this education technology meeting transcript into key action items.,summarization
+Convert this social media legal clause from German to English.,translation
+Implement a Java class to validates an email address.,code_generation
+"Score this machine learning customer feedback as positive, neutral, or negative.",sentiment_analysis
+"Translate the following agriculture product description into Spanish, preserving tone.",translation
+Extract all named entities and dates from this climate change document.,data_extraction
+Refactor this C++ code so that serializes an object to JSON runs in less memory.,code_generation
+Analyze the emotional tone of this social media post about social media.,sentiment_analysis
+Continue this customer support chat about cloud infrastructure helpfully.,conversational
+Extract structured JSON fields from this machine learning contract excerpt.,data_extraction
+Write a short story about public transit set in a near-future city.,creative_writing
+Solve this multi-step word problem involving remote work and show your work.,math_reasoning
+Tag this agriculture document with the correct compliance category.,classification
+Compose a poem about genomics.,creative_writing
+Have a multi-turn conversation helping a user plan climate change.,conversational
+Implement a Python class to parses a CSV file.,code_generation
+Label the following urban planning news headline by topic category.,classification
+Extract structured JSON fields from this e-commerce trends contract excerpt.,data_extraction
+"Score this cryptocurrency customer feedback as positive, neutral, or negative.",sentiment_analysis
+Write dialogue between two characters discussing healthcare policy.,creative_writing
+Convert this cryptocurrency legal clause from German to English.,translation
+Convert this education technology legal clause from German to English.,translation
+Prove that the given statement about social media holds for all n.,math_reasoning
+Give a one-paragraph summary of this report on e-commerce trends.,summarization
+Fix the bug in this TypeScript snippet that causes sorts a nested list to fail.,code_generation
+Convert this social media legal clause from German to English.,translation
+What are the main causes of education technology?,qa_factual
+Extract all named entities and dates from this renewable energy document.,data_extraction
+Translate this paragraph about genomics into French.,translation
+Write a JavaScript function that sorts a nested list.,code_generation
+Extract all named entities and dates from this public transit document.,data_extraction
+Compose a poem about remote work.,creative_writing
+What are the main causes of cloud infrastructure?,qa_factual
+Extract structured JSON fields from this renewable energy contract excerpt.,data_extraction
+Fix the bug in this Go snippet that causes sorts a nested list to fail.,code_generation
+Summarize the following article about genomics in three sentences.,summarization
+Continue this customer support chat about quarterly earnings helpfully.,conversational
+Summarize the following article about e-commerce trends in three sentences.,summarization
+Pull the key-value fields out of this urban planning invoice text.,data_extraction
+Give a one-paragraph summary of this report on machine learning.,summarization
+Extract all named entities and dates from this machine learning document.,data_extraction
+Label the following agriculture news headline by topic category.,classification
+Prove that the given statement about electric vehicles holds for all n.,math_reasoning
+Write a TypeScript function that parses a CSV file.,code_generation
+Continue this customer support chat about machine learning helpfully.,conversational
+Compute the derivative and explain each step for a function related to supply chain logistics.,math_reasoning
+Compare and contrast two approaches to quarterly earnings.,qa_factual
+Analyze the emotional tone of this social media post about supply chain logistics.,sentiment_analysis
+Tag this space exploration document with the correct compliance category.,classification
+Fix the bug in this Python snippet that causes reverses a linked list to fail.,code_generation
+Label the following machine learning news headline by topic category.,classification
+What are the main causes of renewable energy?,qa_factual
+Have a multi-turn conversation helping a user plan cloud infrastructure.,conversational
+Have a multi-turn conversation helping a user plan cybersecurity.,conversational
+Condense this space exploration meeting transcript into key action items.,summarization
+Write dialogue between two characters discussing financial markets.,creative_writing
+Convert this social media legal clause from German to English.,translation
+Solve this multi-step word problem involving climate change and show your work.,math_reasoning
+When and why did e-commerce trends become significant?,qa_factual
+Extract all named entities and dates from this cloud infrastructure document.,data_extraction
+Summarize the following article about cybersecurity in three sentences.,summarization
+Refactor this C++ code so that rate-limits requests runs in less memory.,code_generation
+Tag this supply chain logistics document with the correct compliance category.,classification
+Analyze the emotional tone of this social media post about electric vehicles.,sentiment_analysis
+Explain how supply chain logistics works in simple terms.,qa_factual
+Write a Java function that computes a moving average.,code_generation
+Classify this customer ticket about financial markets into a support category.,classification
+Translate this paragraph about machine learning into French.,translation
+Pull the key-value fields out of this public transit invoice text.,data_extraction
+Classify this customer ticket about public transit into a support category.,classification
+"Score this social media customer feedback as positive, neutral, or negative.",sentiment_analysis
+Tag this education technology document with the correct compliance category.,classification
+Respond as a friendly assistant to a question about genomics.,conversational
+Convert this space exploration legal clause from German to English.,translation
+Continue this customer support chat about cryptocurrency helpfully.,conversational
+Continue this customer support chat about remote work helpfully.,conversational
+Respond as a friendly assistant to a question about education technology.,conversational
+Extract all named entities and dates from this cryptocurrency document.,data_extraction
+What are the main causes of public transit?,qa_factual
+Extract structured JSON fields from this cloud infrastructure contract excerpt.,data_extraction
+Summarize the following article about machine learning in three sentences.,summarization
+Determine the sentiment of this review about public transit.,sentiment_analysis
+Respond as a friendly assistant to a question about genomics.,conversational
+Give a one-paragraph summary of this report on cybersecurity.,summarization
+Convert this electric vehicles legal clause from German to English.,translation
+"Translate the following e-commerce trends product description into Spanish, preserving tone.",translation
+Summarize the following article about cryptocurrency in three sentences.,summarization
+Convert this quarterly earnings legal clause from German to English.,translation
+Explain how social media works in simple terms.,qa_factual
+Analyze the emotional tone of this social media post about cybersecurity.,sentiment_analysis
+Condense this cloud infrastructure meeting transcript into key action items.,summarization
+Respond as a friendly assistant to a question about renewable energy.,conversational
+Compare and contrast two approaches to electric vehicles.,qa_factual
+Solve this multi-step word problem involving healthcare policy and show your work.,math_reasoning
+Pull the key-value fields out of this financial markets invoice text.,data_extraction
+Write an executive summary of the attached climate change whitepaper.,summarization
+Write dialogue between two characters discussing quarterly earnings.,creative_writing
+Pull the key-value fields out of this supply chain logistics invoice text.,data_extraction
+Work through this probability puzzle about cybersecurity.,math_reasoning
+Explain how space exploration works in simple terms.,qa_factual
+"Translate the following supply chain logistics product description into Spanish, preserving tone.",translation
+Solve this multi-step word problem involving financial markets and show your work.,math_reasoning
+Solve this multi-step word problem involving renewable energy and show your work.,math_reasoning
+Compare and contrast two approaches to financial markets.,qa_factual
+Label the following quarterly earnings news headline by topic category.,classification
+Compare and contrast two approaches to education technology.,qa_factual
+Convert this renewable energy legal clause from German to English.,translation
+"Score this urban planning customer feedback as positive, neutral, or negative.",sentiment_analysis
+Fix the bug in this C++ snippet that causes validates an email address to fail.,code_generation
+When and why did e-commerce trends become significant?,qa_factual
+Explain how space exploration works in simple terms.,qa_factual
+Give a one-paragraph summary of this report on supply chain logistics.,summarization
+Extract structured JSON fields from this cryptocurrency contract excerpt.,data_extraction
+Prove that the given statement about financial markets holds for all n.,math_reasoning
+Pull the key-value fields out of this space exploration invoice text.,data_extraction
+Extract structured JSON fields from this e-commerce trends contract excerpt.,data_extraction
+When and why did machine learning become significant?,qa_factual
+Analyze the emotional tone of this social media post about cryptocurrency.,sentiment_analysis
+Refactor this Rust code so that serializes an object to JSON runs in less memory.,code_generation
+Extract structured JSON fields from this cryptocurrency contract excerpt.,data_extraction
+Determine the sentiment of this review about electric vehicles.,sentiment_analysis
+"Translate the following climate change product description into Spanish, preserving tone.",translation
+Respond as a friendly assistant to a question about supply chain logistics.,conversational
+Have a multi-turn conversation helping a user plan space exploration.,conversational
+Label the following agriculture news headline by topic category.,classification
+Continue this customer support chat about cryptocurrency helpfully.,conversational
+Solve this multi-step word problem involving e-commerce trends and show your work.,math_reasoning
+Convert this genomics legal clause from German to English.,translation
+Continue this customer support chat about electric vehicles helpfully.,conversational
+Write a Go function that caches API responses.,code_generation
+Analyze the emotional tone of this social media post about e-commerce trends.,sentiment_analysis
+Translate this paragraph about cloud infrastructure into French.,translation
+Prove that the given statement about social media holds for all n.,math_reasoning
+Write a short story about financial markets set in a near-future city.,creative_writing
+"Translate the following cryptocurrency product description into Spanish, preserving tone.",translation
+Implement a C++ class to serializes an object to JSON.,code_generation
+Prove that the given statement about e-commerce trends holds for all n.,math_reasoning
+Write an executive summary of the attached financial markets whitepaper.,summarization
+Translate this paragraph about urban planning into French.,translation
+Write unit tests in JavaScript for a module that parses a CSV file.,code_generation
+Determine the sentiment of this review about e-commerce trends.,sentiment_analysis
+Fix the bug in this Rust snippet that causes detects duplicate entries to fail.,code_generation
+"Translate the following cybersecurity product description into Spanish, preserving tone.",translation
+Classify this customer ticket about renewable energy into a support category.,classification
+"Score this quarterly earnings customer feedback as positive, neutral, or negative.",sentiment_analysis
+Compute the derivative and explain each step for a function related to climate change.,math_reasoning
+Draft a product launch narrative for financial markets.,creative_writing
+Draft a product launch narrative for remote work.,creative_writing
+Write a Java function that caches API responses.,code_generation
+Give a one-paragraph summary of this report on supply chain logistics.,summarization
+Explain how cryptocurrency works in simple terms.,qa_factual
+Label the following education technology news headline by topic category.,classification
+Determine the sentiment of this review about electric vehicles.,sentiment_analysis
+Draft a product launch narrative for public transit.,creative_writing
+Write unit tests in Java for a module that computes a moving average.,code_generation
+Condense this genomics meeting transcript into key action items.,summarization
+What are the main causes of machine learning?,qa_factual
+Write dialogue between two characters discussing genomics.,creative_writing
+"Translate the following cryptocurrency product description into Spanish, preserving tone.",translation
+Write dialogue between two characters discussing quarterly earnings.,creative_writing
+Summarize the following article about remote work in three sentences.,summarization
+Draft a product launch narrative for agriculture.,creative_writing
+Continue this customer support chat about healthcare policy helpfully.,conversational
+Determine the sentiment of this review about genomics.,sentiment_analysis
+Extract all named entities and dates from this renewable energy document.,data_extraction
+Work through this probability puzzle about healthcare policy.,math_reasoning
+Respond as a friendly assistant to a question about social media.,conversational
+Compare and contrast two approaches to remote work.,qa_factual
+Convert this social media legal clause from German to English.,translation
+Prove that the given statement about agriculture holds for all n.,math_reasoning
+Pull the key-value fields out of this education technology invoice text.,data_extraction
+Implement a Rust class to reverses a linked list.,code_generation
+Continue this customer support chat about space exploration helpfully.,conversational
+Label the following supply chain logistics news headline by topic category.,classification
+Condense this machine learning meeting transcript into key action items.,summarization
+Compute the derivative and explain each step for a function related to electric vehicles.,math_reasoning
+Write a short story about education technology set in a near-future city.,creative_writing
+Write an executive summary of the attached healthcare policy whitepaper.,summarization
+Write an executive summary of the attached public transit whitepaper.,summarization
+Fix the bug in this JavaScript snippet that causes caches API responses to fail.,code_generation
+Continue this customer support chat about agriculture helpfully.,conversational
+Have a multi-turn conversation helping a user plan urban planning.,conversational
+Fix the bug in this JavaScript snippet that causes computes a moving average to fail.,code_generation
+"Score this genomics customer feedback as positive, neutral, or negative.",sentiment_analysis
+Label the following agriculture news headline by topic category.,classification
+"Score this urban planning customer feedback as positive, neutral, or negative.",sentiment_analysis
+Extract structured JSON fields from this financial markets contract excerpt.,data_extraction
+Work through this probability puzzle about space exploration.,math_reasoning
+Label the following remote work news headline by topic category.,classification
+Write an executive summary of the attached agriculture whitepaper.,summarization
+Analyze the emotional tone of this social media post about public transit.,sentiment_analysis
+What are the main causes of urban planning?,qa_factual
+Analyze the emotional tone of this social media post about cryptocurrency.,sentiment_analysis
+Determine the sentiment of this review about healthcare policy.,sentiment_analysis
+Summarize the following article about space exploration in three sentences.,summarization
+Give a one-paragraph summary of this report on climate change.,summarization
+Tag this financial markets document with the correct compliance category.,classification
+Have a multi-turn conversation helping a user plan renewable energy.,conversational
+Convert this climate change legal clause from German to English.,translation
+Explain how genomics works in simple terms.,qa_factual
+Prove that the given statement about public transit holds for all n.,math_reasoning
+Extract structured JSON fields from this remote work contract excerpt.,data_extraction
+Give a one-paragraph summary of this report on climate change.,summarization
+Extract structured JSON fields from this renewable energy contract excerpt.,data_extraction
+Write unit tests in Python for a module that computes a moving average.,code_generation
+Explain how machine learning works in simple terms.,qa_factual
+Refactor this Go code so that parses a CSV file runs in less memory.,code_generation
+Write an executive summary of the attached renewable energy whitepaper.,summarization
+Tag this agriculture document with the correct compliance category.,classification
+Analyze the emotional tone of this social media post about machine learning.,sentiment_analysis
+Compare and contrast two approaches to space exploration.,qa_factual
+Summarize the following article about cybersecurity in three sentences.,summarization
+Solve this multi-step word problem involving social media and show your work.,math_reasoning
+Write a Python function that sorts a nested list.,code_generation
+Condense this renewable energy meeting transcript into key action items.,summarization
+Extract structured JSON fields from this financial markets contract excerpt.,data_extraction
+Label the following education technology news headline by topic category.,classification
+Label the following quarterly earnings news headline by topic category.,classification
+Draft a product launch narrative for agriculture.,creative_writing
+Write unit tests in TypeScript for a module that parses a CSV file.,code_generation
+Implement a JavaScript class to merges two sorted arrays.,code_generation
+Draft a product launch narrative for financial markets.,creative_writing
+Give a one-paragraph summary of this report on genomics.,summarization
+Prove that the given statement about urban planning holds for all n.,math_reasoning
+Continue this customer support chat about quarterly earnings helpfully.,conversational
+Analyze the emotional tone of this social media post about quarterly earnings.,sentiment_analysis
+Condense this agriculture meeting transcript into key action items.,summarization
+Classify this customer ticket about social media into a support category.,classification
+Analyze the emotional tone of this social media post about e-commerce trends.,sentiment_analysis
+Work through this probability puzzle about renewable energy.,math_reasoning
+Solve this multi-step word problem involving financial markets and show your work.,math_reasoning
+Fix the bug in this Java snippet that causes sorts a nested list to fail.,code_generation
+Draft a product launch narrative for space exploration.,creative_writing
+Explain how social media works in simple terms.,qa_factual
+Draft a product launch narrative for urban planning.,creative_writing
+Classify this customer ticket about social media into a support category.,classification
+Tag this renewable energy document with the correct compliance category.,classification
+Compose a poem about remote work.,creative_writing
+Write a Python function that sorts a nested list.,code_generation
+Label the following quarterly earnings news headline by topic category.,classification
+Draft a product launch narrative for financial markets.,creative_writing
+Implement a Rust class to rate-limits requests.,code_generation
+Continue this customer support chat about e-commerce trends helpfully.,conversational
+Compose a poem about e-commerce trends.,creative_writing
+Give a one-paragraph summary of this report on urban planning.,summarization
+Explain how machine learning works in simple terms.,qa_factual
+Draft a product launch narrative for e-commerce trends.,creative_writing
+Condense this cybersecurity meeting transcript into key action items.,summarization
+What are the main causes of urban planning?,qa_factual
+Classify this customer ticket about supply chain logistics into a support category.,classification
+"Translate the following cryptocurrency product description into Spanish, preserving tone.",translation
+Respond as a friendly assistant to a question about urban planning.,conversational
+"Score this genomics customer feedback as positive, neutral, or negative.",sentiment_analysis
+Prove that the given statement about education technology holds for all n.,math_reasoning
+Extract all named entities and dates from this genomics document.,data_extraction
+Label the following remote work news headline by topic category.,classification
+Summarize the following article about climate change in three sentences.,summarization
+Prove that the given statement about remote work holds for all n.,math_reasoning
+Label the following e-commerce trends news headline by topic category.,classification
+Write an executive summary of the attached renewable energy whitepaper.,summarization
+Compute the derivative and explain each step for a function related to cryptocurrency.,math_reasoning
+Extract all named entities and dates from this space exploration document.,data_extraction
+Condense this education technology meeting transcript into key action items.,summarization
+Draft a product launch narrative for e-commerce trends.,creative_writing
+Have a multi-turn conversation helping a user plan climate change.,conversational
+Write a short story about education technology set in a near-future city.,creative_writing
+Tag this agriculture document with the correct compliance category.,classification
+Translate this paragraph about supply chain logistics into French.,translation
+Summarize the following article about healthcare policy in three sentences.,summarization
+Convert this agriculture legal clause from German to English.,translation
+Translate this paragraph about cybersecurity into French.,translation
+Analyze the emotional tone of this social media post about cloud infrastructure.,sentiment_analysis
+"Score this remote work customer feedback as positive, neutral, or negative.",sentiment_analysis
+Write a Java function that rate-limits requests.,code_generation
+Fix the bug in this Python snippet that causes sorts a nested list to fail.,code_generation
+Translate this paragraph about cloud infrastructure into French.,translation
+Refactor this Python code so that rate-limits requests runs in less memory.,code_generation
+Write dialogue between two characters discussing electric vehicles.,creative_writing
+Compute the derivative and explain each step for a function related to cloud infrastructure.,math_reasoning
+Respond as a friendly assistant to a question about remote work.,conversational
+Fix the bug in this TypeScript snippet that causes parses a CSV file to fail.,code_generation
+Analyze the emotional tone of this social media post about climate change.,sentiment_analysis
+Analyze the emotional tone of this social media post about quarterly earnings.,sentiment_analysis
+"Translate the following financial markets product description into Spanish, preserving tone.",translation
+Write dialogue between two characters discussing urban planning.,creative_writing
+Extract all named entities and dates from this space exploration document.,data_extraction
+Have a multi-turn conversation helping a user plan cloud infrastructure.,conversational
+"Score this supply chain logistics customer feedback as positive, neutral, or negative.",sentiment_analysis
+Determine the sentiment of this review about financial markets.,sentiment_analysis
+Summarize the following article about healthcare policy in three sentences.,summarization
+Extract structured JSON fields from this supply chain logistics contract excerpt.,data_extraction
+Classify this customer ticket about renewable energy into a support category.,classification
+What are the main causes of healthcare policy?,qa_factual
+Explain how public transit works in simple terms.,qa_factual
+Classify this customer ticket about remote work into a support category.,classification
+Determine the sentiment of this review about quarterly earnings.,sentiment_analysis
+"Translate the following education technology product description into Spanish, preserving tone.",translation
+Compute the derivative and explain each step for a function related to genomics.,math_reasoning
+Summarize the following article about financial markets in three sentences.,summarization
+"Translate the following electric vehicles product description into Spanish, preserving tone.",translation
+Write a C++ function that parses a CSV file.,code_generation
+Implement a Rust class to rate-limits requests.,code_generation
+Analyze the emotional tone of this social media post about e-commerce trends.,sentiment_analysis
+Write dialogue between two characters discussing social media.,creative_writing
+Compute the derivative and explain each step for a function related to machine learning.,math_reasoning
+Implement a Python class to reverses a linked list.,code_generation
+Compose a poem about quarterly earnings.,creative_writing
+Give a one-paragraph summary of this report on machine learning.,summarization
+Work through this probability puzzle about education technology.,math_reasoning
+Write dialogue between two characters discussing climate change.,creative_writing
+Write a TypeScript function that detects duplicate entries.,code_generation
+Prove that the given statement about e-commerce trends holds for all n.,math_reasoning
+Explain how agriculture works in simple terms.,qa_factual
+Summarize the following article about financial markets in three sentences.,summarization
+Implement a Rust class to merges two sorted arrays.,code_generation
+Analyze the emotional tone of this social media post about machine learning.,sentiment_analysis
+Fix the bug in this TypeScript snippet that causes rate-limits requests to fail.,code_generation
+Condense this public transit meeting transcript into key action items.,summarization
+What are the main causes of renewable energy?,qa_factual
+Write an executive summary of the attached e-commerce trends whitepaper.,summarization
+Fix the bug in this Python snippet that causes rate-limits requests to fail.,code_generation
+"Translate the following education technology product description into Spanish, preserving tone.",translation
+Classify this customer ticket about cloud infrastructure into a support category.,classification
+Classify this customer ticket about renewable energy into a support category.,classification
+Solve this multi-step word problem involving financial markets and show your work.,math_reasoning
+When and why did quarterly earnings become significant?,qa_factual
+Respond as a friendly assistant to a question about renewable energy.,conversational
+Have a multi-turn conversation helping a user plan financial markets.,conversational
+Extract all named entities and dates from this education technology document.,data_extraction
+Extract all named entities and dates from this supply chain logistics document.,data_extraction
+Write a short story about cryptocurrency set in a near-future city.,creative_writing
+Condense this cloud infrastructure meeting transcript into key action items.,summarization
+Write a short story about e-commerce trends set in a near-future city.,creative_writing
+Pull the key-value fields out of this space exploration invoice text.,data_extraction
+Write a short story about cloud infrastructure set in a near-future city.,creative_writing
+Extract structured JSON fields from this space exploration contract excerpt.,data_extraction
+Compose a poem about cybersecurity.,creative_writing
+Classify this customer ticket about financial markets into a support category.,classification
+Compare and contrast two approaches to urban planning.,qa_factual
+Determine the sentiment of this review about cloud infrastructure.,sentiment_analysis
+Write a Python function that computes a moving average.,code_generation
+Tag this space exploration document with the correct compliance category.,classification
+Write unit tests in Go for a module that parses a CSV file.,code_generation
+Work through this probability puzzle about e-commerce trends.,math_reasoning
+"Translate the following electric vehicles product description into Spanish, preserving tone.",translation
+Extract all named entities and dates from this healthcare policy document.,data_extraction
+Write an executive summary of the attached agriculture whitepaper.,summarization
+Translate this paragraph about agriculture into French.,translation
+Condense this electric vehicles meeting transcript into key action items.,summarization
+Tag this public transit document with the correct compliance category.,classification
+Extract structured JSON fields from this cloud infrastructure contract excerpt.,data_extraction
+Compute the derivative and explain each step for a function related to cryptocurrency.,math_reasoning
+Convert this machine learning legal clause from German to English.,translation
+"Score this urban planning customer feedback as positive, neutral, or negative.",sentiment_analysis
+Implement a Go class to detects duplicate entries.,code_generation
+Write unit tests in Python for a module that serializes an object to JSON.,code_generation
+Fix the bug in this C++ snippet that causes caches API responses to fail.,code_generation
+Refactor this C++ code so that rate-limits requests runs in less memory.,code_generation
+Implement a Python class to caches API responses.,code_generation
+Compose a poem about genomics.,creative_writing
+Write a TypeScript function that sorts a nested list.,code_generation
+Classify this customer ticket about cloud infrastructure into a support category.,classification
+Extract all named entities and dates from this social media document.,data_extraction
+Fix the bug in this TypeScript snippet that causes serializes an object to JSON to fail.,code_generation
+Implement a TypeScript class to sorts a nested list.,code_generation
+Compare and contrast two approaches to electric vehicles.,qa_factual
+Compute the derivative and explain each step for a function related to cloud infrastructure.,math_reasoning
+Write unit tests in Rust for a module that caches API responses.,code_generation
+Write unit tests in C++ for a module that reverses a linked list.,code_generation
+Have a multi-turn conversation helping a user plan cryptocurrency.,conversational
+Extract all named entities and dates from this electric vehicles document.,data_extraction
+Write dialogue between two characters discussing cryptocurrency.,creative_writing
+Pull the key-value fields out of this quarterly earnings invoice text.,data_extraction
+Compare and contrast two approaches to cybersecurity.,qa_factual
+Refactor this JavaScript code so that serializes an object to JSON runs in less memory.,code_generation
+Condense this urban planning meeting transcript into key action items.,summarization
+Classify this customer ticket about financial markets into a support category.,classification
+Write a short story about genomics set in a near-future city.,creative_writing
+Classify this customer ticket about social media into a support category.,classification
+Solve this multi-step word problem involving electric vehicles and show your work.,math_reasoning
+Label the following agriculture news headline by topic category.,classification
+Write a Python function that computes a moving average.,code_generation
+Have a multi-turn conversation helping a user plan cryptocurrency.,conversational
+Prove that the given statement about quarterly earnings holds for all n.,math_reasoning
+Work through this probability puzzle about cryptocurrency.,math_reasoning
+Classify this customer ticket about agriculture into a support category.,classification
+Write a TypeScript function that caches API responses.,code_generation
+Give a one-paragraph summary of this report on e-commerce trends.,summarization
+Write a C++ function that rate-limits requests.,code_generation
+Write dialogue between two characters discussing space exploration.,creative_writing
+Classify this customer ticket about cloud infrastructure into a support category.,classification
+Tag this public transit document with the correct compliance category.,classification
+Convert this supply chain logistics legal clause from German to English.,translation
+When and why did space exploration become significant?,qa_factual
+Tag this public transit document with the correct compliance category.,classification
+Have a multi-turn conversation helping a user plan urban planning.,conversational
+Respond as a friendly assistant to a question about cloud infrastructure.,conversational
+Pull the key-value fields out of this agriculture invoice text.,data_extraction
+Prove that the given statement about education technology holds for all n.,math_reasoning
+Explain how supply chain logistics works in simple terms.,qa_factual
+Condense this cryptocurrency meeting transcript into key action items.,summarization
+Give a one-paragraph summary of this report on space exploration.,summarization
+Extract all named entities and dates from this cloud infrastructure document.,data_extraction
+Summarize the following article about cryptocurrency in three sentences.,summarization
+Label the following public transit news headline by topic category.,classification
+Classify this customer ticket about agriculture into a support category.,classification
+Write unit tests in Go for a module that reverses a linked list.,code_generation
+Continue this customer support chat about remote work helpfully.,conversational
+Compute the derivative and explain each step for a function related to cryptocurrency.,math_reasoning
+Condense this e-commerce trends meeting transcript into key action items.,summarization
+Pull the key-value fields out of this electric vehicles invoice text.,data_extraction
+Continue this customer support chat about remote work helpfully.,conversational
+Implement a Go class to validates an email address.,code_generation
+Tag this urban planning document with the correct compliance category.,classification
+Write a Java function that computes a moving average.,code_generation
+Continue this customer support chat about social media helpfully.,conversational
+Extract structured JSON fields from this remote work contract excerpt.,data_extraction
+Draft a product launch narrative for remote work.,creative_writing
+Compute the derivative and explain each step for a function related to renewable energy.,math_reasoning
+Classify this customer ticket about public transit into a support category.,classification
+Extract all named entities and dates from this healthcare policy document.,data_extraction
+Write a Python function that validates an email address.,code_generation
+Determine the sentiment of this review about urban planning.,sentiment_analysis
+"Translate the following space exploration product description into Spanish, preserving tone.",translation
+Convert this urban planning legal clause from German to English.,translation
+Classify this customer ticket about climate change into a support category.,classification
+Write unit tests in Go for a module that validates an email address.,code_generation
+Classify this customer ticket about cloud infrastructure into a support category.,classification
+Work through this probability puzzle about urban planning.,math_reasoning
+"Score this remote work customer feedback as positive, neutral, or negative.",sentiment_analysis
+Compare and contrast two approaches to education technology.,qa_factual
+Solve this multi-step word problem involving urban planning and show your work.,math_reasoning
+Label the following urban planning news headline by topic category.,classification
+Tag this agriculture document with the correct compliance category.,classification
+Extract all named entities and dates from this e-commerce trends document.,data_extraction
+Extract all named entities and dates from this social media document.,data_extraction
+Condense this cryptocurrency meeting transcript into key action items.,summarization
+Respond as a friendly assistant to a question about climate change.,conversational
+Label the following remote work news headline by topic category.,classification
+Analyze the emotional tone of this social media post about cloud infrastructure.,sentiment_analysis
+Write a Go function that caches API responses.,code_generation
+Solve this multi-step word problem involving cybersecurity and show your work.,math_reasoning
+"Score this cybersecurity customer feedback as positive, neutral, or negative.",sentiment_analysis
+Solve this multi-step word problem involving supply chain logistics and show your work.,math_reasoning
+"Translate the following machine learning product description into Spanish, preserving tone.",translation
+Write a Python function that computes a moving average.,code_generation
+Translate this paragraph about cryptocurrency into French.,translation
+Compute the derivative and explain each step for a function related to electric vehicles.,math_reasoning
+"Score this urban planning customer feedback as positive, neutral, or negative.",sentiment_analysis
+"Translate the following cloud infrastructure product description into Spanish, preserving tone.",translation
+Write an executive summary of the attached public transit whitepaper.,summarization
+Write a Java function that detects duplicate entries.,code_generation
+When and why did healthcare policy become significant?,qa_factual
+Give a one-paragraph summary of this report on remote work.,summarization
+Analyze the emotional tone of this social media post about healthcare policy.,sentiment_analysis
+Translate this paragraph about quarterly earnings into French.,translation
+Continue this customer support chat about remote work helpfully.,conversational
+Extract structured JSON fields from this agriculture contract excerpt.,data_extraction
+Convert this cybersecurity legal clause from German to English.,translation
+Convert this urban planning legal clause from German to English.,translation
+Extract all named entities and dates from this healthcare policy document.,data_extraction
+Pull the key-value fields out of this education technology invoice text.,data_extraction
+Fix the bug in this Python snippet that causes parses a CSV file to fail.,code_generation
+Write a short story about machine learning set in a near-future city.,creative_writing
+Compute the derivative and explain each step for a function related to social media.,math_reasoning
+Condense this cloud infrastructure meeting transcript into key action items.,summarization
+When and why did cybersecurity become significant?,qa_factual
+Write an executive summary of the attached e-commerce trends whitepaper.,summarization
+Determine the sentiment of this review about machine learning.,sentiment_analysis
+Explain how renewable energy works in simple terms.,qa_factual
+What are the main causes of social media?,qa_factual
+Have a multi-turn conversation helping a user plan machine learning.,conversational
+Label the following supply chain logistics news headline by topic category.,classification
+Write dialogue between two characters discussing financial markets.,creative_writing
+Have a multi-turn conversation helping a user plan climate change.,conversational
+Have a multi-turn conversation helping a user plan agriculture.,conversational
+Convert this cloud infrastructure legal clause from German to English.,translation
+What are the main causes of renewable energy?,qa_factual
+Compose a poem about supply chain logistics.,creative_writing
+Solve this multi-step word problem involving healthcare policy and show your work.,math_reasoning
+Write unit tests in C++ for a module that sorts a nested list.,code_generation
+Solve this multi-step word problem involving urban planning and show your work.,math_reasoning
+Work through this probability puzzle about cloud infrastructure.,math_reasoning
+Write dialogue between two characters discussing social media.,creative_writing
+"Translate the following renewable energy product description into Spanish, preserving tone.",translation
+Label the following space exploration news headline by topic category.,classification
+Solve this multi-step word problem involving cybersecurity and show your work.,math_reasoning
+Pull the key-value fields out of this machine learning invoice text.,data_extraction
+Determine the sentiment of this review about financial markets.,sentiment_analysis
+Classify this customer ticket about public transit into a support category.,classification
+Translate this paragraph about education technology into French.,translation
+What are the main causes of public transit?,qa_factual
+Write an executive summary of the attached remote work whitepaper.,summarization
+Compute the derivative and explain each step for a function related to social media.,math_reasoning
+Classify this customer ticket about electric vehicles into a support category.,classification
+Extract all named entities and dates from this renewable energy document.,data_extraction
+Write an executive summary of the attached machine learning whitepaper.,summarization
+What are the main causes of public transit?,qa_factual
+Compute the derivative and explain each step for a function related to remote work.,math_reasoning
+Compute the derivative and explain each step for a function related to cryptocurrency.,math_reasoning
+Label the following cryptocurrency news headline by topic category.,classification
+Compare and contrast two approaches to climate change.,qa_factual
+What are the main causes of healthcare policy?,qa_factual
+Have a multi-turn conversation helping a user plan cloud infrastructure.,conversational
+Extract structured JSON fields from this space exploration contract excerpt.,data_extraction
+Respond as a friendly assistant to a question about machine learning.,conversational
+Pull the key-value fields out of this machine learning invoice text.,data_extraction
+Analyze the emotional tone of this social media post about public transit.,sentiment_analysis
+Extract all named entities and dates from this urban planning document.,data_extraction
+Label the following education technology news headline by topic category.,classification
+"Score this supply chain logistics customer feedback as positive, neutral, or negative.",sentiment_analysis
+Pull the key-value fields out of this machine learning invoice text.,data_extraction
+Classify this customer ticket about social media into a support category.,classification
+Classify this customer ticket about public transit into a support category.,classification
+Pull the key-value fields out of this supply chain logistics invoice text.,data_extraction
+Convert this machine learning legal clause from German to English.,translation
+Have a multi-turn conversation helping a user plan renewable energy.,conversational
+Continue this customer support chat about supply chain logistics helpfully.,conversational
+"Translate the following cryptocurrency product description into Spanish, preserving tone.",translation
+Explain how climate change works in simple terms.,qa_factual
+Refactor this Python code so that serializes an object to JSON runs in less memory.,code_generation
+"Translate the following remote work product description into Spanish, preserving tone.",translation
+Solve this multi-step word problem involving genomics and show your work.,math_reasoning
+Label the following cybersecurity news headline by topic category.,classification
+Solve this multi-step word problem involving cryptocurrency and show your work.,math_reasoning
+Pull the key-value fields out of this urban planning invoice text.,data_extraction
+Refactor this JavaScript code so that rate-limits requests runs in less memory.,code_generation
+Refactor this Java code so that sorts a nested list runs in less memory.,code_generation
+Translate this paragraph about healthcare policy into French.,translation
+Explain how cryptocurrency works in simple terms.,qa_factual
+Continue this customer support chat about electric vehicles helpfully.,conversational
+Solve this multi-step word problem involving quarterly earnings and show your work.,math_reasoning
+Tag this public transit document with the correct compliance category.,classification
+"Score this healthcare policy customer feedback as positive, neutral, or negative.",sentiment_analysis
+Convert this supply chain logistics legal clause from German to English.,translation
+Draft a product launch narrative for renewable energy.,creative_writing
+Continue this customer support chat about public transit helpfully.,conversational
+Summarize the following article about public transit in three sentences.,summarization
+Condense this quarterly earnings meeting transcript into key action items.,summarization
+When and why did space exploration become significant?,qa_factual
+Tag this e-commerce trends document with the correct compliance category.,classification
+What are the main causes of cybersecurity?,qa_factual
+Work through this probability puzzle about remote work.,math_reasoning
+Have a multi-turn conversation helping a user plan education technology.,conversational
+Draft a product launch narrative for remote work.,creative_writing
+Analyze the emotional tone of this social media post about electric vehicles.,sentiment_analysis
+"Score this cloud infrastructure customer feedback as positive, neutral, or negative.",sentiment_analysis
+"Score this healthcare policy customer feedback as positive, neutral, or negative.",sentiment_analysis
+Compose a poem about urban planning.,creative_writing
+Write a Rust function that rate-limits requests.,code_generation
+Label the following space exploration news headline by topic category.,classification
+Translate this paragraph about public transit into French.,translation
+Write a Rust function that validates an email address.,code_generation
+Compute the derivative and explain each step for a function related to machine learning.,math_reasoning
+Refactor this TypeScript code so that rate-limits requests runs in less memory.,code_generation
+Write a Java function that serializes an object to JSON.,code_generation
+Translate this paragraph about electric vehicles into French.,translation
+Work through this probability puzzle about space exploration.,math_reasoning
+Continue this customer support chat about social media helpfully.,conversational
+Have a multi-turn conversation helping a user plan quarterly earnings.,conversational
+Continue this customer support chat about renewable energy helpfully.,conversational
+What are the main causes of social media?,qa_factual
+Convert this agriculture legal clause from German to English.,translation
+Label the following quarterly earnings news headline by topic category.,classification
+Determine the sentiment of this review about quarterly earnings.,sentiment_analysis
+Tag this cybersecurity document with the correct compliance category.,classification
+Write a short story about supply chain logistics set in a near-future city.,creative_writing
+Draft a product launch narrative for healthcare policy.,creative_writing
+Pull the key-value fields out of this education technology invoice text.,data_extraction
+Pull the key-value fields out of this cloud infrastructure invoice text.,data_extraction
+Label the following space exploration news headline by topic category.,classification
+Give a one-paragraph summary of this report on machine learning.,summarization
+Extract structured JSON fields from this machine learning contract excerpt.,data_extraction
+Translate this paragraph about education technology into French.,translation
+Fix the bug in this Rust snippet that causes serializes an object to JSON to fail.,code_generation
+"Score this machine learning customer feedback as positive, neutral, or negative.",sentiment_analysis
+"Translate the following genomics product description into Spanish, preserving tone.",translation
+Analyze the emotional tone of this social media post about financial markets.,sentiment_analysis
+Solve this multi-step word problem involving agriculture and show your work.,math_reasoning
+What are the main causes of remote work?,qa_factual
+Determine the sentiment of this review about quarterly earnings.,sentiment_analysis
+Refactor this Go code so that sorts a nested list runs in less memory.,code_generation
+Pull the key-value fields out of this genomics invoice text.,data_extraction
+Translate this paragraph about agriculture into French.,translation
+Analyze the emotional tone of this social media post about healthcare policy.,sentiment_analysis
+"Translate the following supply chain logistics product description into Spanish, preserving tone.",translation
+Determine the sentiment of this review about supply chain logistics.,sentiment_analysis
+When and why did climate change become significant?,qa_factual
+Write dialogue between two characters discussing public transit.,creative_writing
+Explain how renewable energy works in simple terms.,qa_factual
+What are the main causes of quarterly earnings?,qa_factual
+When and why did electric vehicles become significant?,qa_factual
+Write a short story about climate change set in a near-future city.,creative_writing
+Solve this multi-step word problem involving space exploration and show your work.,math_reasoning
+Compose a poem about cloud infrastructure.,creative_writing
+Give a one-paragraph summary of this report on agriculture.,summarization
+Compute the derivative and explain each step for a function related to machine learning.,math_reasoning
+Respond as a friendly assistant to a question about machine learning.,conversational
+Extract structured JSON fields from this renewable energy contract excerpt.,data_extraction
+Convert this healthcare policy legal clause from German to English.,translation
+Analyze the emotional tone of this social media post about remote work.,sentiment_analysis
+Analyze the emotional tone of this social media post about education technology.,sentiment_analysis
+Extract all named entities and dates from this cloud infrastructure document.,data_extraction
+When and why did cryptocurrency become significant?,qa_factual
+"Translate the following cryptocurrency product description into Spanish, preserving tone.",translation
+Compare and contrast two approaches to climate change.,qa_factual
+Implement a TypeScript class to detects duplicate entries.,code_generation
+Extract all named entities and dates from this space exploration document.,data_extraction
+Draft a product launch narrative for electric vehicles.,creative_writing
+Convert this healthcare policy legal clause from German to English.,translation
+Translate this paragraph about cybersecurity into French.,translation
+Label the following financial markets news headline by topic category.,classification
+Tag this cloud infrastructure document with the correct compliance category.,classification
+When and why did cybersecurity become significant?,qa_factual
+When and why did public transit become significant?,qa_factual
+Explain how social media works in simple terms.,qa_factual
+"Score this social media customer feedback as positive, neutral, or negative.",sentiment_analysis
+Determine the sentiment of this review about cryptocurrency.,sentiment_analysis
+Analyze the emotional tone of this social media post about supply chain logistics.,sentiment_analysis
+Explain how cybersecurity works in simple terms.,qa_factual
+Pull the key-value fields out of this healthcare policy invoice text.,data_extraction
+Respond as a friendly assistant to a question about space exploration.,conversational
+Pull the key-value fields out of this remote work invoice text.,data_extraction
+Solve this multi-step word problem involving healthcare policy and show your work.,math_reasoning
+Determine the sentiment of this review about agriculture.,sentiment_analysis
+Classify this customer ticket about renewable energy into a support category.,classification
+Work through this probability puzzle about genomics.,math_reasoning
+Prove that the given statement about electric vehicles holds for all n.,math_reasoning
+Write dialogue between two characters discussing cybersecurity.,creative_writing
+Give a one-paragraph summary of this report on public transit.,summarization
+Fix the bug in this Python snippet that causes reverses a linked list to fail.,code_generation
+Extract all named entities and dates from this remote work document.,data_extraction
+Write dialogue between two characters discussing electric vehicles.,creative_writing
+Give a one-paragraph summary of this report on supply chain logistics.,summarization
+Refactor this Rust code so that parses a CSV file runs in less memory.,code_generation
+What are the main causes of e-commerce trends?,qa_factual
+Have a multi-turn conversation helping a user plan financial markets.,conversational
+Determine the sentiment of this review about social media.,sentiment_analysis
+Pull the key-value fields out of this genomics invoice text.,data_extraction
+Extract structured JSON fields from this supply chain logistics contract excerpt.,data_extraction
+Write a short story about cloud infrastructure set in a near-future city.,creative_writing
+Refactor this Java code so that merges two sorted arrays runs in less memory.,code_generation
+Translate this paragraph about machine learning into French.,translation
+Solve this multi-step word problem involving genomics and show your work.,math_reasoning
+Extract structured JSON fields from this cryptocurrency contract excerpt.,data_extraction
+Write a TypeScript function that reverses a linked list.,code_generation
+Write an executive summary of the attached remote work whitepaper.,summarization
+Analyze the emotional tone of this social media post about e-commerce trends.,sentiment_analysis
+Tag this cryptocurrency document with the correct compliance category.,classification
+Fix the bug in this TypeScript snippet that causes caches API responses to fail.,code_generation
+Pull the key-value fields out of this cybersecurity invoice text.,data_extraction
+Compute the derivative and explain each step for a function related to healthcare policy.,math_reasoning
+Have a multi-turn conversation helping a user plan renewable energy.,conversational
+Analyze the emotional tone of this social media post about healthcare policy.,sentiment_analysis
+Explain how supply chain logistics works in simple terms.,qa_factual
+Determine the sentiment of this review about remote work.,sentiment_analysis
+Respond as a friendly assistant to a question about machine learning.,conversational
+Prove that the given statement about urban planning holds for all n.,math_reasoning
+Refactor this Java code so that serializes an object to JSON runs in less memory.,code_generation
+When and why did quarterly earnings become significant?,qa_factual
+Write dialogue between two characters discussing cloud infrastructure.,creative_writing
+Classify this customer ticket about urban planning into a support category.,classification
+Compute the derivative and explain each step for a function related to social media.,math_reasoning
+Solve this multi-step word problem involving renewable energy and show your work.,math_reasoning
+Respond as a friendly assistant to a question about electric vehicles.,conversational
+Pull the key-value fields out of this social media invoice text.,data_extraction
+Compute the derivative and explain each step for a function related to social media.,math_reasoning
+Extract all named entities and dates from this e-commerce trends document.,data_extraction
+Label the following supply chain logistics news headline by topic category.,classification
+Give a one-paragraph summary of this report on renewable energy.,summarization
+When and why did electric vehicles become significant?,qa_factual
+Tag this agriculture document with the correct compliance category.,classification
+Classify this customer ticket about renewable energy into a support category.,classification
+Work through this probability puzzle about renewable energy.,math_reasoning
+Pull the key-value fields out of this social media invoice text.,data_extraction
+Draft a product launch narrative for renewable energy.,creative_writing
+Write a Rust function that sorts a nested list.,code_generation
+Write an executive summary of the attached public transit whitepaper.,summarization
+Respond as a friendly assistant to a question about e-commerce trends.,conversational
+Determine the sentiment of this review about education technology.,sentiment_analysis
+Explain how urban planning works in simple terms.,qa_factual
+Write a short story about cybersecurity set in a near-future city.,creative_writing
+Have a multi-turn conversation helping a user plan renewable energy.,conversational
+Implement a Go class to validates an email address.,code_generation
+Work through this probability puzzle about urban planning.,math_reasoning
+Extract structured JSON fields from this remote work contract excerpt.,data_extraction
+Respond as a friendly assistant to a question about e-commerce trends.,conversational
+Work through this probability puzzle about education technology.,math_reasoning
+Draft a product launch narrative for healthcare policy.,creative_writing
+"Translate the following social media product description into Spanish, preserving tone.",translation
+Tag this public transit document with the correct compliance category.,classification
+Analyze the emotional tone of this social media post about e-commerce trends.,sentiment_analysis
+Fix the bug in this TypeScript snippet that causes reverses a linked list to fail.,code_generation
+Summarize the following article about healthcare policy in three sentences.,summarization
+Give a one-paragraph summary of this report on climate change.,summarization
+Respond as a friendly assistant to a question about quarterly earnings.,conversational
+What are the main causes of financial markets?,qa_factual
+Translate this paragraph about remote work into French.,translation
+Classify this customer ticket about space exploration into a support category.,classification
+Analyze the emotional tone of this social media post about machine learning.,sentiment_analysis
+Continue this customer support chat about renewable energy helpfully.,conversational
+Have a multi-turn conversation helping a user plan quarterly earnings.,conversational
+Classify this customer ticket about genomics into a support category.,classification
+Compute the derivative and explain each step for a function related to supply chain logistics.,math_reasoning
+Extract all named entities and dates from this public transit document.,data_extraction
+Analyze the emotional tone of this social media post about agriculture.,sentiment_analysis
+Respond as a friendly assistant to a question about genomics.,conversational
+Prove that the given statement about space exploration holds for all n.,math_reasoning
+Solve this multi-step word problem involving education technology and show your work.,math_reasoning
+Tag this genomics document with the correct compliance category.,classification
+Refactor this Java code so that reverses a linked list runs in less memory.,code_generation
+When and why did genomics become significant?,qa_factual
+Extract all named entities and dates from this electric vehicles document.,data_extraction
+Give a one-paragraph summary of this report on social media.,summarization
+Condense this renewable energy meeting transcript into key action items.,summarization
+Continue this customer support chat about social media helpfully.,conversational
+When and why did healthcare policy become significant?,qa_factual
+Compose a poem about urban planning.,creative_writing
+Classify this customer ticket about cybersecurity into a support category.,classification
+Explain how education technology works in simple terms.,qa_factual
+Solve this multi-step word problem involving healthcare policy and show your work.,math_reasoning
+Respond as a friendly assistant to a question about remote work.,conversational
+Write dialogue between two characters discussing agriculture.,creative_writing
+Have a multi-turn conversation helping a user plan financial markets.,conversational
+Solve this multi-step word problem involving renewable energy and show your work.,math_reasoning
+Convert this supply chain logistics legal clause from German to English.,translation
+Translate this paragraph about healthcare policy into French.,translation
+"Score this agriculture customer feedback as positive, neutral, or negative.",sentiment_analysis
+Convert this genomics legal clause from German to English.,translation
+Compose a poem about public transit.,creative_writing
+Fix the bug in this TypeScript snippet that causes reverses a linked list to fail.,code_generation
+Summarize the following article about supply chain logistics in three sentences.,summarization
+Translate this paragraph about electric vehicles into French.,translation
+Convert this electric vehicles legal clause from German to English.,translation
+Analyze the emotional tone of this social media post about cryptocurrency.,sentiment_analysis
+Continue this customer support chat about e-commerce trends helpfully.,conversational
+Write an executive summary of the attached education technology whitepaper.,summarization
+Give a one-paragraph summary of this report on machine learning.,summarization
+Write dialogue between two characters discussing social media.,creative_writing
+Fix the bug in this Java snippet that causes merges two sorted arrays to fail.,code_generation
+When and why did cryptocurrency become significant?,qa_factual
+Translate this paragraph about public transit into French.,translation
+Extract structured JSON fields from this climate change contract excerpt.,data_extraction
+When and why did public transit become significant?,qa_factual
+What are the main causes of cybersecurity?,qa_factual
+Fix the bug in this Python snippet that causes parses a CSV file to fail.,code_generation
+When and why did e-commerce trends become significant?,qa_factual
+Explain how education technology works in simple terms.,qa_factual
+Explain how supply chain logistics works in simple terms.,qa_factual
+Pull the key-value fields out of this supply chain logistics invoice text.,data_extraction
+"Translate the following machine learning product description into Spanish, preserving tone.",translation
+Solve this multi-step word problem involving remote work and show your work.,math_reasoning
+Convert this public transit legal clause from German to English.,translation
+Compare and contrast two approaches to agriculture.,qa_factual
+Classify this customer ticket about renewable energy into a support category.,classification
+Analyze the emotional tone of this social media post about urban planning.,sentiment_analysis
+Write a JavaScript function that detects duplicate entries.,code_generation
+What are the main causes of climate change?,qa_factual
+Have a multi-turn conversation helping a user plan quarterly earnings.,conversational
+Continue this customer support chat about quarterly earnings helpfully.,conversational
+Solve this multi-step word problem involving e-commerce trends and show your work.,math_reasoning
+Draft a product launch narrative for supply chain logistics.,creative_writing
+Label the following space exploration news headline by topic category.,classification
+Prove that the given statement about agriculture holds for all n.,math_reasoning
+"Translate the following renewable energy product description into Spanish, preserving tone.",translation
+Convert this education technology legal clause from German to English.,translation
+Extract structured JSON fields from this social media contract excerpt.,data_extraction
+Translate this paragraph about cybersecurity into French.,translation
+Write a short story about financial markets set in a near-future city.,creative_writing
+Determine the sentiment of this review about financial markets.,sentiment_analysis
+Write dialogue between two characters discussing e-commerce trends.,creative_writing
+"Translate the following remote work product description into Spanish, preserving tone.",translation
+Have a multi-turn conversation helping a user plan cryptocurrency.,conversational
+Convert this social media legal clause from German to English.,translation
+Prove that the given statement about cryptocurrency holds for all n.,math_reasoning
+Compose a poem about cryptocurrency.,creative_writing
+Write dialogue between two characters discussing cybersecurity.,creative_writing
+"Score this machine learning customer feedback as positive, neutral, or negative.",sentiment_analysis
+Analyze the emotional tone of this social media post about healthcare policy.,sentiment_analysis
+What are the main causes of healthcare policy?,qa_factual
+Extract structured JSON fields from this machine learning contract excerpt.,data_extraction
+"Translate the following electric vehicles product description into Spanish, preserving tone.",translation
+Solve this multi-step word problem involving agriculture and show your work.,math_reasoning
+Fix the bug in this Rust snippet that causes rate-limits requests to fail.,code_generation
+Classify this customer ticket about renewable energy into a support category.,classification
+Work through this probability puzzle about supply chain logistics.,math_reasoning
+Continue this customer support chat about climate change helpfully.,conversational
+Compare and contrast two approaches to agriculture.,qa_factual
+Analyze the emotional tone of this social media post about remote work.,sentiment_analysis
+Work through this probability puzzle about genomics.,math_reasoning
+Write a Python function that serializes an object to JSON.,code_generation
+Compose a poem about space exploration.,creative_writing
+Extract structured JSON fields from this e-commerce trends contract excerpt.,data_extraction
+Extract structured JSON fields from this cryptocurrency contract excerpt.,data_extraction
+Have a multi-turn conversation helping a user plan machine learning.,conversational
+Write dialogue between two characters discussing electric vehicles.,creative_writing
+Condense this machine learning meeting transcript into key action items.,summarization
+Write an executive summary of the attached cloud infrastructure whitepaper.,summarization
+Write dialogue between two characters discussing education technology.,creative_writing
+What are the main causes of cryptocurrency?,qa_factual
+Compute the derivative and explain each step for a function related to space exploration.,math_reasoning
+Solve this multi-step word problem involving supply chain logistics and show your work.,math_reasoning
+Write a TypeScript function that rate-limits requests.,code_generation
+Classify this customer ticket about public transit into a support category.,classification
+Have a multi-turn conversation helping a user plan electric vehicles.,conversational
+Explain how urban planning works in simple terms.,qa_factual
+Solve this multi-step word problem involving renewable energy and show your work.,math_reasoning
+Compute the derivative and explain each step for a function related to public transit.,math_reasoning
+Translate this paragraph about machine learning into French.,translation
+"Translate the following social media product description into Spanish, preserving tone.",translation
+Write unit tests in C++ for a module that reverses a linked list.,code_generation
+Respond as a friendly assistant to a question about quarterly earnings.,conversational
+Compare and contrast two approaches to social media.,qa_factual
+Extract structured JSON fields from this quarterly earnings contract excerpt.,data_extraction
+Respond as a friendly assistant to a question about education technology.,conversational
+Write an executive summary of the attached cloud infrastructure whitepaper.,summarization
+Pull the key-value fields out of this cybersecurity invoice text.,data_extraction
+Compose a poem about cloud infrastructure.,creative_writing
+Draft a product launch narrative for space exploration.,creative_writing
+When and why did financial markets become significant?,qa_factual
+Explain how quarterly earnings works in simple terms.,qa_factual
+Prove that the given statement about machine learning holds for all n.,math_reasoning
+Solve this multi-step word problem involving climate change and show your work.,math_reasoning
+Analyze the emotional tone of this social media post about social media.,sentiment_analysis
+Write an executive summary of the attached financial markets whitepaper.,summarization
+Classify this customer ticket about social media into a support category.,classification
+Extract structured JSON fields from this social media contract excerpt.,data_extraction
+Condense this cryptocurrency meeting transcript into key action items.,summarization
+Refactor this Go code so that sorts a nested list runs in less memory.,code_generation
+Convert this machine learning legal clause from German to English.,translation
+Convert this supply chain logistics legal clause from German to English.,translation
+Write dialogue between two characters discussing space exploration.,creative_writing
+Analyze the emotional tone of this social media post about e-commerce trends.,sentiment_analysis
+Analyze the emotional tone of this social media post about healthcare policy.,sentiment_analysis
+Fix the bug in this Java snippet that causes caches API responses to fail.,code_generation
+Pull the key-value fields out of this healthcare policy invoice text.,data_extraction
+Solve this multi-step word problem involving space exploration and show your work.,math_reasoning
+Work through this probability puzzle about machine learning.,math_reasoning
+Label the following machine learning news headline by topic category.,classification
+Convert this renewable energy legal clause from German to English.,translation
+Convert this quarterly earnings legal clause from German to English.,translation
+Write a short story about quarterly earnings set in a near-future city.,creative_writing
+Explain how agriculture works in simple terms.,qa_factual
+Write dialogue between two characters discussing e-commerce trends.,creative_writing
+Give a one-paragraph summary of this report on supply chain logistics.,summarization
+Write dialogue between two characters discussing financial markets.,creative_writing
+Pull the key-value fields out of this financial markets invoice text.,data_extraction
+Give a one-paragraph summary of this report on genomics.,summarization
+Write a C++ function that detects duplicate entries.,code_generation
+Work through this probability puzzle about agriculture.,math_reasoning
+Write a Rust function that parses a CSV file.,code_generation
+What are the main causes of e-commerce trends?,qa_factual
+Respond as a friendly assistant to a question about social media.,conversational
+Prove that the given statement about education technology holds for all n.,math_reasoning
+Draft a product launch narrative for cryptocurrency.,creative_writing
+Summarize the following article about supply chain logistics in three sentences.,summarization
+Explain how social media works in simple terms.,qa_factual
+Compose a poem about remote work.,creative_writing
+Work through this probability puzzle about renewable energy.,math_reasoning
+Analyze the emotional tone of this social media post about agriculture.,sentiment_analysis
+Respond as a friendly assistant to a question about social media.,conversational
+Compare and contrast two approaches to urban planning.,qa_factual
+"Translate the following cloud infrastructure product description into Spanish, preserving tone.",translation
+Write an executive summary of the attached cryptocurrency whitepaper.,summarization
+Tag this cloud infrastructure document with the correct compliance category.,classification
+Convert this renewable energy legal clause from German to English.,translation
+Work through this probability puzzle about financial markets.,math_reasoning
+Classify this customer ticket about education technology into a support category.,classification
+Write dialogue between two characters discussing supply chain logistics.,creative_writing
+Refactor this Rust code so that detects duplicate entries runs in less memory.,code_generation
+Analyze the emotional tone of this social media post about healthcare policy.,sentiment_analysis
+Compare and contrast two approaches to genomics.,qa_factual
+Analyze the emotional tone of this social media post about healthcare policy.,sentiment_analysis
+Work through this probability puzzle about supply chain logistics.,math_reasoning
+Convert this space exploration legal clause from German to English.,translation
+Write dialogue between two characters discussing healthcare policy.,creative_writing
+Extract all named entities and dates from this space exploration document.,data_extraction
+Work through this probability puzzle about education technology.,math_reasoning
+Extract structured JSON fields from this machine learning contract excerpt.,data_extraction
+Compose a poem about public transit.,creative_writing
+Write dialogue between two characters discussing public transit.,creative_writing
+Analyze the emotional tone of this social media post about electric vehicles.,sentiment_analysis
+Pull the key-value fields out of this cloud infrastructure invoice text.,data_extraction
+Fix the bug in this Java snippet that causes caches API responses to fail.,code_generation
+Fix the bug in this Java snippet that causes validates an email address to fail.,code_generation
+Label the following cryptocurrency news headline by topic category.,classification
+Convert this machine learning legal clause from German to English.,translation
+Have a multi-turn conversation helping a user plan quarterly earnings.,conversational
+What are the main causes of cybersecurity?,qa_factual
+What are the main causes of genomics?,qa_factual
+Condense this education technology meeting transcript into key action items.,summarization
+Write unit tests in TypeScript for a module that rate-limits requests.,code_generation
+Translate this paragraph about healthcare policy into French.,translation
+Explain how machine learning works in simple terms.,qa_factual
+Compute the derivative and explain each step for a function related to space exploration.,math_reasoning
+Extract all named entities and dates from this urban planning document.,data_extraction
+Draft a product launch narrative for climate change.,creative_writing
+Write a Go function that serializes an object to JSON.,code_generation
+Give a one-paragraph summary of this report on cybersecurity.,summarization
+Write a short story about social media set in a near-future city.,creative_writing
+Continue this customer support chat about machine learning helpfully.,conversational
+Respond as a friendly assistant to a question about healthcare policy.,conversational
+Extract all named entities and dates from this agriculture document.,data_extraction
+Respond as a friendly assistant to a question about space exploration.,conversational
+Pull the key-value fields out of this financial markets invoice text.,data_extraction
+Draft a product launch narrative for space exploration.,creative_writing
+Label the following cloud infrastructure news headline by topic category.,classification
+Explain how e-commerce trends works in simple terms.,qa_factual
+Draft a product launch narrative for electric vehicles.,creative_writing
+Implement a TypeScript class to computes a moving average.,code_generation
+"Translate the following urban planning product description into Spanish, preserving tone.",translation
+Translate this paragraph about public transit into French.,translation
+Implement a TypeScript class to parses a CSV file.,code_generation
+Tag this supply chain logistics document with the correct compliance category.,classification
+When and why did education technology become significant?,qa_factual
+Respond as a friendly assistant to a question about financial markets.,conversational
+Draft a product launch narrative for quarterly earnings.,creative_writing
+Label the following genomics news headline by topic category.,classification
+Draft a product launch narrative for healthcare policy.,creative_writing
+Extract structured JSON fields from this climate change contract excerpt.,data_extraction
+Extract all named entities and dates from this social media document.,data_extraction
+What are the main causes of space exploration?,qa_factual
+Extract all named entities and dates from this renewable energy document.,data_extraction
+Classify this customer ticket about agriculture into a support category.,classification
+What are the main causes of cloud infrastructure?,qa_factual
+Respond as a friendly assistant to a question about e-commerce trends.,conversational
+Summarize the following article about cloud infrastructure in three sentences.,summarization
+Determine the sentiment of this review about space exploration.,sentiment_analysis
+Compute the derivative and explain each step for a function related to cloud infrastructure.,math_reasoning
+Pull the key-value fields out of this genomics invoice text.,data_extraction
+Write an executive summary of the attached cryptocurrency whitepaper.,summarization
+Refactor this JavaScript code so that validates an email address runs in less memory.,code_generation
+Continue this customer support chat about supply chain logistics helpfully.,conversational
+Extract structured JSON fields from this quarterly earnings contract excerpt.,data_extraction
+Condense this cloud infrastructure meeting transcript into key action items.,summarization
+Have a multi-turn conversation helping a user plan urban planning.,conversational
+Tag this remote work document with the correct compliance category.,classification
+Give a one-paragraph summary of this report on supply chain logistics.,summarization
+Fix the bug in this Java snippet that causes detects duplicate entries to fail.,code_generation
+Determine the sentiment of this review about public transit.,sentiment_analysis
+Work through this probability puzzle about electric vehicles.,math_reasoning
+When and why did agriculture become significant?,qa_factual
+Label the following cryptocurrency news headline by topic category.,classification
+Write dialogue between two characters discussing machine learning.,creative_writing
+Pull the key-value fields out of this social media invoice text.,data_extraction
+Respond as a friendly assistant to a question about space exploration.,conversational
+Continue this customer support chat about space exploration helpfully.,conversational
+Work through this probability puzzle about renewable energy.,math_reasoning
+What are the main causes of education technology?,qa_factual
+Write dialogue between two characters discussing cybersecurity.,creative_writing
+Have a multi-turn conversation helping a user plan renewable energy.,conversational
+"Translate the following social media product description into Spanish, preserving tone.",translation
+Convert this education technology legal clause from German to English.,translation
+Label the following cloud infrastructure news headline by topic category.,classification
+Classify this customer ticket about remote work into a support category.,classification
+Continue this customer support chat about supply chain logistics helpfully.,conversational
+"Translate the following financial markets product description into Spanish, preserving tone.",translation
+Respond as a friendly assistant to a question about genomics.,conversational
+Prove that the given statement about healthcare policy holds for all n.,math_reasoning
+Analyze the emotional tone of this social media post about healthcare policy.,sentiment_analysis
+Fix the bug in this TypeScript snippet that causes computes a moving average to fail.,code_generation
+"Score this supply chain logistics customer feedback as positive, neutral, or negative.",sentiment_analysis
+What are the main causes of cloud infrastructure?,qa_factual
+"Score this cryptocurrency customer feedback as positive, neutral, or negative.",sentiment_analysis
+Convert this supply chain logistics legal clause from German to English.,translation
+Prove that the given statement about urban planning holds for all n.,math_reasoning
+Analyze the emotional tone of this social media post about cryptocurrency.,sentiment_analysis
+Continue this customer support chat about public transit helpfully.,conversational
+Solve this multi-step word problem involving education technology and show your work.,math_reasoning
+Extract structured JSON fields from this cloud infrastructure contract excerpt.,data_extraction
+What are the main causes of machine learning?,qa_factual
+Extract structured JSON fields from this healthcare policy contract excerpt.,data_extraction
+Fix the bug in this Go snippet that causes caches API responses to fail.,code_generation
+Write a Python function that caches API responses.,code_generation
+Respond as a friendly assistant to a question about renewable energy.,conversational
+Write dialogue between two characters discussing electric vehicles.,creative_writing
+Translate this paragraph about climate change into French.,translation
+Convert this machine learning legal clause from German to English.,translation
+Have a multi-turn conversation helping a user plan financial markets.,conversational
+Extract all named entities and dates from this public transit document.,data_extraction
+Write unit tests in JavaScript for a module that computes a moving average.,code_generation
+Label the following remote work news headline by topic category.,classification
+Label the following electric vehicles news headline by topic category.,classification
+Determine the sentiment of this review about remote work.,sentiment_analysis
+Write a short story about social media set in a near-future city.,creative_writing
+Write a short story about supply chain logistics set in a near-future city.,creative_writing
+Extract all named entities and dates from this supply chain logistics document.,data_extraction
+"Score this healthcare policy customer feedback as positive, neutral, or negative.",sentiment_analysis
+Convert this renewable energy legal clause from German to English.,translation
+Write unit tests in C++ for a module that sorts a nested list.,code_generation
+Refactor this Python code so that validates an email address runs in less memory.,code_generation
+Write an executive summary of the attached cloud infrastructure whitepaper.,summarization
+Convert this e-commerce trends legal clause from German to English.,translation
+Fix the bug in this Go snippet that causes sorts a nested list to fail.,code_generation
+Respond as a friendly assistant to a question about cybersecurity.,conversational
+"Score this electric vehicles customer feedback as positive, neutral, or negative.",sentiment_analysis
+"Translate the following cybersecurity product description into Spanish, preserving tone.",translation
+Convert this urban planning legal clause from German to English.,translation
+Fix the bug in this Go snippet that causes detects duplicate entries to fail.,code_generation
+When and why did education technology become significant?,qa_factual
+Respond as a friendly assistant to a question about education technology.,conversational
+What are the main causes of urban planning?,qa_factual
+Write a short story about space exploration set in a near-future city.,creative_writing
+"Score this remote work customer feedback as positive, neutral, or negative.",sentiment_analysis
+Summarize the following article about cloud infrastructure in three sentences.,summarization
+Classify this customer ticket about social media into a support category.,classification
+When and why did space exploration become significant?,qa_factual
+Respond as a friendly assistant to a question about renewable energy.,conversational
+What are the main causes of climate change?,qa_factual
+Determine the sentiment of this review about cybersecurity.,sentiment_analysis
+Have a multi-turn conversation helping a user plan cybersecurity.,conversational
+Write dialogue between two characters discussing quarterly earnings.,creative_writing
+Summarize the following article about supply chain logistics in three sentences.,summarization
+Respond as a friendly assistant to a question about renewable energy.,conversational
+Extract structured JSON fields from this urban planning contract excerpt.,data_extraction
+Condense this electric vehicles meeting transcript into key action items.,summarization
+"Score this public transit customer feedback as positive, neutral, or negative.",sentiment_analysis
+Label the following supply chain logistics news headline by topic category.,classification
+Label the following climate change news headline by topic category.,classification
+Write unit tests in Java for a module that sorts a nested list.,code_generation
+Pull the key-value fields out of this climate change invoice text.,data_extraction
+Write a short story about education technology set in a near-future city.,creative_writing
+Pull the key-value fields out of this public transit invoice text.,data_extraction
+Pull the key-value fields out of this space exploration invoice text.,data_extraction
+Compose a poem about public transit.,creative_writing
+Solve this multi-step word problem involving cybersecurity and show your work.,math_reasoning
+Respond as a friendly assistant to a question about genomics.,conversational
+Write a short story about genomics set in a near-future city.,creative_writing
+Respond as a friendly assistant to a question about agriculture.,conversational
+Pull the key-value fields out of this urban planning invoice text.,data_extraction
+What are the main causes of quarterly earnings?,qa_factual
+Compose a poem about public transit.,creative_writing
+Extract all named entities and dates from this climate change document.,data_extraction
+Analyze the emotional tone of this social media post about genomics.,sentiment_analysis
+Continue this customer support chat about cryptocurrency helpfully.,conversational
+Translate this paragraph about quarterly earnings into French.,translation
+Write unit tests in C++ for a module that serializes an object to JSON.,code_generation
+Continue this customer support chat about e-commerce trends helpfully.,conversational
+Respond as a friendly assistant to a question about e-commerce trends.,conversational
+Label the following climate change news headline by topic category.,classification
+Condense this machine learning meeting transcript into key action items.,summarization
+Have a multi-turn conversation helping a user plan cybersecurity.,conversational
+Compare and contrast two approaches to supply chain logistics.,qa_factual
+Respond as a friendly assistant to a question about agriculture.,conversational
+Write a short story about public transit set in a near-future city.,creative_writing
+Extract all named entities and dates from this social media document.,data_extraction
+Label the following space exploration news headline by topic category.,classification
+Write a short story about quarterly earnings set in a near-future city.,creative_writing
+Label the following education technology news headline by topic category.,classification
+Write unit tests in Rust for a module that caches API responses.,code_generation
+Convert this urban planning legal clause from German to English.,translation
+Convert this agriculture legal clause from German to English.,translation
+Write a short story about cloud infrastructure set in a near-future city.,creative_writing
+Refactor this JavaScript code so that detects duplicate entries runs in less memory.,code_generation
+Prove that the given statement about agriculture holds for all n.,math_reasoning
+Classify this customer ticket about cloud infrastructure into a support category.,classification
+Pull the key-value fields out of this public transit invoice text.,data_extraction
+Explain how financial markets works in simple terms.,qa_factual
+Fix the bug in this Go snippet that causes serializes an object to JSON to fail.,code_generation
+Determine the sentiment of this review about social media.,sentiment_analysis
+Compare and contrast two approaches to social media.,qa_factual
+Pull the key-value fields out of this remote work invoice text.,data_extraction
+Write an executive summary of the attached remote work whitepaper.,summarization
+Summarize the following article about cryptocurrency in three sentences.,summarization
+Solve this multi-step word problem involving healthcare policy and show your work.,math_reasoning
+Give a one-paragraph summary of this report on cloud infrastructure.,summarization
+Write unit tests in JavaScript for a module that validates an email address.,code_generation
+Translate this paragraph about quarterly earnings into French.,translation
+Fix the bug in this JavaScript snippet that causes computes a moving average to fail.,code_generation
+Classify this customer ticket about public transit into a support category.,classification
+Prove that the given statement about healthcare policy holds for all n.,math_reasoning
+Write an executive summary of the attached supply chain logistics whitepaper.,summarization
+Classify this customer ticket about climate change into a support category.,classification
+Analyze the emotional tone of this social media post about renewable energy.,sentiment_analysis
+Determine the sentiment of this review about climate change.,sentiment_analysis
+Prove that the given statement about machine learning holds for all n.,math_reasoning
+Analyze the emotional tone of this social media post about renewable energy.,sentiment_analysis
+Continue this customer support chat about remote work helpfully.,conversational
+Translate this paragraph about public transit into French.,translation
+Determine the sentiment of this review about climate change.,sentiment_analysis
+Label the following e-commerce trends news headline by topic category.,classification
+Write an executive summary of the attached urban planning whitepaper.,summarization
+Convert this cryptocurrency legal clause from German to English.,translation
+"Score this education technology customer feedback as positive, neutral, or negative.",sentiment_analysis
+Prove that the given statement about e-commerce trends holds for all n.,math_reasoning
+Analyze the emotional tone of this social media post about climate change.,sentiment_analysis
+Write a short story about quarterly earnings set in a near-future city.,creative_writing
+Implement a JavaScript class to parses a CSV file.,code_generation
+Prove that the given statement about social media holds for all n.,math_reasoning
+"Score this electric vehicles customer feedback as positive, neutral, or negative.",sentiment_analysis
+"Translate the following renewable energy product description into Spanish, preserving tone.",translation
+Respond as a friendly assistant to a question about cybersecurity.,conversational
+Label the following cybersecurity news headline by topic category.,classification
+Extract structured JSON fields from this public transit contract excerpt.,data_extraction
+"Translate the following agriculture product description into Spanish, preserving tone.",translation
+Continue this customer support chat about electric vehicles helpfully.,conversational
+"Score this machine learning customer feedback as positive, neutral, or negative.",sentiment_analysis
+Respond as a friendly assistant to a question about quarterly earnings.,conversational
+Solve this multi-step word problem involving cybersecurity and show your work.,math_reasoning
+Solve this multi-step word problem involving social media and show your work.,math_reasoning
+Translate this paragraph about machine learning into French.,translation
+Write an executive summary of the attached electric vehicles whitepaper.,summarization
+Write a short story about urban planning set in a near-future city.,creative_writing
+Tag this space exploration document with the correct compliance category.,classification
+Label the following climate change news headline by topic category.,classification
+Prove that the given statement about genomics holds for all n.,math_reasoning
+Translate this paragraph about public transit into French.,translation
+Extract structured JSON fields from this space exploration contract excerpt.,data_extraction
+When and why did e-commerce trends become significant?,qa_factual
+Convert this climate change legal clause from German to English.,translation
+Classify this customer ticket about remote work into a support category.,classification
+Classify this customer ticket about agriculture into a support category.,classification
+Tag this supply chain logistics document with the correct compliance category.,classification
+Continue this customer support chat about renewable energy helpfully.,conversational
+Classify this customer ticket about public transit into a support category.,classification
+"Score this quarterly earnings customer feedback as positive, neutral, or negative.",sentiment_analysis
+Label the following social media news headline by topic category.,classification
+Have a multi-turn conversation helping a user plan cybersecurity.,conversational
+Continue this customer support chat about cloud infrastructure helpfully.,conversational
+Analyze the emotional tone of this social media post about quarterly earnings.,sentiment_analysis
+Explain how e-commerce trends works in simple terms.,qa_factual
+Prove that the given statement about cybersecurity holds for all n.,math_reasoning
+"Score this machine learning customer feedback as positive, neutral, or negative.",sentiment_analysis
+Extract all named entities and dates from this remote work document.,data_extraction
+Analyze the emotional tone of this social media post about machine learning.,sentiment_analysis
+"Translate the following quarterly earnings product description into Spanish, preserving tone.",translation
+Compare and contrast two approaches to urban planning.,qa_factual
+Write a short story about education technology set in a near-future city.,creative_writing
+Determine the sentiment of this review about climate change.,sentiment_analysis
+Determine the sentiment of this review about electric vehicles.,sentiment_analysis
+Extract structured JSON fields from this supply chain logistics contract excerpt.,data_extraction
+Implement a Rust class to caches API responses.,code_generation
+When and why did education technology become significant?,qa_factual
+Write dialogue between two characters discussing cryptocurrency.,creative_writing
+Compute the derivative and explain each step for a function related to machine learning.,math_reasoning
+Label the following renewable energy news headline by topic category.,classification
+Extract all named entities and dates from this machine learning document.,data_extraction
+What are the main causes of remote work?,qa_factual
+Fix the bug in this Rust snippet that causes merges two sorted arrays to fail.,code_generation
+Condense this renewable energy meeting transcript into key action items.,summarization
+Solve this multi-step word problem involving climate change and show your work.,math_reasoning
+Condense this cybersecurity meeting transcript into key action items.,summarization
+Continue this customer support chat about space exploration helpfully.,conversational
+When and why did education technology become significant?,qa_factual
+Classify this customer ticket about quarterly earnings into a support category.,classification
+Compare and contrast two approaches to social media.,qa_factual
+Analyze the emotional tone of this social media post about quarterly earnings.,sentiment_analysis
+Extract structured JSON fields from this electric vehicles contract excerpt.,data_extraction
+Compute the derivative and explain each step for a function related to renewable energy.,math_reasoning
+Analyze the emotional tone of this social media post about healthcare policy.,sentiment_analysis
+Draft a product launch narrative for supply chain logistics.,creative_writing
+Prove that the given statement about education technology holds for all n.,math_reasoning
+Extract structured JSON fields from this supply chain logistics contract excerpt.,data_extraction
+Write unit tests in TypeScript for a module that sorts a nested list.,code_generation
+Continue this customer support chat about agriculture helpfully.,conversational
+Pull the key-value fields out of this social media invoice text.,data_extraction
+Summarize the following article about renewable energy in three sentences.,summarization
+Summarize the following article about supply chain logistics in three sentences.,summarization
+Analyze the emotional tone of this social media post about cloud infrastructure.,sentiment_analysis
+Give a one-paragraph summary of this report on cloud infrastructure.,summarization
+Tag this healthcare policy document with the correct compliance category.,classification
+"Translate the following climate change product description into Spanish, preserving tone.",translation
+Tag this quarterly earnings document with the correct compliance category.,classification
+Continue this customer support chat about e-commerce trends helpfully.,conversational
+"Translate the following cloud infrastructure product description into Spanish, preserving tone.",translation
+Label the following cloud infrastructure news headline by topic category.,classification
+Write unit tests in Java for a module that detects duplicate entries.,code_generation
+Respond as a friendly assistant to a question about renewable energy.,conversational
+"Translate the following space exploration product description into Spanish, preserving tone.",translation
+Compose a poem about financial markets.,creative_writing
+Condense this social media meeting transcript into key action items.,summarization
+Prove that the given statement about remote work holds for all n.,math_reasoning
+Compute the derivative and explain each step for a function related to cryptocurrency.,math_reasoning
+Explain how cryptocurrency works in simple terms.,qa_factual
+Solve this multi-step word problem involving cloud infrastructure and show your work.,math_reasoning
+Give a one-paragraph summary of this report on climate change.,summarization
+Compare and contrast two approaches to cryptocurrency.,qa_factual
+"Translate the following renewable energy product description into Spanish, preserving tone.",translation
+Draft a product launch narrative for cybersecurity.,creative_writing
+Prove that the given statement about social media holds for all n.,math_reasoning
+When and why did supply chain logistics become significant?,qa_factual
+Respond as a friendly assistant to a question about education technology.,conversational
+Refactor this Java code so that reverses a linked list runs in less memory.,code_generation
+Write unit tests in Rust for a module that rate-limits requests.,code_generation
+"Score this public transit customer feedback as positive, neutral, or negative.",sentiment_analysis
+Solve this multi-step word problem involving cryptocurrency and show your work.,math_reasoning
+Tag this agriculture document with the correct compliance category.,classification
+Convert this public transit legal clause from German to English.,translation
+Compare and contrast two approaches to climate change.,qa_factual
+Analyze the emotional tone of this social media post about machine learning.,sentiment_analysis
+Pull the key-value fields out of this cryptocurrency invoice text.,data_extraction
+Refactor this C++ code so that validates an email address runs in less memory.,code_generation
+Compute the derivative and explain each step for a function related to public transit.,math_reasoning
+Label the following education technology news headline by topic category.,classification
+Tag this financial markets document with the correct compliance category.,classification
+Have a multi-turn conversation helping a user plan electric vehicles.,conversational
+Classify this customer ticket about space exploration into a support category.,classification
+Continue this customer support chat about cryptocurrency helpfully.,conversational
+Summarize the following article about public transit in three sentences.,summarization
+Have a multi-turn conversation helping a user plan genomics.,conversational
+Compose a poem about genomics.,creative_writing
+Convert this electric vehicles legal clause from German to English.,translation
+Respond as a friendly assistant to a question about cryptocurrency.,conversational
+Draft a product launch narrative for machine learning.,creative_writing
+Label the following electric vehicles news headline by topic category.,classification
+Convert this education technology legal clause from German to English.,translation
+Pull the key-value fields out of this machine learning invoice text.,data_extraction
+Draft a product launch narrative for public transit.,creative_writing
+Refactor this JavaScript code so that rate-limits requests runs in less memory.,code_generation
+Pull the key-value fields out of this climate change invoice text.,data_extraction
+What are the main causes of e-commerce trends?,qa_factual
+Have a multi-turn conversation helping a user plan education technology.,conversational
+When and why did healthcare policy become significant?,qa_factual
+Draft a product launch narrative for e-commerce trends.,creative_writing
+Solve this multi-step word problem involving financial markets and show your work.,math_reasoning
+Fix the bug in this Rust snippet that causes rate-limits requests to fail.,code_generation
+Compose a poem about e-commerce trends.,creative_writing
+Translate this paragraph about quarterly earnings into French.,translation
+Explain how urban planning works in simple terms.,qa_factual
+"Translate the following e-commerce trends product description into Spanish, preserving tone.",translation
+Classify this customer ticket about climate change into a support category.,classification
+Compute the derivative and explain each step for a function related to cryptocurrency.,math_reasoning
+"Score this renewable energy customer feedback as positive, neutral, or negative.",sentiment_analysis
+Refactor this C++ code so that reverses a linked list runs in less memory.,code_generation
+Continue this customer support chat about climate change helpfully.,conversational
+Label the following social media news headline by topic category.,classification
+Give a one-paragraph summary of this report on healthcare policy.,summarization
+"Translate the following climate change product description into Spanish, preserving tone.",translation
+Compose a poem about cryptocurrency.,creative_writing
+Continue this customer support chat about cloud infrastructure helpfully.,conversational
+Determine the sentiment of this review about space exploration.,sentiment_analysis
+What are the main causes of cloud infrastructure?,qa_factual
+Convert this education technology legal clause from German to English.,translation
+Translate this paragraph about public transit into French.,translation
+Solve this multi-step word problem involving renewable energy and show your work.,math_reasoning
