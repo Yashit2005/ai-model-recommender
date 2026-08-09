@@ -175,21 +175,6 @@ reports/                  regret_curve.png, regime_shift_regret.png, bandit_eval
 - **Pricing/latency figures in `data/models_catalog.json`** are illustrative, order-of-magnitude
   representative of public list prices circa 2024–2025, not pulled live from any provider API.
 
-## Resume bullets
-
-- Built **COMPASS**, a multi-agent LLM router using **LangGraph** (6 agents, conditional
-  low-confidence branch) that combines a trained **meta-learner** (GradientBoosting, R²=0.88) with a
-  **Bayesian Thompson Sampling bandit** to recommend the optimal LLM per task under cost/latency/
-  confidence trade-offs, cutting simulated routing regret 44.6% vs. random baseline.
-- Designed and ran a **regime-shift evaluation** proving the online bandit recovers ~6× faster than
-  a frozen meta-learner after a simulated provider quality regression — demonstrating the practical
-  case for online Bayesian updating over static ML in production routing.
-- Shipped a **zero-backend interactive demo** on GitHub Pages by distilling a scikit-learn
-  TF-IDF+LogisticRegression classifier and Beta/Gamma sampling logic into ~700 lines of dependency-
-  free vanilla JS, plus a **FastAPI** backend with an online-learning feedback endpoint.
-- Wrote 30 pytest tests covering classifier accuracy, Pareto-frontier correctness, Bayesian
-  posterior convergence, and end-to-end multi-agent graph execution.
-
 ## Tech stack
 
 Python · LangGraph · scikit-learn (GradientBoosting, TF-IDF, LogisticRegression) · FastAPI ·
@@ -197,6 +182,3 @@ pandas/numpy · Thompson Sampling / Bayesian bandits · multi-objective optimiza
 frontiers) · vanilla JS (client-side ML inference) · pytest
 
 ---
-
-See [LEARNING.md](LEARNING.md) for an interview-prep walkthrough of the design decisions and
-trade-offs behind this project.
