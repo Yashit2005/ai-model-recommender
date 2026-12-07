@@ -60,29 +60,31 @@ more thinking tokens, whereas efficient-tier models degrade faster on hard insta
 ## "Your own evaluation shows greedy beating Thompson Sampling on stationary regret. Doesn't that undercut the bandit?"
 
 In the stationary 600-round simulation (`reports/regret_curve.png`), greedy exploitation of the
-meta-learner's point prediction achieves `2.22` regret (`97.6%` reduction vs random `91.49`), while
-contextual Thompson Sampling achieves `10.51` (`88.5%` reduction vs random) — because TS pays a
+meta-learner's point prediction achieves `0.78` regret (`99.1%` reduction vs random `84.88`), while
+contextual Thompson Sampling achieves `10.22` (`88.0%` reduction vs random) — because TS pays a
 small exploration cost even with tight, well-calibrated priors.
 
 The payoff shows up in the second experiment (`reports/regime_shift_regret.png`): we inject a
-synthetic `-0.40` quality regression into the top-ranked model (`qwen3.8-flash`) mid-stream at
-round 200 without updating the frozen meta-learner. Post-shift, frozen greedy's average regret
-jumps **536×** (`0.0003 → 0.1868`) and never recovers — it has no mechanism to learn it's wrong.
+synthetic `-0.40` quality regression into the top-ranked model (`deepseek-v4.1-flash`) mid-stream
+at round 200 without updating the frozen meta-learner. Post-shift, frozen greedy's average regret
+jumps **1,165×** (`0.0002 → 0.2144`) and never recovers — it has no mechanism to learn it's wrong.
 Thompson Sampling detects the anomaly via surprise-triggered discounting and adapts: post-shift
-average regret stays at `0.0341` (**5.5× lower than frozen greedy**). **The real claim isn't
+average regret stays at `0.0312` (**6.9× lower than frozen greedy**). **The real claim isn't
 "TS beats greedy in a static world," it's "TS is the strategy that doesn't silently rot when the
 world changes and your offline model doesn't know it."**
 
 ---
 
-## "Why normalize cost in log-space in the optimizer?"
+## "Why normalize cost with square-root compression in the optimizer?"
 
 Modern LLM pricing spans ~100×–500× from ultra-efficient models (`llama-4-scout` at `$0.08/1M` input,
 `gpt-6-luna` / `claude-haiku-5-5` at `$0.10/1M`) up to frontier reasoning models (`gpt-6.2-astra` /
-`claude-fable-5-2` at `$8/1M` input, `$40/1M` output). Linear min-max normalization squashes `$0.08`
-and `$2.00` into `1.00` vs `0.95` because one `$40/1M` model stretches the upper bound. Log-space
-min-max preserves multiplicative cost differences cleanly across orders of magnitude while remaining
-scale-invariant.
+`claude-fable-5-2` at `$8/1M` input, `$40/1M` output). Linear min-max squashes `$0.08` and `$2.00`
+into `1.00` vs `0.95` because `$40/1M` stretches the upper bound, while unbounded `log(cost)`
+over-amplifies sub-cent ratios so a `$0.0002` call looks expensive next to `$0.00001`. Scale-invariant
+`sqrt(cost)` compression balances both: ultra-cheap models still score highest on cost without
+crowding out balanced workhorses (`deepseek-v4.1-flash`, `mistral-large-4`, `gpt-6.2-sol`) under
+balanced weights.
 
 ---
 
@@ -104,9 +106,9 @@ scale-invariant.
 ## Quick-reference: key numbers
 
 - Catalog: **24 models across 10 providers** (updated Dec 2026), 4 tiers (`reasoning`, `flagship`, `open-weight`, `efficient`).
-- Meta-learner quality regressor (`HistGradientBoostingRegressor`, task-grouped 20% split): **R²=0.871, MAE=0.0258**.
-- Meta-learner confidence regressor: **R²=0.743, MAE=0.0377**.
+- Meta-learner quality regressor (`HistGradientBoostingRegressor`, task-grouped 20% split): **R²=0.928, MAE=0.0259**.
+- Meta-learner confidence regressor: **R²=0.853, MAE=0.0377**.
 - Task-type classifier: **100% held-out accuracy, log-loss=0.046** (caveat: templated prompts).
-- Confidence calibration (ECE): **0.0156** across 60,000 interaction logs; **0.0143** on held-out meta-learner predictions.
-- Bandit vs. random routing, 600 rounds, stationary environment: **88.5% regret reduction**.
-- Bandit vs. frozen greedy, post-regime-shift: **5.5× lower post-shift regret**; frozen greedy jumps **536×** and never recovers.
+- Confidence calibration (ECE): **0.0143** on held-out meta-learner predictions.
+- Bandit vs. random routing, 600 rounds, stationary environment: **88.0% regret reduction**.
+- Bandit vs. frozen greedy, post-regime-shift: **6.9× lower post-shift regret**; frozen greedy jumps **1,165×** and never recovers.

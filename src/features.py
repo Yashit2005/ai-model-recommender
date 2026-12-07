@@ -31,16 +31,18 @@ CLASSIFIER_PATH = MODELS_DIR / "task_type_classifier.joblib"
 
 MULTI_STEP_WORDS = re.compile(
     r"\b(step|steps|first|then|next|finally|prove|derive|multi-step|refactor|"
-    r"optimi[sz]e|architecture|pipeline|edge case|trade-?off|debug|benchmark|"
-    r"migrate|compare|analy[sz]e|evaluate|synthesi[sz]e|verify|proof|constraint|constraints)\b",
+    r"optimi[sz]e|architecture|pipeline|edge case|edge cases|trade-?off|debug|benchmark|"
+    r"migrate|compare|analy[sz]e|evaluate|synthesi[sz]e|verify|proof|constraint|constraints|"
+    r"explain|implement|design|algorithm|schema|contract|whitepaper|multi-turn)\b",
     re.IGNORECASE,
 )
 JARGON_WORDS = re.compile(
-    r"\b(asymptotic|regularization|homomorphic|eigenvalue|thermodynamic|"
+    r"\b(asymptotic|regularization|homomorphic|eigenvalue|eigenvalues|thermodynamic|"
     r"compliance|jurisdiction|amortized|concurrency|concurrent|idempotent|"
     r"calibration|distributed|consensus|invariant|invariants|cryptographic|"
     r"differential|integral|stochastic|bayesian|latency|throughput|deadlock|"
-    r"race condition|kubernetes|theorem|backpressure|quantization)\b",
+    r"race condition|kubernetes|theorem|backpressure|quantization|complexity|"
+    r"probability|recursion|dynamic programming|linked list|linked lists|time complexity|matrix|calculus)\b",
     re.IGNORECASE,
 )
 
@@ -64,11 +66,11 @@ def estimate_complexity(text: str) -> float:
     """Heuristic complexity score in [0, 1] from surface-level cues:
     length, multi-step/procedural language, and domain jargon density."""
     n_words = max(1, len(text.split()))
-    length_score = min(1.0, n_words / 120)  # long prompts -> more complex
+    length_score = min(1.0, n_words / 80)  # long prompts -> more complex
     multi_step_hits = len(MULTI_STEP_WORDS.findall(text))
     jargon_hits = len(JARGON_WORDS.findall(text))
     structure_score = min(1.0, (multi_step_hits * 0.25 + jargon_hits * 0.35))
-    score = 0.55 * length_score + 0.45 * structure_score
+    score = max(0.35 * length_score + 0.65 * structure_score, 0.70 * structure_score)
     return round(min(1.0, max(0.0, score)), 4)
 
 

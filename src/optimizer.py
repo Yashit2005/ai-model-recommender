@@ -42,11 +42,13 @@ def _minmax_norm(series: pd.Series, higher_is_better: bool) -> pd.Series:
 def score_candidates(df: pd.DataFrame, weights: Weights) -> pd.DataFrame:
     """df must have columns: model_id, quality, confidence, cost_usd, latency_ms."""
     out = df.copy()
-    log_cost = pd.Series(
-        np.log(np.maximum(out["cost_usd"].to_numpy(dtype=float), 1e-8)),
+    # Square-root compression keeps order-of-magnitude cost differences
+    # meaningful without letting sub-cent price noise dominate flagship quality.
+    sqrt_cost = pd.Series(
+        np.sqrt(np.maximum(out["cost_usd"].to_numpy(dtype=float), 0.0)),
         index=out.index,
     )
-    out["cost_score"] = _minmax_norm(log_cost, higher_is_better=False)
+    out["cost_score"] = _minmax_norm(sqrt_cost, higher_is_better=False)
     out["latency_score"] = _minmax_norm(out["latency_ms"], higher_is_better=False)
     out["confidence_score"] = _minmax_norm(out["confidence"], higher_is_better=True)
 

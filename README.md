@@ -60,7 +60,7 @@ flowchart LR
 | **Meta-Learner** | A `HistGradientBoostingRegressor` trained with `GroupShuffleSplit` on `task_id` (preventing task leakage) over `(task_type, model_id, tier, provider, complexity, log_prompt_tokens) → (quality, confidence)`. |
 | **Bandit** | Contextual Thompson Sampling per `(task_type, model)` arm: re-centers on the current request's meta-learner prediction plus a discounted online residual shift (with change-point decay on large surprises) and multiplicative log-normal cost/latency ratios. |
 | **Cost/Latency** | Reconciles the bandit's stochastic sample against the deterministic catalog pricing/latency curve (`src/catalog.py`) accounting for task verbosity and reasoning-tier thinking tokens. |
-| **Optimizer** | Optionally filters models by `context_tokens`, normalizes log-cost / latency / confidence into a weighted utility score, and computes the Pareto frontier. |
+| **Optimizer** | Optionally filters models by `context_tokens`, normalizes square-root cost / latency / confidence into a weighted utility score, and computes the Pareto frontier. |
 | **Explainer / Clarify** | Conditional branch: if task-type classification, top-pick confidence, or context compatibility triggers a warning, routes to a clarification message alongside the tentative pick. |
 
 ## The core technical bet: meta-learning + Bayesian bandits
@@ -78,17 +78,17 @@ request-contextual belief instead of a flat one, then **keeps updating from real
 Two evaluations back this design (`scripts/evaluate_bandit.py`, real measured numbers):
 
 1. **Stationary environment, 600 simulated rounds (24 models).** Thompson Sampling cuts cumulative
-   regret **88.5%** vs. random routing (`10.51` vs `91.49`), while a greedy meta-learner (no
-   exploration) achieves **97.6%** (`2.22`) — because when the prior is already accurate,
+   regret **88.0%** vs. random routing (`10.22` vs `84.88`), while a greedy meta-learner (no
+   exploration) achieves **99.1%** (`0.78`) — because when the prior is already accurate,
    exploration is a small, honest cost.
 2. **Mid-stream quality regression** (`reports/regime_shift_regret.png`): at round 200, we inject a
-   large synthetic quality regression into the top model (`qwen3.8-flash`) without updating the frozen
-   meta-learner — simulating a provider incident the offline model doesn't know about yet.
+   large synthetic quality regression into the top model (`deepseek-v4.1-flash`) without updating
+   the frozen meta-learner — simulating a provider incident the offline model doesn't know about yet.
 
    | | pre-shift avg regret | post-shift avg regret |
    |---|---|---|
-   | Greedy meta-learner (frozen) | 0.0003 | 0.1868 (**536× worse, never recovers**) |
-   | Thompson Sampling (online) | 0.0155 | 0.0341 (**5.5× lower than frozen greedy, post-shift**) |
+   | Greedy meta-learner (frozen) | 0.0002 | 0.2144 (**1,165× worse, never recovers**) |
+   | Thompson Sampling (online) | 0.0062 | 0.0312 (**6.9× lower than frozen greedy, post-shift**) |
 
    This is the actual payoff of the bandit: in a stable world, exploiting a good prior wins; the
    moment the world drifts, only the strategy that keeps observing reality adapts.
@@ -98,11 +98,11 @@ Two evaluations back this design (`scripts/evaluate_bandit.py`, real measured nu
 | Component | Metric | Value |
 |---|---|---|
 | Task-type classifier (TF-IDF + LogReg, 10 classes) | accuracy / macro-F1 / log-loss | 1.000 / 1.000 / 0.046 (CV-selected `C=5.0`, held-out 20% split) |
-| Meta-learner — quality regressor (`HistGradientBoosting`) | MAE / R² | 0.0258 / 0.8706 (task-grouped 20% split) |
-| Meta-learner — confidence regressor (`HistGradientBoosting`) | MAE / R² | 0.0377 / 0.7430 (task-grouped 20% split) |
+| Meta-learner — quality regressor (`HistGradientBoosting`) | MAE / R² | 0.0259 / 0.9276 (task-grouped 20% split) |
+| Meta-learner — confidence regressor (`HistGradientBoosting`) | MAE / R² | 0.0377 / 0.8527 (task-grouped 20% split) |
 | Confidence calibration (ECE) | Interaction logs / Meta-learner held-out | 0.0156 / 0.0143 |
-| Bandit vs. random routing (stationary, 600 rounds, 24 models) | cumulative regret reduction | 88.5% |
-| Bandit vs. frozen greedy, post-regime-shift | regret ratio | 5.5× lower |
+| Bandit vs. random routing (stationary, 600 rounds, 24 models) | cumulative regret reduction | 88.0% |
+| Bandit vs. frozen greedy, post-regime-shift | regret ratio | 6.9× lower |
 
 All numbers are reproduced by running `python scripts/train.py` — nothing here is hand-typed.
 
@@ -113,8 +113,8 @@ meta-learner's predictions (precomputed over a 5-point complexity grid `[0, 0.25
 and linearly interpolated in-browser), output multipliers, and the 24-model catalog are distilled
 into `docs/data/model_bundle.json` (`src/export/export_client_bundle.py`). Dependency-free `app.js`
 re-implements TF-IDF vectorization + linear classification, Gamma/Beta sampling (Marsaglia-Tsang)
-with live in-session feedback updates, context-window filtering, and log-cost Pareto optimization
-entirely in vanilla JS.
+with live in-session feedback updates, context-window filtering, and square-root-cost Pareto
+optimization entirely in vanilla JS.
 
 ## Running it locally
 
@@ -163,7 +163,7 @@ src/
   features.py            CV-tuned task-type classifier + complexity/token heuristics
   meta_learner.py        HistGradientBoosting quality/confidence predictor (task-grouped split)
   bandit.py              contextual Thompson Sampling router (Beta + log-normal ratio posteriors)
-  optimizer.py           log-cost weighted scalarization + Pareto frontier
+  optimizer.py           sqrt-cost weighted scalarization + Pareto frontier
   confidence.py          calibration (ECE) analysis
   agents/                LangGraph nodes + graph.py wiring
   api/                   FastAPI app (/recommend, /feedback, /models)

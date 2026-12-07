@@ -80,8 +80,8 @@ function classifyTaskType(text) {
 // ---------------------------------------------------------------------------
 // Complexity / token heuristics (ported from src/features.py)
 // ---------------------------------------------------------------------------
-const MULTI_STEP_RE = /\b(step|steps|first|then|next|finally|prove|derive|multi-step|refactor|optimi[sz]e|architecture|pipeline|edge case|trade-?off|debug|benchmark|migrate|compare|analy[sz]e|evaluate|synthesi[sz]e|verify|proof|constraint|constraints)\b/gi;
-const JARGON_RE = /\b(asymptotic|regularization|homomorphic|eigenvalue|thermodynamic|compliance|jurisdiction|amortized|concurrency|concurrent|idempotent|calibration|distributed|consensus|invariant|invariants|cryptographic|differential|integral|stochastic|bayesian|latency|throughput|deadlock|race condition|kubernetes|theorem|backpressure|quantization)\b/gi;
+const MULTI_STEP_RE = /\b(step|steps|first|then|next|finally|prove|derive|multi-step|refactor|optimi[sz]e|architecture|pipeline|edge case|edge cases|trade-?off|debug|benchmark|migrate|compare|analy[sz]e|evaluate|synthesi[sz]e|verify|proof|constraint|constraints|explain|implement|design|algorithm|schema|contract|whitepaper|multi-turn)\b/gi;
+const JARGON_RE = /\b(asymptotic|regularization|homomorphic|eigenvalue|eigenvalues|thermodynamic|compliance|jurisdiction|amortized|concurrency|concurrent|idempotent|calibration|distributed|consensus|invariant|invariants|cryptographic|differential|integral|stochastic|bayesian|latency|throughput|deadlock|race condition|kubernetes|theorem|backpressure|quantization|complexity|probability|recursion|dynamic programming|linked list|linked lists|time complexity|matrix|calculus)\b/gi;
 
 function estimateTokens(text) {
   return Math.max(1, Math.round(text.length / 4));
@@ -89,11 +89,11 @@ function estimateTokens(text) {
 
 function estimateComplexity(text) {
   const nWords = Math.max(1, text.trim().split(/\s+/).length);
-  const lengthScore = Math.min(1, nWords / 120);
+  const lengthScore = Math.min(1, nWords / 80);
   const multiStepHits = (text.match(MULTI_STEP_RE) || []).length;
   const jargonHits = (text.match(JARGON_RE) || []).length;
   const structureScore = Math.min(1, multiStepHits * 0.25 + jargonHits * 0.35);
-  const score = 0.55 * lengthScore + 0.45 * structureScore;
+  const score = Math.max(0.35 * lengthScore + 0.65 * structureScore, 0.70 * structureScore);
   return Math.min(1, Math.max(0, score));
 }
 
@@ -332,8 +332,8 @@ function scoreCandidates(rows, wCost, wLat, wConf) {
   const total = wCost + wLat + wConf || 1;
   const [nc, nl, nf] = [wCost / total, wLat / total, wConf / total];
 
-  const logCosts = rows.map((r) => Math.log(Math.max(r.cost_usd, 1e-8)));
-  const costScore = minMaxNorm(logCosts, false);
+  const sqrtCosts = rows.map((r) => Math.sqrt(Math.max(r.cost_usd, 0)));
+  const costScore = minMaxNorm(sqrtCosts, false);
   const latScore = minMaxNorm(rows.map((r) => r.latency_ms), false);
   const confScore = minMaxNorm(rows.map((r) => r.confidence), true);
   const pareto = isParetoOptimal(rows);
@@ -390,6 +390,7 @@ function wireSliders() {
   $("contextSelect").addEventListener("change", () => {
     const v = $("contextSelect").value;
     $("ctxVal").textContent = v ? fmtCtx(+v) : "Auto";
+    if (LAST_RUN) runRecommendation();
   });
 }
 
@@ -411,9 +412,18 @@ function renderResult(ranked, weights, ttConf, extraWarnings, taskType) {
   if (ttConf < 0.45) warnings.push("Task-type classification confidence is low; consider rephrasing with more specific detail.");
   if (top.confidence < 0.50) warnings.push("Even the top-ranked model has modest predicted confidence; treat the output as a draft.");
 
+  const ctxOverride = $("contextSelect").value ? +$("contextSelect").value : 0;
+  const filterBanner = ctxOverride > 0 && ranked.length < BUNDLE.catalog.length
+    ? `<div class="explanation warn" style="margin-top:0;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span><b>Context filter active (${fmtCtx(ctxOverride)}+):</b> showing ${ranked.length} of ${BUNDLE.catalog.length} models.</span>
+        <button type="button" class="btn-ghost" id="clearCtxBtn">Reset to Auto</button>
+      </div>`
+    : "";
+
   $("actionRow").style.display = "flex";
   const body = $("resultBody");
   body.innerHTML = `
+    ${filterBanner}
     <div class="top-pick">
       <div>
         <div class="top-pick-name">${top.model_id}<span class="tier-pill">${top.tier}</span></div>
@@ -448,6 +458,14 @@ function renderResult(ranked, weights, ttConf, extraWarnings, taskType) {
     recordFeedback(taskType, top.model_id, 0.35, 0.38);
     runRecommendation();
   });
+  const clearBtn = $("clearCtxBtn");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      $("contextSelect").value = "";
+      $("ctxVal").textContent = "Auto";
+      runRecommendation();
+    });
+  }
 
   $("tableCard").style.display = "block";
   const tbody = $("rankTableBody");
