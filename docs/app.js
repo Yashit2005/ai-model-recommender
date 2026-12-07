@@ -3,15 +3,18 @@
  * Everything here runs with zero backend: a TF-IDF + logistic-regression
  * task-type classifier (exact coefficients distilled from the trained
  * scikit-learn model), a heuristic complexity/token estimator, Beta/Gamma
- * sampling for Thompson Sampling over meta-learner-derived priors, and a
- * multi-objective (cost/latency/confidence) optimizer with a Pareto check --
- * all ported 1:1 from the Python implementation in src/.
+ * sampling for contextual Thompson Sampling over interpolated meta-learner
+ * priors (with live in-session feedback updates), and a multi-objective
+ * (log-cost / latency / confidence) optimizer with a Pareto check --
+ * ported 1:1 from the Python implementation in src/.
  */
 
 let BUNDLE = null;
+let SESSION_ARMS = new Map(); // `${taskType}|${modelId}` -> online residual state
+let LAST_RUN = null;
 
 const EXAMPLES = [
-  "Write a Python function that merges two sorted linked lists and explain the time complexity.",
+  "Write a Python function that merges two sorted linked lists and prove its asymptotic time complexity.",
   "Summarize this quarterly earnings report about renewable energy in three sentences.",
   "Translate this product description about electric vehicles into Spanish.",
   "Determine the sentiment of this customer review about a cloud infrastructure outage.",
@@ -44,8 +47,7 @@ function classifyTaskType(text) {
     if (g in vocab) counts.set(g, (counts.get(g) || 0) + 1);
   }
 
-  // sublinear tf (1 + log(count)) * idf, then L2-normalize
-  const entries = []; // [index, weightedValue]
+  const entries = [];
   let sumSq = 0;
   for (const [term, count] of counts) {
     const idx = vocab[term];
@@ -78,8 +80,8 @@ function classifyTaskType(text) {
 // ---------------------------------------------------------------------------
 // Complexity / token heuristics (ported from src/features.py)
 // ---------------------------------------------------------------------------
-const MULTI_STEP_RE = /\b(step|steps|first|then|next|finally|prove|derive|multi-step|refactor|optimi[sz]e|architecture|pipeline|edge case|trade-?off)\b/gi;
-const JARGON_RE = /\b(asymptotic|regularization|homomorphic|eigenvalue|thermodynamic|compliance|jurisdiction|amortized|concurrency|idempotent|calibration)\b/gi;
+const MULTI_STEP_RE = /\b(step|steps|first|then|next|finally|prove|derive|multi-step|refactor|optimi[sz]e|architecture|pipeline|edge case|trade-?off|debug|benchmark|migrate|compare|analy[sz]e|evaluate|synthesi[sz]e|verify|proof|constraint|constraints)\b/gi;
+const JARGON_RE = /\b(asymptotic|regularization|homomorphic|eigenvalue|thermodynamic|compliance|jurisdiction|amortized|concurrency|concurrent|idempotent|calibration|distributed|consensus|invariant|invariants|cryptographic|differential|integral|stochastic|bayesian|latency|throughput|deadlock|race condition|kubernetes|theorem|backpressure|quantization)\b/gi;
 
 function estimateTokens(text) {
   return Math.max(1, Math.round(text.length / 4));
@@ -131,6 +133,19 @@ function betaSample(alpha, beta) {
   return x / (x + y);
 }
 
+function betaFromMoments(mean, std, minCount = 4.0, maxCount = 400.0) {
+  const m = Math.min(Math.max(mean, 0.02), 0.98);
+  let v = Math.max(std * std, 1e-4);
+  if (m * (1 - m) > 1e-4) {
+    v = Math.min(v, m * (1 - m) - 1e-4);
+  } else {
+    v = 1e-4;
+  }
+  let total = m * (1 - m) / v - 1;
+  total = Math.min(Math.max(total, minCount), maxCount);
+  return [Math.max(m * total, 0.5), Math.max((1 - m) * total, 0.5)];
+}
+
 // Beta pdf via Lanczos log-gamma approximation (for the posterior density plot)
 const LANCZOS_G = 7;
 const LANCZOS_COEF = [
@@ -153,54 +168,144 @@ function betaPdf(x, a, b) {
 }
 
 // ---------------------------------------------------------------------------
-// Meta-learner prior lookup (precomputed grid, nearest-complexity match)
+// Meta-learner prior lookup (linear interpolation over complexity_grid)
 // ---------------------------------------------------------------------------
-function nearestGridComplexity(c) {
-  const grid = BUNDLE.complexity_grid;
-  return grid.reduce((best, g) => (Math.abs(g - c) < Math.abs(best - c) ? g : best), grid[0]);
-}
-
 function getPriors(taskType, complexity) {
-  const grid = nearestGridComplexity(complexity);
-  return BUNDLE.meta_predictions.filter(
-    (r) => r.task_type === taskType && r.complexity === grid
+  const grid = [...BUNDLE.complexity_grid].sort((a, b) => a - b);
+  const c = Math.min(Math.max(complexity, grid[0]), grid[grid.length - 1]);
+  let lo = grid[0], hi = grid[grid.length - 1];
+  for (let i = 0; i < grid.length - 1; i++) {
+    if (c >= grid[i] && c <= grid[i + 1]) {
+      lo = grid[i];
+      hi = grid[i + 1];
+      break;
+    }
+  }
+  const t = hi > lo ? (c - lo) / (hi - lo) : 0;
+  const loRows = BUNDLE.meta_predictions.filter((r) => r.task_type === taskType && r.complexity === lo);
+  const hiMap = Object.fromEntries(
+    BUNDLE.meta_predictions
+      .filter((r) => r.task_type === taskType && r.complexity === hi)
+      .map((r) => [r.model_id, r])
   );
+
+  return loRows.map((a) => {
+    const b = hiMap[a.model_id] || a;
+    return {
+      model_id: a.model_id,
+      task_type: taskType,
+      pred_quality: a.pred_quality * (1 - t) + b.pred_quality * t,
+      pred_confidence: a.pred_confidence * (1 - t) + b.pred_confidence * t,
+      prior_uncertainty: (a.prior_uncertainty || 0.035) * (1 - t) + (b.prior_uncertainty || 0.035) * t,
+    };
+  });
 }
 
 // ---------------------------------------------------------------------------
-// Bandit round: sample quality/confidence (Beta) + cost/latency (log-normal
-// around the deterministic catalog estimate) for every candidate model.
+// Expected cost & latency + contextual Thompson Sampling (ported from src/)
 // ---------------------------------------------------------------------------
+const PRIOR_STRENGTH = 3.0;
+const DISCOUNT = 0.94;
+const ANOMALY_DISCOUNT = 0.55;
+const BLEND_TOWARD_CATALOG = 0.6;
+
+function getArmState(taskType, modelId) {
+  const key = `${taskType}|${modelId}`;
+  if (!SESSION_ARMS.has(key)) {
+    SESSION_ARMS.set(key, {
+      nPulls: 0,
+      nEff: 0,
+      sumResidQ: 0,
+      sumResidC: 0,
+      surpriseBoost: 0,
+      lastPredQ: 0.7,
+      lastPredC: 0.7,
+      lastPriorStd: 0.04,
+    });
+  }
+  return SESSION_ARMS.get(key);
+}
+
+function recordFeedback(taskType, modelId, observedQuality, observedConfidence) {
+  const arm = getArmState(taskType, modelId);
+  const residQ = observedQuality - arm.lastPredQ;
+  const residC = observedConfidence - arm.lastPredC;
+  const prevShiftQ = arm.sumResidQ / (PRIOR_STRENGTH + arm.nEff);
+  const surprise = Math.abs(residQ - prevShiftQ);
+  const anomalyThresh = Math.max(0.12, 3.0 * arm.lastPriorStd);
+
+  let discount = DISCOUNT;
+  if (surprise > anomalyThresh) {
+    discount = ANOMALY_DISCOUNT;
+    arm.surpriseBoost = Math.min(0.08, 0.5 * surprise);
+  } else {
+    arm.surpriseBoost *= 0.7;
+  }
+  arm.nEff = discount * arm.nEff + 1.0;
+  arm.sumResidQ = discount * arm.sumResidQ + residQ;
+  arm.sumResidC = discount * arm.sumResidC + residC;
+  arm.nPulls += 1;
+}
+
+function expectedCostAndLatency(cat, estTokens, complexity, taskType) {
+  const mults = BUNDLE.output_multipliers || { task: {}, tier: {} };
+  const taskMult = (mults.task && mults.task[taskType]) || 1.0;
+  const tierMult = (mults.tier && mults.tier[cat.tier]) || 1.0;
+  const outTokens = Math.min(4000, Math.max(15, estTokens * taskMult * (0.6 + 0.8 * complexity) * tierMult));
+  const cost = (estTokens / 1000) * cat.cost_per_1k_input + (outTokens / 1000) * cat.cost_per_1k_output;
+  const latency = (cat.base_latency_ms + cat.latency_per_1k_tokens_ms * (outTokens / 1000)) * (1 + 0.25 * complexity);
+  return { cost, latency };
+}
+
 function sampleCandidates(taskType, complexity, estTokens) {
   const priors = getPriors(taskType, complexity);
   const catalogById = Object.fromEntries(BUNDLE.catalog.map((m) => [m.id, m]));
 
   return priors.map((p) => {
     const cat = catalogById[p.model_id];
-    const outputTokens = estTokens * 0.9;
-    const detCost = (estTokens / 1000) * cat.cost_per_1k_input + (outputTokens / 1000) * cat.cost_per_1k_output;
-    const detLatency = cat.base_latency_ms + cat.latency_per_1k_tokens_ms * (outputTokens / 1000);
+    const arm = getArmState(taskType, p.model_id);
+    const baseStd = Math.max(p.prior_uncertainty, 0.02);
+    const denom = PRIOR_STRENGTH + arm.nEff;
+    const meanQ = Math.min(Math.max(p.pred_quality + arm.sumResidQ / denom, 0.01), 0.99);
+    const meanC = Math.min(Math.max(p.pred_confidence + arm.sumResidC / denom, 0.01), 0.99);
+    const effStd = Math.max(0.012, baseStd * Math.sqrt(PRIOR_STRENGTH / denom) + arm.surpriseBoost);
 
-    const quality = betaSample(p.alpha_quality, p.beta_quality);
-    const confidence = betaSample(p.alpha_confidence, p.beta_confidence);
-    const cost = Math.exp(Math.log(Math.max(detCost, 1e-6)) + randNormal() * Math.sqrt(0.20));
-    const latency = Math.exp(Math.log(Math.max(detLatency, 1)) + randNormal() * Math.sqrt(0.08));
+    arm.lastPredQ = p.pred_quality;
+    arm.lastPredC = p.pred_confidence;
+    arm.lastPriorStd = baseStd;
+
+    const [alphaQ, betaQ] = betaFromMoments(meanQ, effStd);
+    const [alphaC, betaC] = betaFromMoments(meanC, effStd);
+    const quality = betaSample(alphaQ, betaQ);
+    const confidence = betaSample(alphaC, betaC);
+
+    const { cost: detCost, latency: detLatency } = expectedCostAndLatency(cat, estTokens, complexity, taskType);
+    const sampledCost = detCost * Math.exp(randNormal() * Math.sqrt(0.02));
+    const sampledLatency = detLatency * Math.exp(randNormal() * Math.sqrt(0.015));
+
+    const confInSample = Math.min(0.85, arm.nPulls / (arm.nPulls + 10));
+    const wCat = BLEND_TOWARD_CATALOG * (1 - confInSample);
+    const blendedCost = wCat * detCost + (1 - wCat) * sampledCost;
+    const blendedLatency = wCat * detLatency + (1 - wCat) * sampledLatency;
 
     return {
       model_id: p.model_id,
       provider: cat.provider,
       tier: cat.tier,
-      quality, confidence,
-      cost_usd: cost,
-      latency_ms: latency,
-      alpha_quality: p.alpha_quality,
-      beta_quality: p.beta_quality,
+      context_window: cat.context_window,
+      n_pulls: arm.nPulls,
+      quality,
+      confidence,
+      cost_usd: blendedCost,
+      latency_ms: blendedLatency,
+      alpha_quality: alphaQ,
+      beta_quality: betaQ,
     };
   });
 }
 
 // ---------------------------------------------------------------------------
-// Multi-objective optimizer (weighted scalarization + Pareto frontier)
+// Multi-objective optimizer (log-cost weighted scalarization + Pareto frontier)
 // ---------------------------------------------------------------------------
 function minMaxNorm(values, higherIsBetter) {
   const lo = Math.min(...values), hi = Math.max(...values);
@@ -227,7 +332,8 @@ function scoreCandidates(rows, wCost, wLat, wConf) {
   const total = wCost + wLat + wConf || 1;
   const [nc, nl, nf] = [wCost / total, wLat / total, wConf / total];
 
-  const costScore = minMaxNorm(rows.map((r) => r.cost_usd), false);
+  const logCosts = rows.map((r) => Math.log(Math.max(r.cost_usd, 1e-8)));
+  const costScore = minMaxNorm(logCosts, false);
   const latScore = minMaxNorm(rows.map((r) => r.latency_ms), false);
   const confScore = minMaxNorm(rows.map((r) => r.confidence), true);
   const pareto = isParetoOptimal(rows);
@@ -247,8 +353,20 @@ function scoreCandidates(rows, wCost, wLat, wConf) {
 // ---------------------------------------------------------------------------
 const $ = (id) => document.getElementById(id);
 const fmtPct = (x) => `${Math.round(x * 100)}%`;
-const fmtUsd = (x) => `$${x.toFixed(5)}`;
+const fmtUsd = (x) => `$${x.toFixed(x < 0.01 ? 5 : 4)}`;
 const fmtMs = (x) => `${Math.round(x)} ms`;
+const fmtCtx = (n) => (n >= 1000000 ? `${(n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1)}M` : `${Math.round(n / 1000)}K`);
+
+function shortLabel(modelId) {
+  return modelId
+    .replace("claude-", "cl-")
+    .replace("gemini-", "gem-")
+    .replace("deepseek-", "ds-")
+    .replace("mistral-", "mis-")
+    .replace("command-", "cmd-")
+    .replace("llama-4-", "llama4-")
+    .replace("-flash-lite", "-fl");
+}
 
 function renderExamples() {
   const row = $("exampleRow");
@@ -269,32 +387,37 @@ function wireSliders() {
     const el = $(sliderId);
     el.addEventListener("input", () => { $(labelId).textContent = `${el.value}%`; });
   });
+  $("contextSelect").addEventListener("change", () => {
+    const v = $("contextSelect").value;
+    $("ctxVal").textContent = v ? fmtCtx(+v) : "Auto";
+  });
 }
 
-function renderDetected(taskType, ttConf, complexity, estTokens) {
+function renderDetected(taskType, ttConf, complexity, effectiveTokens) {
   const row = $("detectedRow");
   row.style.display = "flex";
   row.innerHTML = `
     <span class="badge">task type: <b>${taskType}</b></span>
     <span class="badge">classifier confidence: <b>${fmtPct(ttConf)}</b></span>
     <span class="badge">complexity: <b>${complexity.toFixed(2)}</b></span>
-    <span class="badge">≈ tokens: <b>${estTokens}</b></span>
+    <span class="badge">≈ tokens: <b>${effectiveTokens.toLocaleString()}</b></span>
   `;
 }
 
-function renderResult(ranked, weights, ttConf) {
+function renderResult(ranked, weights, ttConf, extraWarnings, taskType) {
   const top = ranked[0];
   const runnerUp = ranked[1];
-  const warnings = [];
+  const warnings = [...extraWarnings];
   if (ttConf < 0.45) warnings.push("Task-type classification confidence is low; consider rephrasing with more specific detail.");
   if (top.confidence < 0.50) warnings.push("Even the top-ranked model has modest predicted confidence; treat the output as a draft.");
 
+  $("actionRow").style.display = "flex";
   const body = $("resultBody");
   body.innerHTML = `
     <div class="top-pick">
       <div>
-        <div class="top-pick-name">${top.model_id}</div>
-        <div class="top-pick-sub">${top.provider} · ${top.tier} tier ${top.pareto_optimal ? "· <span style='color:var(--good)'>Pareto-optimal</span>" : ""}</div>
+        <div class="top-pick-name">${top.model_id}<span class="tier-pill">${top.tier}</span></div>
+        <div class="top-pick-sub">${top.provider} · ${fmtCtx(top.context_window)} context ${top.pareto_optimal ? "· <span style='color:var(--good)'>Pareto-optimal</span>" : ""} ${top.n_pulls > 0 ? `· ${top.n_pulls} session pull${top.n_pulls > 1 ? "s" : ""}` : ""}</div>
       </div>
     </div>
     <div class="stat-grid">
@@ -308,7 +431,23 @@ function renderResult(ranked, weights, ttConf) {
       ${runnerUp ? `Runner-up <b>${runnerUp.model_id}</b>: ${(top.confidence - runnerUp.confidence >= 0 ? "+" : "")}${(top.confidence - runnerUp.confidence).toFixed(2)} confidence, ${(top.cost_usd - runnerUp.cost_usd >= 0 ? "+" : "")}${fmtUsd(top.cost_usd - runnerUp.cost_usd)} cost vs. the recommendation.` : ""}
       ${warnings.length ? "<br><br><b>Note:</b> " + warnings.join(" ") : ""}
     </div>
+    <div class="feedback-bar">
+      <span>Simulate live bandit feedback for <b>${top.model_id}</b> (${taskType}):</span>
+      <div class="action-row">
+        <button type="button" class="btn-ghost good" id="fbGoodBtn">👍 Great (0.97)</button>
+        <button type="button" class="btn-ghost bad" id="fbBadBtn">👎 Regressed (0.35)</button>
+      </div>
+    </div>
   `;
+
+  $("fbGoodBtn").addEventListener("click", () => {
+    recordFeedback(taskType, top.model_id, 0.97, 0.97);
+    runRecommendation();
+  });
+  $("fbBadBtn").addEventListener("click", () => {
+    recordFeedback(taskType, top.model_id, 0.35, 0.38);
+    runRecommendation();
+  });
 
   $("tableCard").style.display = "block";
   const tbody = $("rankTableBody");
@@ -316,8 +455,8 @@ function renderResult(ranked, weights, ttConf) {
     <tr>
       <td>${r.rank}</td>
       <td>
-        <div class="model-cell">${r.pareto_optimal ? '<span class="pareto-dot"></span>' : ""}${r.model_id}</div>
-        <div class="provider-tag">${r.provider}</div>
+        <div class="model-cell">${r.pareto_optimal ? '<span class="pareto-dot"></span>' : ""}${r.model_id}<span class="tier-pill">${r.tier}</span></div>
+        <div class="provider-tag">${r.provider}${r.n_pulls > 0 ? ` · ${r.n_pulls} feedback` : ""}</div>
       </td>
       <td style="min-width:110px;">
         <div class="util-bar-track"><div class="util-bar-fill" style="width:${Math.max(3, r.utility * 100)}%"></div></div>
@@ -325,6 +464,7 @@ function renderResult(ranked, weights, ttConf) {
       <td>${r.confidence.toFixed(2)}</td>
       <td>${fmtUsd(r.cost_usd)}</td>
       <td>${fmtMs(r.latency_ms)}</td>
+      <td>${fmtCtx(r.context_window)}</td>
     </tr>
   `).join("");
 
@@ -335,26 +475,29 @@ function renderResult(ranked, weights, ttConf) {
 
 function renderScatter(rows) {
   const svg = $("scatterSvg");
-  const W = 460, H = 300, PAD = 40;
-  const costs = rows.map((r) => r.cost_usd);
+  const W = 460, H = 300, PAD = 42;
+  const logCosts = rows.map((r) => Math.log10(Math.max(r.cost_usd, 1e-8)));
   const lats = rows.map((r) => r.latency_ms);
-  const cLo = Math.min(...costs), cHi = Math.max(...costs);
+  const cLo = Math.min(...logCosts), cHi = Math.max(...logCosts);
   const lLo = Math.min(...lats), lHi = Math.max(...lats);
-  const xScale = (v) => PAD + ((v - cLo) / (cHi - cLo || 1)) * (W - PAD * 2);
+  const xScale = (c) => PAD + ((Math.log10(Math.max(c, 1e-8)) - cLo) / (cHi - cLo || 1)) * (W - PAD * 2);
   const yScale = (v) => H - PAD - ((v - lLo) / (lHi - lLo || 1)) * (H - PAD * 2);
 
   let svgContent = `
     <line x1="${PAD}" y1="${H - PAD}" x2="${W - PAD}" y2="${H - PAD}" stroke="var(--border)" stroke-width="1"/>
     <line x1="${PAD}" y1="${PAD}" x2="${PAD}" y2="${H - PAD}" stroke="var(--border)" stroke-width="1"/>
-    <text x="${W / 2}" y="${H - 8}" fill="var(--text-2)" font-size="11" text-anchor="middle">cost per call →</text>
+    <text x="${W / 2}" y="${H - 8}" fill="var(--text-2)" font-size="11" text-anchor="middle">log cost per call →</text>
     <text x="14" y="${H / 2}" fill="var(--text-2)" font-size="11" text-anchor="middle" transform="rotate(-90 14 ${H / 2})">latency (ms) →</text>
   `;
   rows.forEach((r) => {
     const x = xScale(r.cost_usd), y = yScale(r.latency_ms);
-    const radius = 6 + r.confidence * 14;
-    const color = r.pareto_optimal ? "var(--good)" : "var(--text-2)";
-    svgContent += `<circle cx="${x}" cy="${y}" r="${radius}" fill="${color}" fill-opacity="0.55" stroke="${color}" stroke-width="1.5"><title>${r.model_id}\nconfidence ${r.confidence.toFixed(2)}\ncost ${fmtUsd(r.cost_usd)}\nlatency ${fmtMs(r.latency_ms)}</title></circle>`;
-    svgContent += `<text x="${x}" y="${y - radius - 5}" fill="var(--text-1)" font-size="10" text-anchor="middle">${r.model_id.split("-")[0]}</text>`;
+    const radius = 5 + r.confidence * 11;
+    const color = r.rank === 1 ? "var(--accent)" : (r.pareto_optimal ? "var(--good)" : "var(--text-2)");
+    const opacity = r.pareto_optimal || r.rank <= 3 ? 0.65 : 0.35;
+    svgContent += `<circle cx="${x}" cy="${y}" r="${radius}" fill="${color}" fill-opacity="${opacity}" stroke="${color}" stroke-width="1.5"><title>#${r.rank} ${r.model_id} (${r.provider})\nconfidence ${r.confidence.toFixed(2)}\ncost ${fmtUsd(r.cost_usd)}\nlatency ${fmtMs(r.latency_ms)}</title></circle>`;
+    if (r.rank <= 3 || r.pareto_optimal) {
+      svgContent += `<text x="${x}" y="${y - radius - 4}" fill="var(--text-1)" font-size="9.5" text-anchor="middle">${shortLabel(r.model_id)}</text>`;
+    }
   });
   svg.innerHTML = svgContent;
 }
@@ -399,28 +542,49 @@ function renderBeta(topRows) {
 async function loadBundle() {
   const res = await fetch("data/model_bundle.json");
   BUNDLE = await res.json();
+  const countEl = $("modelCount");
+  if (countEl && BUNDLE.catalog) countEl.textContent = BUNDLE.catalog.length;
 }
 
 function runRecommendation() {
+  if (!BUNDLE) return;
   const text = $("taskInput").value.trim();
   if (!text) return;
 
   const { taskType, confidence: ttConf } = classifyTaskType(text);
   const complexity = estimateComplexity(text);
   const estTokens = estimateTokens(text);
-  renderDetected(taskType, ttConf, complexity, estTokens);
+  const ctxOverride = $("contextSelect").value ? +$("contextSelect").value : 0;
+  const effectiveTokens = Math.max(estTokens, ctxOverride);
 
-  const candidates = sampleCandidates(taskType, complexity, estTokens);
+  renderDetected(taskType, ttConf, complexity, effectiveTokens);
+
+  let candidates = sampleCandidates(taskType, complexity, effectiveTokens);
+  const extraWarnings = [];
+  const fitting = candidates.filter((c) => c.context_window >= effectiveTokens);
+  if (fitting.length > 0 && fitting.length < candidates.length) {
+    extraWarnings.push(`Filtered out ${candidates.length - fitting.length} model(s) with context window below ${effectiveTokens.toLocaleString()} tokens.`);
+    candidates = fitting;
+  } else if (fitting.length === 0) {
+    extraWarnings.push(`Requested context (${effectiveTokens.toLocaleString()} tokens) exceeds every catalog model's context window.`);
+  }
+
   const wCost = +$("costWeight").value, wLat = +$("latWeight").value, wConf = +$("confWeight").value;
   const ranked = scoreCandidates(candidates, wCost, wLat, wConf);
   const total = wCost + wLat + wConf || 1;
-  renderResult(ranked, { cost: wCost / total, latency: wLat / total, confidence: wConf / total }, ttConf);
+  LAST_RUN = { text, taskType };
+  renderResult(ranked, { cost: wCost / total, latency: wLat / total, confidence: wConf / total }, ttConf, extraWarnings, taskType);
 }
 
 window.addEventListener("DOMContentLoaded", async () => {
   renderExamples();
   wireSliders();
   $("recommendBtn").addEventListener("click", runRecommendation);
+  $("resampleBtn").addEventListener("click", runRecommendation);
+  $("resetBanditBtn").addEventListener("click", () => {
+    SESSION_ARMS.clear();
+    runRecommendation();
+  });
   try {
     await loadBundle();
   } catch (e) {

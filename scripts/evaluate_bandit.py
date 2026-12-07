@@ -51,7 +51,7 @@ MODELS_BY_ID = {m["id"]: m for m in gd.MODELS}
 def sample_task():
     task_type = pyrandom.choice(gd.TASK_TYPES)
     complexity = float(np.clip(np.random.beta(2, 3), 0, 1))
-    prompt_tokens = int(np.clip(np.random.normal(180, 90), 20, 900))
+    prompt_tokens = int(np.clip(np.random.lognormal(mean=5.1, sigma=0.65), 20, 2500))
     return task_type, complexity, prompt_tokens
 
 
@@ -71,7 +71,9 @@ def run_thompson_sampling(ml: MetaLearner) -> list[float]:
     for _ in range(N_ROUNDS):
         task_type, complexity, prompt_tokens = sample_task()
         meta_preds = ml.predict_all(task_type, complexity, prompt_tokens, MODEL_IDS)
-        samples = router.sample_round(task_type, meta_predictions=meta_preds, est_tokens=prompt_tokens)
+        samples = router.sample_round(
+            task_type, meta_predictions=meta_preds, est_tokens=prompt_tokens, complexity=complexity
+        )
         df = pd.DataFrame([{"model_id": k, **v} for k, v in samples.items()])
         ranked = score_candidates(df, WEIGHTS)
         chosen = ranked.iloc[0]["model_id"]
@@ -164,9 +166,11 @@ def run_regime_shift_experiment(ml: MetaLearner, n_rounds: int = 400, shift_at: 
     ts_regret_per_round = []
     for r in range(n_rounds):
         complexity = float(np.clip(np.random.beta(2, 3), 0, 1))
-        prompt_tokens = int(np.clip(np.random.normal(180, 90), 20, 900))
+        prompt_tokens = int(np.clip(np.random.lognormal(mean=5.1, sigma=0.65), 20, 2500))
         meta_preds = ml.predict_all(task_type, complexity, prompt_tokens, MODEL_IDS)
-        samples = router.sample_round(task_type, meta_predictions=meta_preds, est_tokens=prompt_tokens)
+        samples = router.sample_round(
+            task_type, meta_predictions=meta_preds, est_tokens=prompt_tokens, complexity=complexity
+        )
         df = pd.DataFrame([{"model_id": k, **v} for k, v in samples.items()])
         ranked = score_candidates(df, WEIGHTS)
         chosen = ranked.iloc[0]["model_id"]
@@ -183,7 +187,7 @@ def run_regime_shift_experiment(ml: MetaLearner, n_rounds: int = 400, shift_at: 
     greedy_regret_per_round = []
     for r in range(n_rounds):
         complexity = float(np.clip(np.random.beta(2, 3), 0, 1))
-        prompt_tokens = int(np.clip(np.random.normal(180, 90), 20, 900))
+        prompt_tokens = int(np.clip(np.random.lognormal(mean=5.1, sigma=0.65), 20, 2500))
         meta_preds = ml.predict_all(task_type, complexity, prompt_tokens, MODEL_IDS)
         df = meta_preds.rename(columns={"pred_quality": "quality", "pred_confidence": "confidence"}).copy()
         det_rows = [gd.expected_outcome(MODELS_BY_ID[mid], task_type, complexity, prompt_tokens) for mid in MODEL_IDS]  # meta-learner/greedy never learns of the shift

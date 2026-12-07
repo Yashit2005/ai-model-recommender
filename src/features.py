@@ -4,11 +4,11 @@ the meta-features the meta-learner and bandit router condition on.
 
 Three signals are combined:
   1. task_type      -- predicted by a TF-IDF + Logistic Regression classifier
-                        trained on data/task_prompts.csv (a genuine trained
-                        text classifier, not a keyword lookup).
+                        trained on data/task_prompts.csv with CV-tuned
+                        regularization C for calibrated class probabilities.
   2. complexity      -- a hand-engineered heuristic in [0, 1] estimating how
-                        hard the specific instance is (length, nesting/step
-                        language, domain-specific jargon density).
+                        hard the specific instance is (length, procedural/
+                        reasoning cues, and technical jargon density).
   3. est_tokens      -- a cheap token-count estimate (chars / 4, OpenAI's
                         public rule of thumb) used for cost/latency projection.
 """
@@ -20,8 +20,8 @@ import joblib
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import accuracy_score, f1_score, classification_report
+from sklearn.metrics import accuracy_score, classification_report, f1_score, log_loss
+from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
 from sklearn.pipeline import Pipeline
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,12 +31,17 @@ CLASSIFIER_PATH = MODELS_DIR / "task_type_classifier.joblib"
 
 MULTI_STEP_WORDS = re.compile(
     r"\b(step|steps|first|then|next|finally|prove|derive|multi-step|refactor|"
-    r"optimi[sz]e|architecture|pipeline|edge case|trade-?off)\b", re.IGNORECASE
+    r"optimi[sz]e|architecture|pipeline|edge case|trade-?off|debug|benchmark|"
+    r"migrate|compare|analy[sz]e|evaluate|synthesi[sz]e|verify|proof|constraint|constraints)\b",
+    re.IGNORECASE,
 )
 JARGON_WORDS = re.compile(
     r"\b(asymptotic|regularization|homomorphic|eigenvalue|thermodynamic|"
-    r"compliance|jurisdiction|amortized|concurrency|idempotent|calibration)\b",
-    re.IGNORECASE
+    r"compliance|jurisdiction|amortized|concurrency|concurrent|idempotent|"
+    r"calibration|distributed|consensus|invariant|invariants|cryptographic|"
+    r"differential|integral|stochastic|bayesian|latency|throughput|deadlock|"
+    r"race condition|kubernetes|theorem|backpressure|quantization)\b",
+    re.IGNORECASE,
 )
 
 
@@ -72,13 +77,34 @@ def train_task_type_classifier(save: bool = True) -> dict:
     X_train, X_test, y_train, y_test = train_test_split(
         df["prompt"], df["task_type"], test_size=0.2, random_state=42, stratify=df["task_type"]
     )
+
+    # Select regularization C via 5-fold stratified CV minimizing log-loss so
+    # predicted probabilities are well-calibrated rather than over-confident.
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    best_c = 2.0
+    best_cv_score = -float("inf")
+    for c_val in (0.5, 1.0, 2.0, 5.0):
+        candidate = Pipeline([
+            ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True)),
+            ("clf", LogisticRegression(max_iter=1000, C=c_val)),
+        ])
+        scores = cross_val_score(candidate, X_train, y_train, cv=cv, scoring="neg_log_loss")
+        mean_score = float(scores.mean())
+        if mean_score > best_cv_score:
+            best_cv_score = mean_score
+            best_c = c_val
+
     pipe = Pipeline([
         ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True)),
-        ("clf", LogisticRegression(max_iter=1000, C=5.0)),
+        ("clf", LogisticRegression(max_iter=1000, C=best_c)),
     ])
     pipe.fit(X_train, y_train)
     preds = pipe.predict(X_test)
+    probs = pipe.predict_proba(X_test)
     metrics = {
+        "best_c": best_c,
+        "cv_log_loss": float(-best_cv_score),
+        "test_log_loss": float(log_loss(y_test, probs, labels=pipe.classes_)),
         "accuracy": accuracy_score(y_test, preds),
         "macro_f1": f1_score(y_test, preds, average="macro"),
         "report": classification_report(y_test, preds, output_dict=True),
@@ -110,7 +136,11 @@ class TaskFeatureExtractor:
 
 if __name__ == "__main__":
     m = train_task_type_classifier(save=True)
-    print(f"Task-type classifier: accuracy={m['accuracy']:.4f}  macro_f1={m['macro_f1']:.4f}")
+    print(
+        f"Task-type classifier (C={m['best_c']}): "
+        f"accuracy={m['accuracy']:.4f}  macro_f1={m['macro_f1']:.4f}  "
+        f"log_loss={m['test_log_loss']:.4f}"
+    )
 
     extractor = TaskFeatureExtractor()
     demo = extractor.extract(

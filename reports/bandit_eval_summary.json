@@ -2,31 +2,31 @@
   "stationary_environment": {
     "n_rounds": 600,
     "final_cumulative_regret": {
-      "thompson_sampling": 40.408404899209664,
-      "greedy_meta_learner": 0.7858285836067304,
-      "random": 72.9312452969033
+      "thompson_sampling": 10.512506191425484,
+      "greedy_meta_learner": 2.218862438739718,
+      "random": 91.48905713941454
     },
     "pct_regret_reduction_vs_random": {
-      "thompson_sampling": 44.5938366543627,
-      "greedy_meta_learner": 98.92250765716722
+      "thompson_sampling": 88.50954800484377,
+      "greedy_meta_learner": 97.57472367940296
     },
     "note": "In a stationary environment with an already-accurate meta-learner prior, greedy exploitation has lower cumulative regret than Thompson Sampling -- TS pays a real exploration cost. See regime_shift_experiment for the payoff."
   },
   "regime_shift_experiment": {
-    "regressed_model": "claude-3.5-sonnet",
+    "regressed_model": "qwen3.8-flash",
     "task_type": "code_generation",
     "shift_at_round": 200,
     "avg_regret_pre_shift": {
-      "thompson_sampling": 0.044359068955834836,
-      "greedy_meta_learner": 0.0004048680476585248
+      "thompson_sampling": 0.015549264317523254,
+      "greedy_meta_learner": 0.0003482046375450487
     },
     "avg_regret_post_shift": {
-      "thompson_sampling": 0.04877069194394852,
-      "greedy_meta_learner": 0.28765095356850695
+      "thompson_sampling": 0.03410207373455652,
+      "greedy_meta_learner": 0.186767212156873
     },
     "avg_regret_last_50_rounds": {
-      "thompson_sampling": 0.0426169008482692,
-      "greedy_meta_learner": 0.30123985856954993
+      "thompson_sampling": 0.039437813517701065,
+      "greedy_meta_learner": 0.174229293691475
     }
   }
 }

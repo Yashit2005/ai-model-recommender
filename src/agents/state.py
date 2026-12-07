@@ -8,6 +8,7 @@ class RouterState(TypedDict, total=False):
     cost_weight: float
     latency_weight: float
     confidence_weight: float
+    context_tokens: int | None
 
     # -- intake agent output --
     task_type: str

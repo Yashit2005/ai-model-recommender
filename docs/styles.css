@@ -196,6 +196,68 @@ input[type="range"]::-moz-range-thumb {
 
 .weight-sum-note { font-size: 12px; color: var(--text-2); margin-top: -4px; margin-bottom: 18px; }
 
+select#contextSelect {
+  width: 100%;
+  background: var(--bg-0);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-0);
+  padding: 10px 12px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+select#contextSelect:focus { outline: none; border-color: var(--accent); }
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.card-head h2 { margin: 0; }
+.action-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-ghost {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .15s ease, color .15s ease;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--text-0); }
+.btn-ghost.good:hover { border-color: var(--good); color: var(--good); }
+.btn-ghost.bad:hover { border-color: var(--bad); color: var(--bad); }
+
+.feedback-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.tier-pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--text-1);
+  margin-left: 6px;
+}
+
 button#recommendBtn {
   width: 100%;
   padding: 13px 16px;

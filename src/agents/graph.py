@@ -59,13 +59,20 @@ def get_graph():
     return _compiled_graph
 
 
-def recommend(raw_text: str, cost_weight: float = 0.34, latency_weight: float = 0.33, confidence_weight: float = 0.33) -> RouterState:
+def recommend(
+    raw_text: str,
+    cost_weight: float = 0.34,
+    latency_weight: float = 0.33,
+    confidence_weight: float = 0.33,
+    context_tokens: int | None = None,
+) -> RouterState:
     graph = get_graph()
     initial_state: RouterState = {
         "raw_text": raw_text,
         "cost_weight": cost_weight,
         "latency_weight": latency_weight,
         "confidence_weight": confidence_weight,
+        "context_tokens": context_tokens,
     }
     return graph.invoke(initial_state)
 

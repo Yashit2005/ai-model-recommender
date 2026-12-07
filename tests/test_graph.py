@@ -35,3 +35,14 @@ def test_gibberish_input_triggers_clarification_or_still_returns_result():
 def test_weights_default_to_roughly_equal_when_all_zero():
     result = recommend("Solve this equation.", cost_weight=0.0, latency_weight=0.0, confidence_weight=0.0)
     assert len(result["ranked"]) == len(CATALOG_BY_ID)
+
+
+def test_recommend_respects_context_tokens_filter():
+    result = recommend(
+        "Extract entities from this long filing.",
+        cost_weight=0.34, latency_weight=0.33, confidence_weight=0.33,
+        context_tokens=300_000,
+    )
+    assert len(result["ranked"]) < len(CATALOG_BY_ID)
+    assert all(row["context_window"] >= 300_000 for row in result["ranked"])
+    assert any("Filtered out" in w for w in result["warnings"])

@@ -5,13 +5,12 @@ cost, latency, and response confidence.
 
 Two complementary views are computed:
   1. Weighted scalarization -- collapse (cost, latency, confidence) into one
-     score using user-adjustable weights (a simplex: they sum to 1). This is
-     what drives the single "recommended model" answer.
+     score using user-adjustable weights (a simplex: they sum to 1). Cost is
+     normalized in log-space so order-of-magnitude pricing differences ($0.10/M
+     vs $1/M vs $10/M) are preserved rather than squashed by the priciest arm.
   2. Pareto frontier -- the set of models where no other model is at least as
      good on all three axes and strictly better on one. Useful to *show* the
-     trade-off space rather than hide it behind one scalar (e.g. "haiku is
-     Pareto-optimal for latency-sensitive, cost-sensitive use cases even
-     though sonnet wins on confidence").
+     trade-off space rather than hide it behind one scalar.
 """
 from dataclasses import dataclass
 
@@ -43,7 +42,11 @@ def _minmax_norm(series: pd.Series, higher_is_better: bool) -> pd.Series:
 def score_candidates(df: pd.DataFrame, weights: Weights) -> pd.DataFrame:
     """df must have columns: model_id, quality, confidence, cost_usd, latency_ms."""
     out = df.copy()
-    out["cost_score"] = _minmax_norm(out["cost_usd"], higher_is_better=False)
+    log_cost = pd.Series(
+        np.log(np.maximum(out["cost_usd"].to_numpy(dtype=float), 1e-8)),
+        index=out.index,
+    )
+    out["cost_score"] = _minmax_norm(log_cost, higher_is_better=False)
     out["latency_score"] = _minmax_norm(out["latency_ms"], higher_is_better=False)
     out["confidence_score"] = _minmax_norm(out["confidence"], higher_is_better=True)
 

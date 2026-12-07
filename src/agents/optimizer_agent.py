@@ -1,6 +1,7 @@
 """OptimizerAgent: applies the user's cost/latency/confidence weights to rank
-candidates, and flags the request for clarification if the top pick's task-
-type classification or predicted confidence is too shaky to trust blindly."""
+candidates, enforces context-window feasibility when requested, and flags the
+request for clarification if the top pick's task-type classification or
+predicted confidence is too shaky to trust blindly."""
 import pandas as pd
 
 from src.agents.state import RouterState
@@ -12,6 +13,24 @@ TOP_PICK_CONFIDENCE_FLOOR = 0.50
 
 def optimizer_agent(state: RouterState) -> dict:
     df = pd.DataFrame(state["candidates"])
+    warnings = []
+    needs_clarification = False
+
+    effective_tokens = state.get("context_tokens") or state["est_prompt_tokens"]
+    if "context_window" in df.columns:
+        fitting = df[df["context_window"] >= effective_tokens]
+        if 0 < len(fitting) < len(df):
+            excluded = len(df) - len(fitting)
+            df = fitting.copy()
+            warnings.append(
+                f"Filtered out {excluded} model(s) whose context window is below {effective_tokens:,} tokens."
+            )
+        elif len(fitting) == 0:
+            warnings.append(
+                f"Requested context ({effective_tokens:,} tokens) exceeds every catalog model's context window."
+            )
+            needs_clarification = True
+
     weights = Weights.normalized(
         cost=state["cost_weight"],
         latency=state["latency_weight"],
@@ -19,8 +38,6 @@ def optimizer_agent(state: RouterState) -> dict:
     )
     ranked = score_candidates(df, weights)
 
-    warnings = []
-    needs_clarification = False
     if state["task_type_confidence"] < TASK_TYPE_CONFIDENCE_FLOOR:
         warnings.append(
             f"Task-type classification confidence is low ({state['task_type_confidence']:.2f}); "

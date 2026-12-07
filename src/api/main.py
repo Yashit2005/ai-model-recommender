@@ -43,6 +43,7 @@ def post_recommend(req: RecommendRequest):
         cost_weight=req.cost_weight,
         latency_weight=req.latency_weight,
         confidence_weight=req.confidence_weight,
+        context_tokens=req.context_tokens,
     )
     return RecommendResponse(
         task_type=result["task_type"],

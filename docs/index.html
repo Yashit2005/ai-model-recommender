@@ -25,9 +25,9 @@
     </div>
     <p class="tagline">
       An AI model recommender built on <b>meta-learning</b> and a <b>multi-agent LangGraph pipeline</b>:
-      a trained meta-learner warm-starts per-task Bayesian priors, and a <b>Thompson Sampling</b> bandit
-      router balances exploration/exploitation to recommend the LLM that best fits your
-      <b>cost</b>, <b>latency</b>, and <b>response-confidence</b> trade-offs — entirely client-side.
+      a trained meta-learner warm-starts per-task Bayesian priors across <b><span id="modelCount">24</span> LLMs</b>
+      (updated Dec 2026), and a <b>Thompson Sampling</b> bandit router balances exploration/exploitation
+      to recommend the model that best fits your <b>cost</b>, <b>latency</b>, and <b>response-confidence</b> trade-offs — entirely client-side.
     </p>
     <div class="pill-row">
       <span class="pill">Python</span>
@@ -63,6 +63,18 @@
       </div>
       <div class="weight-sum-note">Weights auto-normalize to 100% when scored.</div>
 
+      <div class="slider-block">
+        <div class="slider-label"><span><b>Context window</b> needed</span><span class="slider-value" id="ctxVal">Auto</span></div>
+        <select id="contextSelect">
+          <option value="">Auto (estimate from prompt)</option>
+          <option value="32000">32K tokens</option>
+          <option value="200000">200K tokens (filters &lt;200K)</option>
+          <option value="500000">500K tokens (filters &lt;500K)</option>
+          <option value="1000000">1M tokens</option>
+          <option value="2000000">2M+ tokens (10M ultra-long only)</option>
+        </select>
+      </div>
+
       <button id="recommendBtn">Get recommendation →</button>
 
       <div class="detected-row" id="detectedRow" style="display:none;"></div>
@@ -71,7 +83,13 @@
     <!-- RIGHT: results -->
     <section id="results">
       <div class="card">
-        <h2>Recommendation</h2>
+        <div class="card-head">
+          <h2>Recommendation</h2>
+          <div class="action-row" id="actionRow" style="display:none;">
+            <button type="button" class="btn-ghost" id="resampleBtn" title="Draw a fresh Thompson sample from current posteriors">↻ Resample</button>
+            <button type="button" class="btn-ghost" id="resetBanditBtn" title="Reset in-session online feedback posteriors">Reset priors</button>
+          </div>
+        </div>
         <div id="resultBody">
           <div class="placeholder">Describe a task and click “Get recommendation” to run the COMPASS pipeline.</div>
         </div>
@@ -99,7 +117,7 @@
         <h2>All candidates, ranked</h2>
         <table id="rankTable">
           <thead>
-            <tr><th>#</th><th>Model</th><th>Utility</th><th>Confidence</th><th>Cost / call</th><th>Latency</th></tr>
+            <tr><th>#</th><th>Model</th><th>Utility</th><th>Confidence</th><th>Cost / call</th><th>Latency</th><th>Context</th></tr>
           </thead>
           <tbody id="rankTableBody"></tbody>
         </table>
@@ -125,23 +143,21 @@
     <div class="explain-grid">
       <div class="explain-card">
         <h3>Meta-learning</h3>
-        <p>A gradient-boosted regressor trained on historical (task, model) → (quality, confidence) logs
-        predicts expected performance for a <em>new</em> task from meta-features (task type, complexity,
+        <p>A histogram gradient-boosted regressor trained on historical (task, model) → (quality, confidence) logs
+        predicts expected performance for a <em>new</em> task from meta-features (task type, tier, provider, complexity,
         length) — the classic "algorithm selection" framing of meta-learning: learn <em>which learner
         to pick</em>, not the task itself.</p>
       </div>
       <div class="explain-card">
         <h3>Bayesian bandit routing</h3>
-        <p>Each (task-type, model) pair keeps a Beta posterior over quality/confidence and a log-normal
-        posterior over cost/latency, warm-started from the meta-learner. Thompson Sampling draws one
-        plausible value per model per request and acts greedily on it — exploring uncertain models
-        without a manual epsilon schedule.</p>
+        <p>Each (task-type, model) pair tracks an online-adaptive Beta residual belief over quality/confidence and a log-normal
+        ratio over cost/latency, warm-started from the meta-learner. Thompson Sampling draws one
+        plausible value per model per request and updates immediately when feedback arrives.</p>
       </div>
       <div class="explain-card">
         <h3>Multi-objective optimization</h3>
-        <p>Sampled estimates are min-max normalized and combined via user-adjustable weights into a
-        single utility score, alongside an explicit Pareto-frontier check — so the trade-off is shown,
-        not hidden behind one number.</p>
+        <p>Sampled estimates are normalized (log-scale for cost, linear for latency and confidence) and combined via user-adjustable weights into a
+        single utility score, alongside an explicit Pareto-frontier check and context-window filtering.</p>
       </div>
     </div>
   </section>

@@ -9,13 +9,13 @@ from src.bandit import BetaPosterior, LogNormalPosterior, ThompsonSamplingRouter
 def fake_catalog_entries():
     """Temporarily injects two synthetic models into the module-level
     CATALOG_BY_ID singleton, and removes them afterward so other test
-    modules (e.g. test_graph.py) still see the real 10-model catalog."""
+    modules (e.g. test_graph.py) still see the real catalog."""
     import src.bandit as bandit_mod
     added = {}
     for model_id, entry in {
-        "model_a": {"cost_per_1k_input": 0.001, "cost_per_1k_output": 0.002,
+        "model_a": {"tier": "flagship", "cost_per_1k_input": 0.001, "cost_per_1k_output": 0.002,
                      "base_latency_ms": 500, "latency_per_1k_tokens_ms": 50},
-        "model_b": {"cost_per_1k_input": 0.0001, "cost_per_1k_output": 0.0002,
+        "model_b": {"tier": "efficient", "cost_per_1k_input": 0.0001, "cost_per_1k_output": 0.0002,
                      "base_latency_ms": 200, "latency_per_1k_tokens_ms": 20},
     }.items():
         if model_id not in bandit_mod.CATALOG_BY_ID:
@@ -73,3 +73,24 @@ def test_router_update_increments_pull_count(fake_catalog_entries):
     router.sample_round("qa_factual", meta_predictions=None, est_tokens=100)
     router.update("qa_factual", "model_a", quality=0.9, confidence=0.9, cost_usd=0.001, latency_ms=400)
     assert router.contexts["qa_factual"]["model_a"].n_pulls == 1
+
+
+def test_router_adapts_cost_to_changing_est_tokens(fake_catalog_entries):
+    model_ids = ["model_a", "model_b"]
+    router = ThompsonSamplingRouter(model_ids, seed=3)
+    short_sample = router.sample_round("qa_factual", meta_predictions=None, est_tokens=50, complexity=0.3)
+    long_sample = router.sample_round("qa_factual", meta_predictions=None, est_tokens=2000, complexity=0.3)
+    assert long_sample["model_a"]["cost_usd"] > short_sample["model_a"]["cost_usd"] * 5
+
+
+def test_router_adapts_to_midstream_quality_regression(fake_catalog_entries):
+    model_ids = ["model_a", "model_b"]
+    meta = pd.DataFrame([
+        {"model_id": "model_a", "pred_quality": 0.90, "pred_confidence": 0.90, "prior_uncertainty": 0.03},
+        {"model_id": "model_b", "pred_quality": 0.78, "pred_confidence": 0.78, "prior_uncertainty": 0.03},
+    ])
+    router = ThompsonSamplingRouter(model_ids, seed=4)
+    for _ in range(8):
+        router.sample_round("code_generation", meta_predictions=meta, est_tokens=200, complexity=0.5)
+        router.update("code_generation", "model_a", quality=0.35, confidence=0.38, cost_usd=0.001, latency_ms=500)
+    assert router.contexts["code_generation"]["model_a"].quality.mean < 0.70

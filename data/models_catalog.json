@@ -1,164 +1,388 @@
 {
-  "_note": "Illustrative catalog for a portfolio project. Pricing/latency figures are approximate, order-of-magnitude representative of public list prices circa 2024-2025 and are NOT pulled live from any provider API. base_quality is a synthetic per-task-domain skill prior used to generate realistic, heterogeneous training signal for the meta-learner -- it is not a claim about real-world benchmark standings.",
+  "_note": "Curated LLM catalog updated through December 2026. Pricing figures are approximate order-of-magnitude public API list prices (USD per 1K tokens = $/1M / 1000) circa late 2026 and are NOT pulled live from any provider API. base_quality is a synthetic per-task-domain skill prior used to generate heterogeneous training signal for the meta-learner -- it is not a claim about official benchmark standings.",
   "models": [
     {
-      "id": "gpt-4o",
+      "id": "gpt-6.2-astra",
       "provider": "OpenAI",
-      "tier": "flagship",
-      "context_window": 128000,
-      "cost_per_1k_input": 0.0050,
-      "cost_per_1k_output": 0.0150,
-      "base_latency_ms": 1400,
+      "tier": "reasoning",
+      "context_window": 1050000,
+      "cost_per_1k_input": 0.0080,
+      "cost_per_1k_output": 0.0400,
+      "base_latency_ms": 2600,
       "latency_per_1k_tokens_ms": 180,
       "base_quality": {
-        "code_generation": 0.90, "summarization": 0.88, "creative_writing": 0.87,
-        "math_reasoning": 0.85, "qa_factual": 0.89, "translation": 0.86,
-        "classification": 0.87, "sentiment_analysis": 0.86, "data_extraction": 0.88,
-        "conversational": 0.89
-      }
-    },
-    {
-      "id": "gpt-4o-mini",
-      "provider": "OpenAI",
-      "tier": "efficient",
-      "context_window": 128000,
-      "cost_per_1k_input": 0.00015,
-      "cost_per_1k_output": 0.00060,
-      "base_latency_ms": 550,
-      "latency_per_1k_tokens_ms": 70,
-      "base_quality": {
-        "code_generation": 0.76, "summarization": 0.80, "creative_writing": 0.75,
-        "math_reasoning": 0.68, "qa_factual": 0.78, "translation": 0.79,
-        "classification": 0.81, "sentiment_analysis": 0.82, "data_extraction": 0.80,
-        "conversational": 0.79
-      }
-    },
-    {
-      "id": "claude-3.5-sonnet",
-      "provider": "Anthropic",
-      "tier": "flagship",
-      "context_window": 200000,
-      "cost_per_1k_input": 0.0030,
-      "cost_per_1k_output": 0.0150,
-      "base_latency_ms": 1200,
-      "latency_per_1k_tokens_ms": 160,
-      "base_quality": {
-        "code_generation": 0.94, "summarization": 0.90, "creative_writing": 0.89,
-        "math_reasoning": 0.88, "qa_factual": 0.90, "translation": 0.85,
-        "classification": 0.88, "sentiment_analysis": 0.87, "data_extraction": 0.89,
-        "conversational": 0.91
-      }
-    },
-    {
-      "id": "claude-3-haiku",
-      "provider": "Anthropic",
-      "tier": "efficient",
-      "context_window": 200000,
-      "cost_per_1k_input": 0.00025,
-      "cost_per_1k_output": 0.00125,
-      "base_latency_ms": 400,
-      "latency_per_1k_tokens_ms": 55,
-      "base_quality": {
-        "code_generation": 0.72, "summarization": 0.78, "creative_writing": 0.74,
-        "math_reasoning": 0.65, "qa_factual": 0.75, "translation": 0.76,
-        "classification": 0.79, "sentiment_analysis": 0.80, "data_extraction": 0.77,
-        "conversational": 0.76
-      }
-    },
-    {
-      "id": "claude-3-opus",
-      "provider": "Anthropic",
-      "tier": "flagship",
-      "context_window": 200000,
-      "cost_per_1k_input": 0.0150,
-      "cost_per_1k_output": 0.0750,
-      "base_latency_ms": 2600,
-      "latency_per_1k_tokens_ms": 240,
-      "base_quality": {
-        "code_generation": 0.93, "summarization": 0.91, "creative_writing": 0.92,
-        "math_reasoning": 0.90, "qa_factual": 0.92, "translation": 0.89,
-        "classification": 0.89, "sentiment_analysis": 0.88, "data_extraction": 0.90,
+        "code_generation": 0.96, "summarization": 0.92, "creative_writing": 0.91,
+        "math_reasoning": 0.97, "qa_factual": 0.95, "translation": 0.91,
+        "classification": 0.93, "sentiment_analysis": 0.90, "data_extraction": 0.94,
         "conversational": 0.92
       }
     },
     {
-      "id": "gemini-1.5-pro",
-      "provider": "Google",
+      "id": "gpt-6.2-sol",
+      "provider": "OpenAI",
       "tier": "flagship",
-      "context_window": 1000000,
-      "cost_per_1k_input": 0.0035,
-      "cost_per_1k_output": 0.0105,
-      "base_latency_ms": 1500,
-      "latency_per_1k_tokens_ms": 170,
+      "context_window": 1050000,
+      "cost_per_1k_input": 0.0020,
+      "cost_per_1k_output": 0.0100,
+      "base_latency_ms": 1050,
+      "latency_per_1k_tokens_ms": 110,
       "base_quality": {
-        "code_generation": 0.87, "summarization": 0.87, "creative_writing": 0.83,
-        "math_reasoning": 0.86, "qa_factual": 0.88, "translation": 0.87,
-        "classification": 0.85, "sentiment_analysis": 0.84, "data_extraction": 0.91,
-        "conversational": 0.85
+        "code_generation": 0.92, "summarization": 0.90, "creative_writing": 0.89,
+        "math_reasoning": 0.90, "qa_factual": 0.92, "translation": 0.89,
+        "classification": 0.91, "sentiment_analysis": 0.89, "data_extraction": 0.91,
+        "conversational": 0.91
       }
     },
     {
-      "id": "gemini-1.5-flash",
+      "id": "gpt-6-luna",
+      "provider": "OpenAI",
+      "tier": "efficient",
+      "context_window": 1050000,
+      "cost_per_1k_input": 0.00010,
+      "cost_per_1k_output": 0.00050,
+      "base_latency_ms": 340,
+      "latency_per_1k_tokens_ms": 42,
+      "base_quality": {
+        "code_generation": 0.82, "summarization": 0.85, "creative_writing": 0.80,
+        "math_reasoning": 0.77, "qa_factual": 0.84, "translation": 0.84,
+        "classification": 0.87, "sentiment_analysis": 0.87, "data_extraction": 0.85,
+        "conversational": 0.84
+      }
+    },
+    {
+      "id": "claude-fable-5-2",
+      "provider": "Anthropic",
+      "tier": "reasoning",
+      "context_window": 1000000,
+      "cost_per_1k_input": 0.0080,
+      "cost_per_1k_output": 0.0400,
+      "base_latency_ms": 2800,
+      "latency_per_1k_tokens_ms": 195,
+      "base_quality": {
+        "code_generation": 0.98, "summarization": 0.93, "creative_writing": 0.95,
+        "math_reasoning": 0.95, "qa_factual": 0.94, "translation": 0.90,
+        "classification": 0.92, "sentiment_analysis": 0.91, "data_extraction": 0.94,
+        "conversational": 0.95
+      }
+    },
+    {
+      "id": "claude-opus-5-5",
+      "provider": "Anthropic",
+      "tier": "flagship",
+      "context_window": 1000000,
+      "cost_per_1k_input": 0.0040,
+      "cost_per_1k_output": 0.0200,
+      "base_latency_ms": 1450,
+      "latency_per_1k_tokens_ms": 140,
+      "base_quality": {
+        "code_generation": 0.96, "summarization": 0.92, "creative_writing": 0.94,
+        "math_reasoning": 0.92, "qa_factual": 0.93, "translation": 0.89,
+        "classification": 0.91, "sentiment_analysis": 0.90, "data_extraction": 0.93,
+        "conversational": 0.94
+      }
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "provider": "Anthropic",
+      "tier": "flagship",
+      "context_window": 1000000,
+      "cost_per_1k_input": 0.0020,
+      "cost_per_1k_output": 0.0100,
+      "base_latency_ms": 980,
+      "latency_per_1k_tokens_ms": 105,
+      "base_quality": {
+        "code_generation": 0.94, "summarization": 0.90, "creative_writing": 0.92,
+        "math_reasoning": 0.89, "qa_factual": 0.91, "translation": 0.88,
+        "classification": 0.89, "sentiment_analysis": 0.89, "data_extraction": 0.91,
+        "conversational": 0.92
+      }
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "provider": "Anthropic",
+      "tier": "efficient",
+      "context_window": 1000000,
+      "cost_per_1k_input": 0.00010,
+      "cost_per_1k_output": 0.00050,
+      "base_latency_ms": 320,
+      "latency_per_1k_tokens_ms": 40,
+      "base_quality": {
+        "code_generation": 0.81, "summarization": 0.84, "creative_writing": 0.82,
+        "math_reasoning": 0.74, "qa_factual": 0.82, "translation": 0.83,
+        "classification": 0.86, "sentiment_analysis": 0.87, "data_extraction": 0.84,
+        "conversational": 0.84
+      }
+    },
+    {
+      "id": "gemini-4-carbon",
+      "provider": "Google",
+      "tier": "reasoning",
+      "context_window": 1048576,
+      "cost_per_1k_input": 0.0040,
+      "cost_per_1k_output": 0.0200,
+      "base_latency_ms": 2400,
+      "latency_per_1k_tokens_ms": 165,
+      "base_quality": {
+        "code_generation": 0.95, "summarization": 0.95, "creative_writing": 0.90,
+        "math_reasoning": 0.96, "qa_factual": 0.95, "translation": 0.93,
+        "classification": 0.92, "sentiment_analysis": 0.90, "data_extraction": 0.97,
+        "conversational": 0.91
+      }
+    },
+    {
+      "id": "gemini-4-neon",
+      "provider": "Google",
+      "tier": "flagship",
+      "context_window": 1048576,
+      "cost_per_1k_input": 0.0030,
+      "cost_per_1k_output": 0.0150,
+      "base_latency_ms": 1100,
+      "latency_per_1k_tokens_ms": 115,
+      "base_quality": {
+        "code_generation": 0.93, "summarization": 0.93, "creative_writing": 0.89,
+        "math_reasoning": 0.92, "qa_factual": 0.93, "translation": 0.92,
+        "classification": 0.90, "sentiment_analysis": 0.89, "data_extraction": 0.95,
+        "conversational": 0.90
+      }
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "provider": "Google",
+      "tier": "efficient",
+      "context_window": 1048576,
+      "cost_per_1k_input": 0.0015,
+      "cost_per_1k_output": 0.0075,
+      "base_latency_ms": 580,
+      "latency_per_1k_tokens_ms": 65,
+      "base_quality": {
+        "code_generation": 0.89, "summarization": 0.90, "creative_writing": 0.86,
+        "math_reasoning": 0.88, "qa_factual": 0.90, "translation": 0.90,
+        "classification": 0.89, "sentiment_analysis": 0.88, "data_extraction": 0.92,
+        "conversational": 0.88
+      }
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
       "provider": "Google",
       "tier": "efficient",
       "context_window": 1000000,
-      "cost_per_1k_input": 0.000075,
-      "cost_per_1k_output": 0.00030,
-      "base_latency_ms": 380,
-      "latency_per_1k_tokens_ms": 45,
+      "cost_per_1k_input": 0.00030,
+      "cost_per_1k_output": 0.00250,
+      "base_latency_ms": 260,
+      "latency_per_1k_tokens_ms": 32,
       "base_quality": {
-        "code_generation": 0.74, "summarization": 0.79, "creative_writing": 0.72,
-        "math_reasoning": 0.67, "qa_factual": 0.76, "translation": 0.78,
-        "classification": 0.80, "sentiment_analysis": 0.81, "data_extraction": 0.83,
-        "conversational": 0.77
+        "code_generation": 0.78, "summarization": 0.83, "creative_writing": 0.77,
+        "math_reasoning": 0.72, "qa_factual": 0.81, "translation": 0.83,
+        "classification": 0.85, "sentiment_analysis": 0.86, "data_extraction": 0.87,
+        "conversational": 0.81
       }
     },
     {
-      "id": "llama-3.1-70b",
-      "provider": "Meta (hosted)",
+      "id": "deepseek-v4-pro",
+      "provider": "DeepSeek",
+      "tier": "reasoning",
+      "context_window": 1000000,
+      "cost_per_1k_input": 0.00132,
+      "cost_per_1k_output": 0.00396,
+      "base_latency_ms": 2100,
+      "latency_per_1k_tokens_ms": 125,
+      "base_quality": {
+        "code_generation": 0.94, "summarization": 0.88, "creative_writing": 0.84,
+        "math_reasoning": 0.95, "qa_factual": 0.90, "translation": 0.88,
+        "classification": 0.89, "sentiment_analysis": 0.86, "data_extraction": 0.92,
+        "conversational": 0.87
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "provider": "DeepSeek",
       "tier": "open-weight",
-      "context_window": 128000,
-      "cost_per_1k_input": 0.00035,
-      "cost_per_1k_output": 0.00040,
-      "base_latency_ms": 700,
-      "latency_per_1k_tokens_ms": 90,
+      "context_window": 1000000,
+      "cost_per_1k_input": 0.00030,
+      "cost_per_1k_output": 0.00120,
+      "base_latency_ms": 490,
+      "latency_per_1k_tokens_ms": 55,
       "base_quality": {
-        "code_generation": 0.81, "summarization": 0.80, "creative_writing": 0.78,
-        "math_reasoning": 0.77, "qa_factual": 0.79, "translation": 0.75,
-        "classification": 0.80, "sentiment_analysis": 0.79, "data_extraction": 0.78,
-        "conversational": 0.80
+        "code_generation": 0.90, "summarization": 0.86, "creative_writing": 0.83,
+        "math_reasoning": 0.89, "qa_factual": 0.87, "translation": 0.86,
+        "classification": 0.87, "sentiment_analysis": 0.85, "data_extraction": 0.89,
+        "conversational": 0.86
       }
     },
     {
-      "id": "mistral-large",
-      "provider": "Mistral AI",
+      "id": "grok-4.7",
+      "provider": "xAI",
       "tier": "flagship",
-      "context_window": 128000,
+      "context_window": 500000,
       "cost_per_1k_input": 0.0020,
       "cost_per_1k_output": 0.0060,
-      "base_latency_ms": 900,
-      "latency_per_1k_tokens_ms": 110,
+      "base_latency_ms": 920,
+      "latency_per_1k_tokens_ms": 95,
       "base_quality": {
-        "code_generation": 0.85, "summarization": 0.83, "creative_writing": 0.80,
-        "math_reasoning": 0.82, "qa_factual": 0.83, "translation": 0.84,
-        "classification": 0.83, "sentiment_analysis": 0.82, "data_extraction": 0.84,
+        "code_generation": 0.91, "summarization": 0.89, "creative_writing": 0.89,
+        "math_reasoning": 0.91, "qa_factual": 0.92, "translation": 0.86,
+        "classification": 0.89, "sentiment_analysis": 0.91, "data_extraction": 0.90,
+        "conversational": 0.93
+      }
+    },
+    {
+      "id": "grok-4.3",
+      "provider": "xAI",
+      "tier": "efficient",
+      "context_window": 1000000,
+      "cost_per_1k_input": 0.00125,
+      "cost_per_1k_output": 0.00250,
+      "base_latency_ms": 540,
+      "latency_per_1k_tokens_ms": 60,
+      "base_quality": {
+        "code_generation": 0.85, "summarization": 0.85, "creative_writing": 0.84,
+        "math_reasoning": 0.83, "qa_factual": 0.87, "translation": 0.83,
+        "classification": 0.86, "sentiment_analysis": 0.88, "data_extraction": 0.86,
+        "conversational": 0.89
+      }
+    },
+    {
+      "id": "llama-4-maverick",
+      "provider": "Meta (hosted)",
+      "tier": "open-weight",
+      "context_window": 1000000,
+      "cost_per_1k_input": 0.00020,
+      "cost_per_1k_output": 0.00080,
+      "base_latency_ms": 520,
+      "latency_per_1k_tokens_ms": 62,
+      "base_quality": {
+        "code_generation": 0.86, "summarization": 0.86, "creative_writing": 0.85,
+        "math_reasoning": 0.84, "qa_factual": 0.86, "translation": 0.85,
+        "classification": 0.87, "sentiment_analysis": 0.86, "data_extraction": 0.86,
+        "conversational": 0.88
+      }
+    },
+    {
+      "id": "llama-4-scout",
+      "provider": "Meta (hosted)",
+      "tier": "open-weight",
+      "context_window": 10000000,
+      "cost_per_1k_input": 0.00008,
+      "cost_per_1k_output": 0.00030,
+      "base_latency_ms": 360,
+      "latency_per_1k_tokens_ms": 45,
+      "base_quality": {
+        "code_generation": 0.79, "summarization": 0.83, "creative_writing": 0.79,
+        "math_reasoning": 0.75, "qa_factual": 0.81, "translation": 0.81,
+        "classification": 0.84, "sentiment_analysis": 0.84, "data_extraction": 0.84,
         "conversational": 0.83
       }
     },
     {
-      "id": "command-r-plus",
-      "provider": "Cohere",
+      "id": "mistral-large-4",
+      "provider": "Mistral AI",
+      "tier": "flagship",
+      "context_window": 1000000,
+      "cost_per_1k_input": 0.00070,
+      "cost_per_1k_output": 0.00210,
+      "base_latency_ms": 780,
+      "latency_per_1k_tokens_ms": 85,
+      "base_quality": {
+        "code_generation": 0.89, "summarization": 0.88, "creative_writing": 0.86,
+        "math_reasoning": 0.87, "qa_factual": 0.88, "translation": 0.93,
+        "classification": 0.88, "sentiment_analysis": 0.87, "data_extraction": 0.90,
+        "conversational": 0.88
+      }
+    },
+    {
+      "id": "mistral-small-4",
+      "provider": "Mistral AI",
       "tier": "efficient",
-      "context_window": 128000,
-      "cost_per_1k_input": 0.0025,
-      "cost_per_1k_output": 0.0100,
-      "base_latency_ms": 850,
+      "context_window": 256000,
+      "cost_per_1k_input": 0.00015,
+      "cost_per_1k_output": 0.00060,
+      "base_latency_ms": 350,
+      "latency_per_1k_tokens_ms": 42,
+      "base_quality": {
+        "code_generation": 0.80, "summarization": 0.82, "creative_writing": 0.78,
+        "math_reasoning": 0.76, "qa_factual": 0.80, "translation": 0.87,
+        "classification": 0.84, "sentiment_analysis": 0.84, "data_extraction": 0.84,
+        "conversational": 0.82
+      }
+    },
+    {
+      "id": "qwen4-max",
+      "provider": "Alibaba (Qwen)",
+      "tier": "flagship",
+      "context_window": 1000000,
+      "cost_per_1k_input": 0.0015,
+      "cost_per_1k_output": 0.0045,
+      "base_latency_ms": 950,
       "latency_per_1k_tokens_ms": 100,
       "base_quality": {
-        "code_generation": 0.78, "summarization": 0.82, "creative_writing": 0.76,
-        "math_reasoning": 0.73, "qa_factual": 0.84, "translation": 0.80,
-        "classification": 0.82, "sentiment_analysis": 0.81, "data_extraction": 0.86,
-        "conversational": 0.79
+        "code_generation": 0.92, "summarization": 0.89, "creative_writing": 0.86,
+        "math_reasoning": 0.93, "qa_factual": 0.90, "translation": 0.92,
+        "classification": 0.89, "sentiment_analysis": 0.88, "data_extraction": 0.91,
+        "conversational": 0.89
+      }
+    },
+    {
+      "id": "qwen3.8-flash",
+      "provider": "Alibaba (Qwen)",
+      "tier": "open-weight",
+      "context_window": 1000000,
+      "cost_per_1k_input": 0.00015,
+      "cost_per_1k_output": 0.00047,
+      "base_latency_ms": 340,
+      "latency_per_1k_tokens_ms": 44,
+      "base_quality": {
+        "code_generation": 0.84, "summarization": 0.83, "creative_writing": 0.79,
+        "math_reasoning": 0.83, "qa_factual": 0.83, "translation": 0.87,
+        "classification": 0.85, "sentiment_analysis": 0.84, "data_extraction": 0.86,
+        "conversational": 0.83
+      }
+    },
+    {
+      "id": "command-a",
+      "provider": "Cohere",
+      "tier": "flagship",
+      "context_window": 256000,
+      "cost_per_1k_input": 0.0025,
+      "cost_per_1k_output": 0.0100,
+      "base_latency_ms": 860,
+      "latency_per_1k_tokens_ms": 95,
+      "base_quality": {
+        "code_generation": 0.84, "summarization": 0.90, "creative_writing": 0.84,
+        "math_reasoning": 0.81, "qa_factual": 0.91, "translation": 0.89,
+        "classification": 0.90, "sentiment_analysis": 0.88, "data_extraction": 0.93,
+        "conversational": 0.89
+      }
+    },
+    {
+      "id": "command-a-plus",
+      "provider": "Cohere",
+      "tier": "efficient",
+      "context_window": 192000,
+      "cost_per_1k_input": 0.00030,
+      "cost_per_1k_output": 0.00150,
+      "base_latency_ms": 420,
+      "latency_per_1k_tokens_ms": 52,
+      "base_quality": {
+        "code_generation": 0.79, "summarization": 0.85, "creative_writing": 0.79,
+        "math_reasoning": 0.75, "qa_factual": 0.86, "translation": 0.85,
+        "classification": 0.86, "sentiment_analysis": 0.85, "data_extraction": 0.89,
+        "conversational": 0.84
+      }
+    },
+    {
+      "id": "glm-5.4",
+      "provider": "Z.ai",
+      "tier": "open-weight",
+      "context_window": 1048576,
+      "cost_per_1k_input": 0.0014,
+      "cost_per_1k_output": 0.0044,
+      "base_latency_ms": 760,
+      "latency_per_1k_tokens_ms": 80,
+      "base_quality": {
+        "code_generation": 0.91, "summarization": 0.88, "creative_writing": 0.85,
+        "math_reasoning": 0.90, "qa_factual": 0.88, "translation": 0.89,
+        "classification": 0.88, "sentiment_analysis": 0.87, "data_extraction": 0.90,
+        "conversational": 0.88
       }
     }
   ]

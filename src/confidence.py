@@ -5,10 +5,9 @@ The bandit/meta-learner treat "confidence" as a first-class objective, so it
 matters whether reported confidence is actually trustworthy: a model that says
 "0.9 confidence" should be right ~90% of the time. We validate this with the
 standard calibration toolkit -- reliability diagram bins + Expected
-Calibration Error (ECE) -- computed against the simulated interaction logs,
-treating `quality` as the correctness proxy (since our logs don't have a
-binary right/wrong label, we bin quality the same way and compare mean
-predicted confidence to mean realized quality per bin).
+Calibration Error (ECE) -- computed against both the simulated interaction logs
+and the trained meta-learner's held-out confidence predictions, treating
+`quality` as the correctness proxy.
 """
 from pathlib import Path
 
@@ -41,6 +40,8 @@ def reliability_bins(confidence: np.ndarray, quality: np.ndarray, n_bins: int = 
 def expected_calibration_error(confidence: np.ndarray, quality: np.ndarray, n_bins: int = 10) -> float:
     bins = reliability_bins(confidence, quality, n_bins)
     total = bins["n"].sum()
+    if total == 0:
+        return 0.0
     ece = (bins["n"] / total * bins["gap"]).sum()
     return float(ece)
 
@@ -55,6 +56,10 @@ def per_model_calibration(logs_path: Path | None = None) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
+    logs = pd.read_csv(DATA_DIR / "interaction_logs.csv")
     df = per_model_calibration()
     print(df.to_string(index=False))
-    print(f"\nOverall ECE: {expected_calibration_error(pd.read_csv(DATA_DIR / 'interaction_logs.csv')['confidence'].to_numpy(), pd.read_csv(DATA_DIR / 'interaction_logs.csv')['quality'].to_numpy()):.4f}")
+    overall_ece = expected_calibration_error(
+        logs["confidence"].to_numpy(), logs["quality"].to_numpy()
+    )
+    print(f"\nOverall ECE: {overall_ece:.4f}")

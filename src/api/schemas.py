@@ -6,6 +6,9 @@ class RecommendRequest(BaseModel):
     cost_weight: float = Field(0.34, ge=0, le=1)
     latency_weight: float = Field(0.33, ge=0, le=1)
     confidence_weight: float = Field(0.33, ge=0, le=1)
+    context_tokens: int | None = Field(
+        None, ge=1, description="Optional context size in tokens to filter incompatible windows and scale cost/latency."
+    )
 
 
 class CandidateResult(BaseModel):
@@ -13,6 +16,7 @@ class CandidateResult(BaseModel):
     model_id: str
     provider: str
     tier: str
+    context_window: int | None = None
     utility: float
     quality: float
     confidence: float
