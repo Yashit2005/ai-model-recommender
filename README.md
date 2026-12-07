@@ -147,8 +147,8 @@ Serve the static demo directly (no backend needed):
 cd docs && python -m http.server 8000
 ```
 
-Run the test suite (36 pytest tests — catalog & bundle parity, classifier accuracy, contextual
-bandit adaptation, Pareto correctness, API contracts, end-to-end graph runs):
+Run the test suite (38 pytest tests — catalog & bundle parity, classifier accuracy, deterministic
+routing & contextual bandit adaptation, Pareto correctness, API contracts, end-to-end graph runs):
 
 ```bash
 pytest tests/ -v
@@ -173,7 +173,7 @@ scripts/
   generate_dataset.py    synthetic benchmark log generator
   train.py               orchestrates the full pipeline
   evaluate_bandit.py     regret evaluation + regime-shift experiment
-tests/                   36 pytest tests across every module
+tests/                   38 pytest tests across every module
 reports/                 regret_curve.png, regime_shift_regret.png, bandit_eval_summary.json
 ```
 

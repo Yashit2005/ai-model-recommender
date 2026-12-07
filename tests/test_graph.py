@@ -46,3 +46,12 @@ def test_recommend_respects_context_tokens_filter():
     assert len(result["ranked"]) < len(CATALOG_BY_ID)
     assert all(row["context_window"] >= 300_000 for row in result["ranked"])
     assert any("Filtered out" in w for w in result["warnings"])
+
+
+def test_recommend_is_deterministic_by_default():
+    prompt = "Write a Python function that merges two sorted linked lists."
+    picks = [
+        recommend(prompt, cost_weight=0.34, latency_weight=0.33, confidence_weight=0.33)["recommendation"]
+        for _ in range(5)
+    ]
+    assert len(set(picks)) == 1

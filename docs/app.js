@@ -257,7 +257,7 @@ function expectedCostAndLatency(cat, estTokens, complexity, taskType) {
   return { cost, latency };
 }
 
-function sampleCandidates(taskType, complexity, estTokens) {
+function sampleCandidates(taskType, complexity, estTokens, explore = false) {
   const priors = getPriors(taskType, complexity);
   const catalogById = Object.fromEntries(BUNDLE.catalog.map((m) => [m.id, m]));
 
@@ -276,17 +276,24 @@ function sampleCandidates(taskType, complexity, estTokens) {
 
     const [alphaQ, betaQ] = betaFromMoments(meanQ, effStd);
     const [alphaC, betaC] = betaFromMoments(meanC, effStd);
-    const quality = betaSample(alphaQ, betaQ);
-    const confidence = betaSample(alphaC, betaC);
-
     const { cost: detCost, latency: detLatency } = expectedCostAndLatency(cat, estTokens, complexity, taskType);
-    const sampledCost = detCost * Math.exp(randNormal() * Math.sqrt(0.02));
-    const sampledLatency = detLatency * Math.exp(randNormal() * Math.sqrt(0.015));
 
-    const confInSample = Math.min(0.85, arm.nPulls / (arm.nPulls + 10));
-    const wCat = BLEND_TOWARD_CATALOG * (1 - confInSample);
-    const blendedCost = wCat * detCost + (1 - wCat) * sampledCost;
-    const blendedLatency = wCat * detLatency + (1 - wCat) * sampledLatency;
+    let quality, confidence, finalCost, finalLatency;
+    if (explore) {
+      quality = betaSample(alphaQ, betaQ);
+      confidence = betaSample(alphaC, betaC);
+      const sampledCost = detCost * Math.exp(randNormal() * Math.sqrt(0.02));
+      const sampledLatency = detLatency * Math.exp(randNormal() * Math.sqrt(0.015));
+      const confInSample = Math.min(0.85, arm.nPulls / (arm.nPulls + 10));
+      const wCat = BLEND_TOWARD_CATALOG * (1 - confInSample);
+      finalCost = wCat * detCost + (1 - wCat) * sampledCost;
+      finalLatency = wCat * detLatency + (1 - wCat) * sampledLatency;
+    } else {
+      quality = meanQ;
+      confidence = meanC;
+      finalCost = detCost;
+      finalLatency = detLatency;
+    }
 
     return {
       model_id: p.model_id,
@@ -296,8 +303,8 @@ function sampleCandidates(taskType, complexity, estTokens) {
       n_pulls: arm.nPulls,
       quality,
       confidence,
-      cost_usd: blendedCost,
-      latency_ms: blendedLatency,
+      cost_usd: finalCost,
+      latency_ms: finalLatency,
       alpha_quality: alphaQ,
       beta_quality: betaQ,
     };
@@ -385,12 +392,15 @@ function wireSliders() {
   const pairs = [["costWeight", "costVal"], ["latWeight", "latVal"], ["confWeight", "confVal"]];
   pairs.forEach(([sliderId, labelId]) => {
     const el = $(sliderId);
-    el.addEventListener("input", () => { $(labelId).textContent = `${el.value}%`; });
+    el.addEventListener("input", () => {
+      $(labelId).textContent = `${el.value}%`;
+      if (LAST_RUN) runRecommendation(false);
+    });
   });
   $("contextSelect").addEventListener("change", () => {
     const v = $("contextSelect").value;
     $("ctxVal").textContent = v ? fmtCtx(+v) : "Auto";
-    if (LAST_RUN) runRecommendation();
+    if (LAST_RUN) runRecommendation(false);
   });
 }
 
@@ -558,13 +568,13 @@ function renderBeta(topRows) {
 // Main
 // ---------------------------------------------------------------------------
 async function loadBundle() {
-  const res = await fetch("data/model_bundle.json");
+  const res = await fetch("data/model_bundle.json?v=3");
   BUNDLE = await res.json();
   const countEl = $("modelCount");
   if (countEl && BUNDLE.catalog) countEl.textContent = BUNDLE.catalog.length;
 }
 
-function runRecommendation() {
+function runRecommendation(explore = false) {
   if (!BUNDLE) return;
   const text = $("taskInput").value.trim();
   if (!text) return;
@@ -577,7 +587,7 @@ function runRecommendation() {
 
   renderDetected(taskType, ttConf, complexity, effectiveTokens);
 
-  let candidates = sampleCandidates(taskType, complexity, effectiveTokens);
+  let candidates = sampleCandidates(taskType, complexity, effectiveTokens, explore);
   const extraWarnings = [];
   const fitting = candidates.filter((c) => c.context_window >= effectiveTokens);
   if (fitting.length > 0 && fitting.length < candidates.length) {
@@ -597,11 +607,11 @@ function runRecommendation() {
 window.addEventListener("DOMContentLoaded", async () => {
   renderExamples();
   wireSliders();
-  $("recommendBtn").addEventListener("click", runRecommendation);
-  $("resampleBtn").addEventListener("click", runRecommendation);
+  $("recommendBtn").addEventListener("click", () => runRecommendation(false));
+  $("resampleBtn").addEventListener("click", () => runRecommendation(true));
   $("resetBanditBtn").addEventListener("click", () => {
     SESSION_ARMS.clear();
-    runRecommendation();
+    runRecommendation(false);
   });
   try {
     await loadBundle();

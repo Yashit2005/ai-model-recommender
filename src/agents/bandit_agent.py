@@ -31,5 +31,6 @@ def bandit_agent(state: RouterState) -> dict:
         meta_predictions=meta_df,
         est_tokens=est_tokens,
         complexity=state["complexity"],
+        explore=bool(state.get("explore", False)),
     )
     return {"bandit_samples": samples}

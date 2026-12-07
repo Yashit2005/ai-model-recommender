@@ -94,3 +94,11 @@ def test_router_adapts_to_midstream_quality_regression(fake_catalog_entries):
         router.sample_round("code_generation", meta_predictions=meta, est_tokens=200, complexity=0.5)
         router.update("code_generation", "model_a", quality=0.35, confidence=0.38, cost_usd=0.001, latency_ms=500)
     assert router.contexts["code_generation"]["model_a"].quality.mean < 0.70
+
+
+def test_router_sample_round_deterministic_when_explore_false(fake_catalog_entries):
+    model_ids = ["model_a", "model_b"]
+    router = ThompsonSamplingRouter(model_ids, seed=5)
+    s1 = router.sample_round("qa_factual", meta_predictions=None, est_tokens=200, complexity=0.5, explore=False)
+    s2 = router.sample_round("qa_factual", meta_predictions=None, est_tokens=200, complexity=0.5, explore=False)
+    assert s1 == s2

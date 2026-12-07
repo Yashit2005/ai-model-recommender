@@ -9,6 +9,9 @@ class RecommendRequest(BaseModel):
     context_tokens: int | None = Field(
         None, ge=1, description="Optional context size in tokens to filter incompatible windows and scale cost/latency."
     )
+    explore: bool = Field(
+        False, description="If true, draws one stochastic Thompson sample from the bandit posteriors; if false (default), uses deterministic posterior means."
+    )
 
 
 class CandidateResult(BaseModel):

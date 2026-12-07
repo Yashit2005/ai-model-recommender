@@ -227,6 +227,7 @@ class ThompsonSamplingRouter:
         meta_predictions=None,
         est_tokens: int = 200,
         complexity: float = 0.5,
+        explore: bool = True,
     ) -> dict:
         arms = self.get_or_init_context(task_type, meta_predictions, est_tokens, complexity)
         meta_by_id = {}
@@ -241,11 +242,21 @@ class ThompsonSamplingRouter:
             expected_cost, expected_latency = self._refresh_arm_for_request(
                 arm, task_type, row, est_tokens, complexity
             )
+            if explore:
+                q_val = arm.quality.sample(self.rng)
+                c_val = arm.confidence.sample(self.rng)
+                cost_val = expected_cost * arm.cost_ratio.sample(self.rng)
+                lat_val = expected_latency * arm.latency_ratio.sample(self.rng)
+            else:
+                q_val = arm.quality.mean
+                c_val = arm.confidence.mean
+                cost_val = expected_cost * math.exp(arm.cost_ratio.mu0)
+                lat_val = expected_latency * math.exp(arm.latency_ratio.mu0)
             samples[model_id] = {
-                "quality": arm.quality.sample(self.rng),
-                "confidence": arm.confidence.sample(self.rng),
-                "cost_usd": expected_cost * arm.cost_ratio.sample(self.rng),
-                "latency_ms": expected_latency * arm.latency_ratio.sample(self.rng),
+                "quality": q_val,
+                "confidence": c_val,
+                "cost_usd": cost_val,
+                "latency_ms": lat_val,
                 "posterior_mean_quality": arm.quality.mean,
                 "posterior_std_quality": arm.quality.std,
                 "n_pulls": arm.n_pulls,

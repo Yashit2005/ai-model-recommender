@@ -65,6 +65,7 @@ def recommend(
     latency_weight: float = 0.33,
     confidence_weight: float = 0.33,
     context_tokens: int | None = None,
+    explore: bool = False,
 ) -> RouterState:
     graph = get_graph()
     initial_state: RouterState = {
@@ -73,6 +74,7 @@ def recommend(
         "latency_weight": latency_weight,
         "confidence_weight": confidence_weight,
         "context_tokens": context_tokens,
+        "explore": explore,
     }
     return graph.invoke(initial_state)
 
